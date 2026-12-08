@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import solupairLogo from "@/assets/solupair-logo.png";
+import solupairLogo from "@/assets/solupair-logo-mark.webp";
 import solupairLogoMobile from "@/assets/solupair-logo-mobile.png";
 import solupairWordmark from "@/assets/solupair-wordmark.png";
 import solupairWordmarkMobile from "@/assets/solupair-wordmark-mobile.png";
@@ -33,8 +33,8 @@ function SolupairLogo({
     >
       <img
         src={solupairLogo}
-        srcSet={`${solupairLogoMobile} 200w, ${solupairLogo} 1536w`}
-        sizes="(max-width: 639px) 90px, 1536px"
+        srcSet={`${solupairLogoMobile} 200w, ${solupairLogo} 320w`}
+        sizes="(max-width: 639px) 45px, 68px"
         alt=""
         aria-hidden
         width={1536}

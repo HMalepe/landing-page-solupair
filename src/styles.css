@@ -5771,3 +5771,34 @@ html.js:not(.static) .founder-photo > img {
     animation: none;
   }
 }
+
+/* Status on every project card, so the full list says what is real at a glance. */
+.projects-value-card__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.projects-value-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.projects-value-card__status--live {
+  color: #6fe3a3;
+}
+
+.projects-value-card__status--live::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: #3ddc84;
+  box-shadow: 0 0 8px #3ddc84;
+}

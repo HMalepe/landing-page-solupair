@@ -1,4 +1,13 @@
 import { PROJECT_SHOWCASES } from "@/components/project-showcases";
+import { BUILD_FACTS, type BuildStatus } from "@/data/build-facts";
+
+const SHORT_STATUS: Record<BuildStatus, string> = {
+  live: "Live",
+  shipped: "Delivered",
+  own: "Own product",
+  internal: "Own tool",
+  concept: "Concept",
+};
 
 type ProjectValueCardsProps = {
   activeIndex: number;
@@ -25,7 +34,16 @@ export function ProjectValueCards({ activeIndex, onSelect }: ProjectValueCardsPr
             }`}
             style={{ animationDelay: `${0.04 + index * 0.04}s` }}
           >
-            <span className="projects-value-card__tag">{project.valueTag}</span>
+            <span className="projects-value-card__top">
+              <span className="projects-value-card__tag">{project.valueTag}</span>
+              {BUILD_FACTS[project.id] && (
+                <span
+                  className={`projects-value-card__status projects-value-card__status--${BUILD_FACTS[project.id].status}`}
+                >
+                  {SHORT_STATUS[BUILD_FACTS[project.id].status]}
+                </span>
+              )}
+            </span>
             <span className="projects-value-card__title">{project.cardTitle}</span>
             <p className="projects-value-card__desc">{project.cardLine}</p>
           </button>
