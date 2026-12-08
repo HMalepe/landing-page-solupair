@@ -1,0 +1,32 @@
+/* ============================================================
+   FILM GRAIN
+   Flat dark backgrounds band badly on cheap panels and read
+   "digital". A 3% fractal-noise overlay kills the banding and
+   is the single cheapest way to make a dark site look printed
+   rather than rendered. feTurbulence, inlined — no image file.
+   ============================================================ */
+
+.sp-grain{
+  position:fixed; inset:-120%;
+  z-index:70; pointer-events:none;
+  opacity:.055; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  will-change:transform;
+  animation:sp-grain-shift 1.1s steps(5) infinite;
+}
+@keyframes sp-grain-shift{
+  0%{transform:translate3d(0,0,0)}      20%{transform:translate3d(-3%,2%,0)}
+  40%{transform:translate3d(2%,-3%,0)}  60%{transform:translate3d(-2%,-2%,0)}
+  80%{transform:translate3d(3%,1%,0)}   100%{transform:translate3d(0,0,0)}
+}
+html.static .sp-grain{ animation:none; }
+
+/* Optional: a static, heavier grain for large flat panels only.
+   Scoped so it does not sit over text. */
+.sp-grain-panel{ position:relative; isolation:isolate; }
+.sp-grain-panel::after{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  opacity:.045; mix-blend-mode:overlay; border-radius:inherit;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+.sp-grain-panel > *{ position:relative; z-index:1; }

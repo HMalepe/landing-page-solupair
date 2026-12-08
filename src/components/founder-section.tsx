@@ -14,31 +14,40 @@ export function FounderSection() {
       className="founder-section safe-area-x relative isolate px-4 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20"
     >
       <div className="founder-grid mx-auto w-full max-w-7xl">
-        <img
-          src={founderPhoto}
-          alt={`${founder.name}, ${founder.role}`}
-          className="founder-photo"
-          width={720}
-          height={720}
-          loading="lazy"
-          decoding="async"
-        />
+        <div className="founder-photo sp-media" data-clip data-drift="5">
+          <img
+            src={founderPhoto}
+            alt={`${founder.name}, ${founder.role}`}
+            width={720}
+            height={720}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
 
         <div className="founder-copy">
-          <p className="founder-eyebrow">Who you&rsquo;ll work with</p>
-          <h2 id="founder-heading" className="founder-name font-display font-black tracking-tight">
+          <p className="founder-eyebrow" data-reveal>
+            Who you&rsquo;ll work with
+          </p>
+          <h2
+            id="founder-heading"
+            data-weight="300 900"
+            className="founder-name font-display font-black tracking-tight"
+          >
             {founder.name}
           </h2>
-          <p className="founder-role">{founder.role}</p>
+          <p className="founder-role" data-reveal data-reveal-delay=".1">
+            {founder.role}
+          </p>
 
-          <div className="founder-bio">
+          <div className="founder-bio" data-batch>
             {founder.bio.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
           {reassurance.length > 0 && (
-            <ul className="founder-promises">
+            <ul className="founder-promises" data-batch>
               {reassurance.map((line) => (
                 <li key={line}>{line}</li>
               ))}

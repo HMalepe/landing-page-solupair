@@ -1,8 +1,12 @@
+/* Layer order: the motion kit sits after Tailwind's base, before components and
+   utilities, and below every unlayered site rule. See src/motion-kit/motion.css. */
+@layer theme, base, motion-kit, components, utilities;
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+@import "./motion-kit/motion.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -5674,10 +5678,23 @@ main:focus {
   width: 100%;
   max-width: 28rem;
   aspect-ratio: 1;
-  object-fit: cover;
   border-radius: 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.founder-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* With motion running, the photo is 118% tall so the scrubbed drift never
+   exposes an edge (the motion kit's .sp-media rule; site CSS would win otherwise). */
+html.js:not(.static) .founder-photo > img {
+  height: 118%;
+  margin-top: -9%;
 }
 
 .founder-eyebrow {
@@ -5739,4 +5756,18 @@ main:focus {
 .founder-cta {
   display: inline-flex;
   margin-top: 1.75rem;
+}
+
+/* ---- Motion kit glue ------------------------------------------------------ */
+
+.hero-cta-magnet {
+  display: inline-flex;
+}
+
+/* The animated film grain repaints the whole screen several times a second;
+   phones get it still. */
+@media (pointer: coarse) {
+  .sp-grain {
+    animation: none;
+  }
 }

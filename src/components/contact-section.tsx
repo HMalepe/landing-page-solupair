@@ -78,6 +78,7 @@ export function ContactSection() {
               <div className="contact-details-label">Email</div>
               <a
                 href="mailto:info@solupair.co.za"
+                onClick={() => track("email_click", { source: "contact" })}
                 className="contact-text-link mt-1 block break-all text-base text-foreground transition hover:text-brand-cyan"
               >
                 info@solupair.co.za

@@ -85,15 +85,12 @@ export function statusLabel({ status, sector }: BuildFacts): string {
 const count = (status: BuildStatus) =>
   Object.values(BUILD_FACTS).filter((b) => b.status === status).length;
 
-/** The only volume claim the site makes. Computed, so it is true by construction. */
-export function proofLine(): string | null {
+/** The only volume claims the site makes. Computed, so they are true by construction. */
+export function proofCounts() {
   const live = count("live");
-  const delivered = live + count("shipped");
-  const own = count("own") + count("internal");
-  if (!delivered) return null;
-  const clients =
-    live === delivered
-      ? `${live} client build${live === 1 ? "" : "s"} live`
-      : `${delivered} client builds delivered · ${live} live today`;
-  return own ? `${clients} · plus ${own} of our own products and tools` : clients;
+  return {
+    live,
+    delivered: live + count("shipped"),
+    own: count("own") + count("internal"),
+  };
 }

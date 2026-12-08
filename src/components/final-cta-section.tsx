@@ -442,7 +442,11 @@ export function FinalCtaSection() {
           >
             WhatsApp us
           </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="final-cta-email">
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            onClick={() => track("email_click", { source: "final-cta" })}
+            className="final-cta-email"
+          >
             Or email {CONTACT_EMAIL}
           </a>
         </motion.div>
