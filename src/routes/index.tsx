@@ -4,12 +4,17 @@ import { openBookingForm } from "@/lib/open-booking-form";
 import { whatsappLink } from "@/lib/site";
 import { ContactSection } from "@/components/contact-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
+import { FaqSection } from "@/components/faq-section";
 import { FounderSection } from "@/components/founder-section";
+import { FAQ_JSON_LD } from "@/data/faq";
 import { MotionRoot } from "@/motion-kit/motion-root";
 import { ProjectsSection } from "@/components/projects-section";
 import { SiteHeader } from "@/components/site-header";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    scripts: [{ type: "application/ld+json", children: FAQ_JSON_LD }],
+  }),
   component: NovaHome,
 });
 
@@ -144,6 +149,7 @@ function NovaHome() {
       <Hero />
       <ProjectsSection />
       <FounderSection />
+      <FaqSection />
       <FinalCtaSection />
       <ContactSection />
       {/* Last child, so it boots only after everything above it has hydrated. */}

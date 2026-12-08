@@ -5802,3 +5802,101 @@ html.js:not(.static) .founder-photo > img {
   background: #3ddc84;
   box-shadow: 0 0 8px #3ddc84;
 }
+
+/* ---- FAQ ---------------------------------------------------------------- */
+
+.faq-section {
+  z-index: 2;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--bg-main) 90%, var(--bg-deep));
+}
+
+.faq-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .faq-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.faq-heading {
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  line-height: 1;
+}
+
+.faq-lead {
+  margin-top: 1rem;
+  max-width: 22rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.faq-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--brand-cyan);
+}
+
+.faq-link:hover {
+  text-decoration: underline;
+}
+
+.faq-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-q {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  list-style: none;
+  padding: 1.15rem 2.5rem 1.15rem 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--brand-cyan);
+  transition: transform 0.25s ease;
+}
+
+.faq-item[open] .faq-q::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.faq-q:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.faq-a {
+  max-width: 44rem;
+  padding: 0 0 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
