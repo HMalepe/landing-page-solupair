@@ -4,6 +4,9 @@ import floridaDayHospitalDesktop from "@/assets/florida-day-hospital-desktop.web
 import floridaDayHospitalPhone from "@/assets/florida-day-hospital-phone.webp";
 import selantraDesktop from "@/assets/selantra-desktop.webp";
 import selantraPhone from "@/assets/selantra-phone.webp";
+import aquariseDesktopMobile from "@/assets/aquarise-desktop-mobile.webp";
+import aquariseDesktop from "@/assets/aquarise-desktop.webp";
+import aquarisePhone from "@/assets/aquarise-phone.webp";
 import valhallaDesktopMobile from "@/assets/valhalla-desktop-mobile.webp";
 import valhallaDesktop from "@/assets/valhalla-desktop.webp";
 import valhallaPhone from "@/assets/valhalla-phone.webp";
@@ -138,9 +141,7 @@ function ChatBubble({
       >
         {from === "bot" ? formatWaText(text) : text}
       </div>
-      {time && (
-        <span className="mt-0.5 px-1 text-[7px] text-white/35 sm:text-[8px]">{time}</span>
-      )}
+      {time && <span className="mt-0.5 px-1 text-[7px] text-white/35 sm:text-[8px]">{time}</span>}
     </motion.div>
   );
 }
@@ -168,12 +169,20 @@ function KpiCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: reduce ? 0 : delay }}
     >
-      <p className="text-[8px] font-bold uppercase tracking-wider opacity-75 sm:text-[9px]">{label}</p>
+      <p className="text-[8px] font-bold uppercase tracking-wider opacity-75 sm:text-[9px]">
+        {label}
+      </p>
       <div className="mt-0.5 flex items-end justify-between gap-1">
         <p className="text-sm font-black tabular-nums sm:text-base">{value}</p>
         {trend && (
-          <span className={`flex items-center text-[8px] font-bold sm:text-[9px] ${trend === "up" ? "text-emerald-600" : "text-rose-600"}`}>
-            {trend === "up" ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
+          <span
+            className={`flex items-center text-[8px] font-bold sm:text-[9px] ${trend === "up" ? "text-emerald-600" : "text-rose-600"}`}
+          >
+            {trend === "up" ? (
+              <ArrowUpRight className="size-3" />
+            ) : (
+              <ArrowDownRight className="size-3" />
+            )}
           </span>
         )}
       </div>
@@ -188,11 +197,56 @@ export function ExpiryDeskDashboardPreview({ isActive = true }: { isActive?: boo
   const animate = isActive && !reduce;
 
   const rows = [
-    { name: "POLYGYNAX VAG CAPS", dose: "6 caps", qty: 14, value: "R 4,872", expires: "12 Jun 2026", status: "CRITICAL", days: "1d left", tone: "bg-rose-500" },
-    { name: "PANADO 500MG", dose: "Tablets", qty: 48, value: "R 892", expires: "18 Aug 2026", status: "AT RISK", days: "68d", tone: "bg-amber-500" },
-    { name: "LOCOID CRELO 0.1%", dose: "30g", qty: 6, value: "R 1,240", expires: "Nov 2027", status: "SAFE", days: "517d", tone: "bg-emerald-500" },
-    { name: "SIMBRINZA EYE DROP", dose: "5ml", qty: 3, value: "R 2,180", expires: "Mar 2028", status: "SAFE", days: "642d", tone: "bg-emerald-500" },
-    { name: "ACC 200 EFF", dose: "25s", qty: 22, value: "R 1,540", expires: "Sep 2026", status: "AT RISK", days: "94d", tone: "bg-amber-500" },
+    {
+      name: "POLYGYNAX VAG CAPS",
+      dose: "6 caps",
+      qty: 14,
+      value: "R 4,872",
+      expires: "12 Jun 2026",
+      status: "CRITICAL",
+      days: "1d left",
+      tone: "bg-rose-500",
+    },
+    {
+      name: "PANADO 500MG",
+      dose: "Tablets",
+      qty: 48,
+      value: "R 892",
+      expires: "18 Aug 2026",
+      status: "AT RISK",
+      days: "68d",
+      tone: "bg-amber-500",
+    },
+    {
+      name: "LOCOID CRELO 0.1%",
+      dose: "30g",
+      qty: 6,
+      value: "R 1,240",
+      expires: "Nov 2027",
+      status: "SAFE",
+      days: "517d",
+      tone: "bg-emerald-500",
+    },
+    {
+      name: "SIMBRINZA EYE DROP",
+      dose: "5ml",
+      qty: 3,
+      value: "R 2,180",
+      expires: "Mar 2028",
+      status: "SAFE",
+      days: "642d",
+      tone: "bg-emerald-500",
+    },
+    {
+      name: "ACC 200 EFF",
+      dose: "25s",
+      qty: 22,
+      value: "R 1,540",
+      expires: "Sep 2026",
+      status: "AT RISK",
+      days: "94d",
+      tone: "bg-amber-500",
+    },
   ];
 
   return (
@@ -214,7 +268,14 @@ export function ExpiryDeskDashboardPreview({ isActive = true }: { isActive?: boo
             </span>
             <div className="relative size-11 sm:size-12">
               <svg viewBox="0 0 36 36" className="size-full -rotate-90">
-                <circle cx="18" cy="18" r="14" fill="none" stroke="oklch(0.92 0.02 275)" strokeWidth="3.5" />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="14"
+                  fill="none"
+                  stroke="oklch(0.92 0.02 275)"
+                  strokeWidth="3.5"
+                />
                 <motion.circle
                   cx="18"
                   cy="18"
@@ -282,7 +343,9 @@ export function ExpiryDeskDashboardPreview({ isActive = true }: { isActive?: boo
 
         <div className="mb-2 flex items-center gap-2 rounded-lg border border-black/[0.07] bg-white px-3 py-2 shadow-sm">
           <Search className="size-3.5 shrink-0 text-black/30" />
-          <span className="text-[9px] text-black/40 sm:text-[10px]">Search product, dose or batch…</span>
+          <span className="text-[9px] text-black/40 sm:text-[10px]">
+            Search product, dose or batch…
+          </span>
         </div>
 
         <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-black/[0.07] bg-white shadow-sm">
@@ -303,14 +366,22 @@ export function ExpiryDeskDashboardPreview({ isActive = true }: { isActive?: boo
                 transition={{ delay: animate ? 0.1 + i * 0.05 : 0 }}
               >
                 <div className="min-w-0">
-                  <p className="truncate text-[9px] font-bold text-black/80 sm:text-[10px]">{row.name}</p>
+                  <p className="truncate text-[9px] font-bold text-black/80 sm:text-[10px]">
+                    {row.name}
+                  </p>
                   <p className="text-[8px] text-black/40 sm:text-[9px]">{row.dose}</p>
                 </div>
-                <p className="text-[9px] font-semibold tabular-nums text-black/70 sm:text-[10px]">{row.qty}</p>
-                <p className="text-[9px] font-bold tabular-nums text-black/75 sm:text-[10px]">{row.value}</p>
+                <p className="text-[9px] font-semibold tabular-nums text-black/70 sm:text-[10px]">
+                  {row.qty}
+                </p>
+                <p className="text-[9px] font-bold tabular-nums text-black/75 sm:text-[10px]">
+                  {row.value}
+                </p>
                 <p className="text-[8px] font-medium text-black/55 sm:text-[9px]">{row.expires}</p>
                 <div className="flex justify-end">
-                  <span className={`rounded-md px-1.5 py-0.5 text-[7px] font-bold text-white sm:text-[8px] ${row.tone}`}>
+                  <span
+                    className={`rounded-md px-1.5 py-0.5 text-[7px] font-bold text-white sm:text-[8px] ${row.tone}`}
+                  >
                     {row.status}
                   </span>
                 </div>
@@ -436,14 +507,18 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
                 <Radio className="size-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold text-black/80 sm:text-[11px]">Floor status — live</p>
+                <p className="text-[10px] font-bold text-black/80 sm:text-[11px]">
+                  Floor status — live
+                </p>
                 <p className="text-[8px] leading-snug text-black/45 sm:text-[9px]">
                   Next arrival <strong className="text-black/70">Nomsa P.</strong> in{" "}
                   <strong className="text-[oklch(0.48_0.18_240)]">8 min</strong> · Chair 2
                 </p>
               </div>
               <span className="flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[8px] font-bold text-emerald-700 sm:text-[9px]">
-                <span className={`size-1.5 rounded-full bg-emerald-500${animate ? " animate-pulse" : ""}`} />
+                <span
+                  className={`size-1.5 rounded-full bg-emerald-500${animate ? " animate-pulse" : ""}`}
+                />
                 Live
               </span>
             </div>
@@ -454,11 +529,37 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
           </p>
           <div className="mb-3 grid grid-cols-5 gap-1.5 sm:gap-2">
             {[
-              { label: "In chair", value: "3", color: "text-emerald-700", bg: "bg-emerald-50 border-emerald-100" },
-              { label: "Idle", value: "6", color: "text-black/75", bg: "bg-white border-black/[0.06]" },
-              { label: "Arriving", value: "2", color: "text-sky-700", bg: "bg-sky-50 border-sky-100" },
-              { label: "Pay hold", value: "1", color: "text-amber-700", bg: "bg-amber-50 border-amber-100" },
-              { label: "Chats", value: "4", color: "text-violet-700", bg: "bg-violet-50 border-violet-100", dot: true },
+              {
+                label: "In chair",
+                value: "3",
+                color: "text-emerald-700",
+                bg: "bg-emerald-50 border-emerald-100",
+              },
+              {
+                label: "Idle",
+                value: "6",
+                color: "text-black/75",
+                bg: "bg-white border-black/[0.06]",
+              },
+              {
+                label: "Arriving",
+                value: "2",
+                color: "text-sky-700",
+                bg: "bg-sky-50 border-sky-100",
+              },
+              {
+                label: "Pay hold",
+                value: "1",
+                color: "text-amber-700",
+                bg: "bg-amber-50 border-amber-100",
+              },
+              {
+                label: "Chats",
+                value: "4",
+                color: "text-violet-700",
+                bg: "bg-violet-50 border-violet-100",
+                dot: true,
+              },
             ].map((m, i) => (
               <motion.div
                 key={m.label}
@@ -470,8 +571,12 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
                 {m.dot && (
                   <span className="absolute right-1 top-1 size-2 rounded-full bg-rose-500 ring-2 ring-white" />
                 )}
-                <p className={`text-sm font-black tabular-nums sm:text-base ${m.color}`}>{m.value}</p>
-                <p className="text-[7px] font-bold uppercase tracking-wide text-black/40 sm:text-[8px]">{m.label}</p>
+                <p className={`text-sm font-black tabular-nums sm:text-base ${m.color}`}>
+                  {m.value}
+                </p>
+                <p className="text-[7px] font-bold uppercase tracking-wide text-black/40 sm:text-[8px]">
+                  {m.label}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -481,9 +586,24 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
               <p className="mb-2 text-[10px] font-bold text-black/70 sm:text-[11px]">Stations</p>
               <div className="flex flex-col gap-1.5">
                 {[
-                  { name: "Alice", state: "In chair", detail: "Nomsa · Balayage · R 890", tone: "bg-emerald-50 text-emerald-800 border-emerald-100" },
-                  { name: "Bob", state: "Idle", detail: "Open · next 11:30", tone: "bg-black/[0.03] text-black/55 border-black/[0.06]" },
-                  { name: "Peter", state: "Arriving", detail: "Lerato · 10:45 · Cut & colour", tone: "bg-sky-50 text-sky-800 border-sky-100" },
+                  {
+                    name: "Alice",
+                    state: "In chair",
+                    detail: "Nomsa · Balayage · R 890",
+                    tone: "bg-emerald-50 text-emerald-800 border-emerald-100",
+                  },
+                  {
+                    name: "Bob",
+                    state: "Idle",
+                    detail: "Open · next 11:30",
+                    tone: "bg-black/[0.03] text-black/55 border-black/[0.06]",
+                  },
+                  {
+                    name: "Peter",
+                    state: "Arriving",
+                    detail: "Lerato · 10:45 · Cut & colour",
+                    tone: "bg-sky-50 text-sky-800 border-sky-100",
+                  },
                 ].map((station) => (
                   <div
                     key={station.name}
@@ -495,9 +615,13 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-[10px] font-bold sm:text-[11px]">{station.name}</span>
-                        <span className="text-[8px] font-bold uppercase sm:text-[9px]">{station.state}</span>
+                        <span className="text-[8px] font-bold uppercase sm:text-[9px]">
+                          {station.state}
+                        </span>
                       </div>
-                      <p className="truncate text-[8px] font-medium opacity-80 sm:text-[9px]">{station.detail}</p>
+                      <p className="truncate text-[8px] font-medium opacity-80 sm:text-[9px]">
+                        {station.detail}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -532,7 +656,9 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className={`truncate text-[10px] sm:text-[11px] ${thread.unread ? "font-bold text-black/85" : "font-semibold text-black/60"}`}>
+                        <span
+                          className={`truncate text-[10px] sm:text-[11px] ${thread.unread ? "font-bold text-black/85" : "font-semibold text-black/60"}`}
+                        >
                           {thread.name}
                         </span>
                         <span className="flex shrink-0 items-center gap-0.5 text-[8px] text-black/40 sm:text-[9px]">
@@ -540,7 +666,9 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
                           {thread.time}
                         </span>
                       </div>
-                      <p className={`truncate text-[9px] sm:text-[10px] ${thread.unread ? "font-medium text-black/65" : "text-black/45"}`}>
+                      <p
+                        className={`truncate text-[9px] sm:text-[10px] ${thread.unread ? "font-medium text-black/65" : "text-black/45"}`}
+                      >
                         {thread.preview}
                       </p>
                       {thread.needsReply && (
@@ -648,7 +776,11 @@ export function BotFaqsDashboardPreview({ isActive = true }: { isActive?: boolea
           <div className="mb-3 grid grid-cols-4 gap-1.5 sm:gap-2">
             {[
               { label: "Total", value: "5", tone: "border-black/[0.06] bg-white text-black/80" },
-              { label: "Approved", value: "4", tone: "border-emerald-100 bg-emerald-50 text-emerald-800" },
+              {
+                label: "Approved",
+                value: "4",
+                tone: "border-emerald-100 bg-emerald-50 text-emerald-800",
+              },
               { label: "Pending", value: "1", tone: "border-amber-100 bg-amber-50 text-amber-800" },
               { label: "Rejected", value: "0", tone: "border-black/[0.06] bg-white text-black/45" },
             ].map((stat, i) => (
@@ -706,7 +838,9 @@ export function BotFaqsDashboardPreview({ isActive = true }: { isActive?: boolea
                         Live on WhatsApp
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[8px] leading-snug text-black/50 sm:text-[9px]">{faq.a}</p>
+                    <p className="mt-0.5 text-[8px] leading-snug text-black/50 sm:text-[9px]">
+                      {faq.a}
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -737,8 +871,12 @@ export function WhatsAppChatbotPreview({ isActive = true }: { isActive?: boolean
             {DEMO_SALON_NAME.charAt(0)}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[11px] font-semibold text-white sm:text-xs">{DEMO_SALON_NAME}</p>
-            <p className="text-[9px] text-emerald-400 sm:text-[10px]">online · typically replies instantly</p>
+            <p className="truncate text-[11px] font-semibold text-white sm:text-xs">
+              {DEMO_SALON_NAME}
+            </p>
+            <p className="text-[9px] text-emerald-400 sm:text-[10px]">
+              online · typically replies instantly
+            </p>
           </div>
           <Zap className="size-4 text-primary" aria-hidden />
         </div>
@@ -948,6 +1086,23 @@ export function ValhallaPreview({ isActive = true }: { isActive?: boolean }) {
   );
 }
 
+/** Aquarise — online store for a natural spring water brand. */
+export function AquarisePreview({ isActive = true }: { isActive?: boolean }) {
+  return (
+    <SiteScreenshotPreview
+      isActive={isActive}
+      url="Aquarise"
+      desktop={aquariseDesktop}
+      desktopAlt="Aquarise homepage: Rise with every sip, over a spring-water bottle at sunset"
+      desktopPosition="object-top"
+      mobileDesktop={aquariseDesktopMobile}
+      phone={aquarisePhone}
+      phoneAlt="The same Aquarise homepage on a phone"
+      phonePosition="right-[6%] top-[46%] w-[15%]"
+    />
+  );
+}
+
 /** LinkedIn Autoposter — Claude drafts, you approve, it publishes on schedule. */
 export function LinkedInAutoposterPreview({ isActive = true }: { isActive?: boolean }) {
   return (
@@ -1061,7 +1216,10 @@ export const PROJECT_SHOWCASES = [
     intervention:
       "A live dashboard that flags at-risk stock by expiry date and tracks recovered value automatically.",
     // TODO(owner): replace with the confirmed write-off/recovery number for this build.
-    outcome: { status: "pending", value: "ask us for the write-off numbers on this build" } as CaseOutcome,
+    outcome: {
+      status: "pending",
+      value: "ask us for the write-off numbers on this build",
+    } as CaseOutcome,
     tag: "Pharmacy inventory",
     explainer: {
       lead: "Stock seen",
@@ -1078,9 +1236,13 @@ export const PROJECT_SHOWCASES = [
     cardLine: "Bookings, revenue and WhatsApp, together in one live view.",
     before:
       "Bookings, revenue and WhatsApp messages lived in three different places — nothing added up in one glance.",
-    intervention: "One live dashboard showing bookings, revenue and the WhatsApp inbox side by side.",
+    intervention:
+      "One live dashboard showing bookings, revenue and the WhatsApp inbox side by side.",
     // TODO(owner): replace with the confirmed hours-saved / admin-time number for this build.
-    outcome: { status: "pending", value: "ask us for the hours saved on this build" } as CaseOutcome,
+    outcome: {
+      status: "pending",
+      value: "ask us for the hours saved on this build",
+    } as CaseOutcome,
     tag: "Solupair · WhatsApp booking engine",
     explainer: {
       lead: "Bookings handled",
@@ -1099,7 +1261,10 @@ export const PROJECT_SHOWCASES = [
       "WhatsApp answers were typed by hand, so the bot and the shop sometimes said different things.",
     intervention:
       "A dashboard where the team approves each answer before it goes live on WhatsApp.",
-    outcome: { status: "pending", value: "ask us for the FAQ numbers on this build" } as CaseOutcome,
+    outcome: {
+      status: "pending",
+      value: "ask us for the FAQ numbers on this build",
+    } as CaseOutcome,
     tag: "Solupair · WhatsApp booking engine",
     explainer: {
       lead: "Answers",
@@ -1116,9 +1281,13 @@ export const PROJECT_SHOWCASES = [
     cardLine: "Books, replies, and takes PayFast payment inside the chat.",
     before:
       "Customers messaged to book, reschedule and ask questions — replies waited until someone had a free minute.",
-    intervention: "A WhatsApp agent that books, reschedules, answers FAQs and sends reminders automatically.",
+    intervention:
+      "A WhatsApp agent that books, reschedules, answers FAQs and sends reminders automatically.",
     // TODO(owner): replace with the confirmed response-time / booking-recovery number for this build.
-    outcome: { status: "pending", value: "ask us for the response-time numbers on this build" } as CaseOutcome,
+    outcome: {
+      status: "pending",
+      value: "ask us for the response-time numbers on this build",
+    } as CaseOutcome,
     tag: "WhatsApp booking bot",
     explainer: {
       lead: "PayFast",
@@ -1137,7 +1306,10 @@ export const PROJECT_SHOWCASES = [
       "People looking for same-day surgery had no clear page for the hospital, the care, or how to enquire.",
     intervention:
       "A calm hospital website that explains the visit and gives patients a direct way to get in touch.",
-    outcome: { status: "pending", value: "ask us for the enquiry numbers on this build" } as CaseOutcome,
+    outcome: {
+      status: "pending",
+      value: "ask us for the enquiry numbers on this build",
+    } as CaseOutcome,
     tag: "Private day hospital · Florida Park",
     explainer: {
       lead: "The visit",
@@ -1156,7 +1328,10 @@ export const PROJECT_SHOWCASES = [
       "The studio's booking lived in messages, with no single page for the ritual, the menu, or how to reserve.",
     intervention:
       "A quiet studio website that introduces the ritual and lets guests reserve by appointment.",
-    outcome: { status: "pending", value: "ask us for the booking numbers on this build" } as CaseOutcome,
+    outcome: {
+      status: "pending",
+      value: "ask us for the booking numbers on this build",
+    } as CaseOutcome,
     tag: "Beauty studio · Clifton Hill",
     explainer: {
       lead: "PayFast",
@@ -1230,6 +1405,27 @@ export const PROJECT_SHOWCASES = [
       body: "Couples see the films, the photographs and the portrait work, then enquire in a tap from any page.",
     },
     Preview: ValhallaPreview,
+  },
+  {
+    id: "aquarise",
+    name: "Aquarise",
+    cardTitle: "Aquarise",
+    valueTag: "Online store",
+    cardLine: "A spring-water brand's own shop: the range, a cart and next-day delivery.",
+    before: "Aqua Rise had natural spring water to sell and no shop of its own online.",
+    intervention:
+      "An online store with the full range, a cart, delivery areas and cut-off times, bulk quotes on WhatsApp and a newsletter sign-up.",
+    outcome: {
+      status: "pending",
+      value: "ask us for a walkthrough of this build",
+    } as CaseOutcome,
+    tag: "Spring water online store",
+    explainer: {
+      lead: "Still or sparkling,",
+      accent: "delivered next day",
+      body: "Shoppers browse the range, add to cart and order by 2pm for next-day delivery. Offices and gyms get a bulk quote on WhatsApp.",
+    },
+    Preview: AquarisePreview,
   },
   {
     id: "linkedin-autoposter",

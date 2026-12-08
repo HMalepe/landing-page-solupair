@@ -60,6 +60,11 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
     sector: "Film & photography",
     liveUrl: "https://photography-1-omega.vercel.app",
   },
+  aquarise: {
+    status: "live",
+    sector: "Beverage",
+    liveUrl: "https://www.aquarise.co.za",
+  },
   "linkedin-autoposter": { status: "internal", dataNote: "Posts shown are sample data." },
   webscrape: { status: "internal", dataNote: "Business names shown are made up." },
   excavation: { status: "own", liveUrl: "https://excavation-virid.vercel.app" },
