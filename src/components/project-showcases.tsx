@@ -379,8 +379,8 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
               SP
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[10px] font-bold text-black/80">Bontle-Entle</p>
-              <p className="truncate text-[8px] text-black/45">Mmaki Malepe · Owner</p>
+              <p className="truncate text-[10px] font-bold text-black/80">Hair salon</p>
+              <p className="truncate text-[8px] text-black/45">Owner view</p>
             </div>
           </div>
           <div className="mb-2.5 rounded-lg border border-black/[0.06] bg-white px-2.5 py-2 text-[9px] text-black/35">
@@ -591,11 +591,11 @@ export function BotFaqsDashboardPreview({ isActive = true }: { isActive?: boolea
         <aside className="hidden w-[24%] shrink-0 flex-col border-r border-black/[0.06] bg-[oklch(0.985_0.01_145)] p-2.5 sm:flex">
           <div className="mb-3 flex items-center gap-2">
             <div className="flex size-8 items-center justify-center rounded-xl bg-[oklch(0.62_0.08_150)] text-[9px] font-black text-white">
-              DM
+              Rx
             </div>
             <div className="min-w-0">
               <p className="truncate text-[10px] font-bold text-black/80">Dispensary</p>
-              <p className="truncate text-[8px] text-black/45">Dr Marley · Owner</p>
+              <p className="truncate text-[8px] text-black/45">Owner view</p>
             </div>
           </div>
           <div className="mb-2.5 flex items-center gap-1.5 rounded-lg border border-black/[0.06] bg-white px-2.5 py-2 text-[9px] text-black/35">
@@ -1037,23 +1037,6 @@ export function TriviaReelPreview({ isActive = true }: { isActive?: boolean }) {
 type CaseOutcome = {
   status: "confirmed" | "estimate" | "pending";
   value: string;
-};
-
-/**
- * Public live sites for the builds that have one, keyed by slide id. Client dashboards
- * (Live Pulse, Bot FAQs, the WhatsApp agent) and tools that only run locally (WebScrape,
- * Video Vault) are deliberately left out — those slides keep just "Book a call".
- */
-export const PROJECT_LIVE_URLS: Record<string, string> = {
-  "expiry-desk": "https://www.expirydesk.co.za",
-  "florida-day-hospital": "https://www.floridadayhospital.co.za",
-  "selantra-beauty": "https://beauty.selantra.co.za",
-  "bree-blog": "https://bree-s-blog.vercel.app",
-  "off-the-clock": "https://off-the-clock-cursor.vercel.app",
-  valhalla: "https://photography-1-omega.vercel.app",
-  "linkedin-autoposter": "https://linkedin-auto-post-two.vercel.app",
-  excavation: "https://excavation-virid.vercel.app",
-  "trivia-reel": "https://quizhub-lyart.vercel.app",
 };
 
 /**

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { useDeviceProfile } from "@/hooks/use-device-profile";
 import { useSectionInView } from "@/hooks/use-section-in-view";
 import { track } from "@vercel/analytics";
-import { CONTACT_EMAIL, CONTACT_WHATSAPP_URL } from "@/lib/site";
+import { CONTACT_EMAIL, whatsappLink } from "@/lib/site";
 import { openBookingForm } from "@/lib/open-booking-form";
 
 const QUESTION = "HAVE A MESSY BUSINESS PROCESS?";
@@ -434,7 +434,7 @@ export function FinalCtaSection() {
             <span>Book a call</span>
           </a>
           <a
-            href={CONTACT_WHATSAPP_URL}
+            href={whatsappLink("builds")}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("whatsapp_click", { source: "final-cta" })}

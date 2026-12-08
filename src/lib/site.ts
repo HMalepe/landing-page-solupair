@@ -19,9 +19,19 @@ export const BUDGET_OPTIONS = [
 export const CONTACT_EMAIL = `info@${SITE_HOST}`;
 export const CONTACT_PHONE = "+27624760899";
 export const CONTACT_PHONE_DISPLAY = "+27 62 476 0899";
-export const CONTACT_WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(
-  "Hi Solupair, I'd like to talk about a project.",
-)}`;
+/** First lines for WhatsApp links, written as the visitor would type them. Each names
+ * where on the site the chat started, so the inbox shows which section produced it. */
+const WHATSAPP_MESSAGES = {
+  site: "Hi Holiday, I found Solupair online and want to talk about a project.",
+  hero: "Hi Holiday, I saw the Solupair site. I have a process that is still being done by hand, can we talk?",
+  builds:
+    "Hi Holiday, I was looking at your builds on solupair.co.za. I want something similar for my business.",
+  contact: "Hi Holiday, I have a question about Solupair.",
+} as const;
+
+export function whatsappLink(section: keyof typeof WHATSAPP_MESSAGES = "site") {
+  return `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(WHATSAPP_MESSAGES[section])}`;
+}
 
 export function absoluteUrl(path = "/") {
   const normalized = path.startsWith("/") ? path : `/${path}`;

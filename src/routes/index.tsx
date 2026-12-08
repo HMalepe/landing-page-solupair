@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { track } from "@vercel/analytics";
+import { openBookingForm } from "@/lib/open-booking-form";
+import { whatsappLink } from "@/lib/site";
 import { ContactSection } from "@/components/contact-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { ProjectsSection } from "@/components/projects-section";
@@ -72,19 +75,11 @@ function Hero() {
         <div className="hero-copy-stack w-full min-w-0">
           <div className="hero-reveal hero-reveal--eyebrow flex justify-center">
             <p className="hero-eyebrow">
-              Automation
+              Johannesburg &amp; Cape Town
               <span className="hero-eyebrow-sep" aria-hidden>
                 .
               </span>
-              Dashboards
-              <span className="hero-eyebrow-sep" aria-hidden>
-                .
-              </span>
-              Websites
-              <span className="hero-eyebrow-sep" aria-hidden>
-                .
-              </span>
-              WhatsApp
+              Remote-first
             </p>
           </div>
 
@@ -92,21 +87,43 @@ function Hero() {
             <div className="hero-headline-scrim" aria-hidden />
 
             <h1 className="relative z-[1] w-full min-w-0 text-center">
-              <span className="hero-headline hero-headline-text hero-headline-text--a hero-reveal hero-reveal--headline-a">
-                <span className="hero-headline-line">DIGITAL</span>{" "}
-                <span className="hero-headline-line hero-headline-gradient">SOLUTIONS</span>
+              <span className="hero-headline hero-headline-text hero-headline-text--long hero-headline-text--a hero-reveal hero-reveal--headline-a">
+                <span className="hero-headline-line">YOUR CUSTOMERS</span>{" "}
+                <span className="hero-headline-line hero-headline-gradient">BOOK AND PAY</span>
               </span>
-              <span className="hero-headline hero-headline-text hero-headline-text--b hero-reveal hero-reveal--headline-b">
-                <span className="hero-headline-line hero-headline-phrase">FOR YOUR</span>{" "}
-                <span className="hero-headline-line hero-headline-phrase">BUSINESS</span>
+              <span className="hero-headline hero-headline-text hero-headline-text--long hero-headline-text--b hero-reveal hero-reveal--headline-b">
+                <span className="hero-headline-line hero-headline-phrase">INSIDE</span>{" "}
+                <span className="hero-headline-line hero-headline-phrase">WHATSAPP.</span>
               </span>
             </h1>
           </div>
 
           <p className="hero-subheading hero-reveal hero-reveal--subheading text-center">
-            Premium websites, dashboards and automated workflows for teams that need smoother
-            bookings, sharper visibility and faster operations.
+            No payment links sent by hand, no missed messages, no double bookings. Solupair builds
+            the agent that does it, the dashboard behind it, and the site it sits on.
           </p>
+
+          <div className="hero-cta-row hero-reveal hero-reveal--subheading">
+            <a
+              href={whatsappLink("hero")}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("whatsapp_click", { source: "hero" })}
+              className="hero-btn hero-btn--primary touch-target"
+            >
+              <span>Message us on WhatsApp</span>
+            </a>
+            <a
+              href="#book"
+              onClick={(e) => {
+                e.preventDefault();
+                openBookingForm();
+              }}
+              className="hero-btn hero-btn--secondary touch-target"
+            >
+              <span>Book a call</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -115,7 +132,11 @@ function Hero() {
 
 function NovaHome() {
   return (
-    <main id="main" tabIndex={-1} className="scroll-snap-canvas min-h-[100dvh] bg-background font-sans text-foreground">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="scroll-snap-canvas min-h-[100dvh] bg-background font-sans text-foreground"
+    >
       <Hero />
       <ProjectsSection />
       <FinalCtaSection />

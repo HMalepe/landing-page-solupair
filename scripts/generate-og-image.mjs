@@ -63,11 +63,11 @@ const html = `<!doctype html>
   .glow--cyan { width: 520px; height: 520px; left: -140px; top: -160px; background: ${BRAND_CYAN}; }
   .glow--pink { width: 480px; height: 480px; right: -120px; bottom: -140px; background: ${BRAND_PINK}; }
   .glow--purple { width: 360px; height: 360px; right: 260px; top: -120px; background: ${BRAND_PURPLE}; opacity: 0.35; }
-  .wordmark { position: relative; height: 56px; margin-bottom: 48px; }
+  .wordmark { position: relative; height: 56px; margin-bottom: 36px; }
   .headline {
     position: relative;
     font-weight: 800;
-    font-size: 66px;
+    font-size: 60px;
     line-height: 1.05;
     letter-spacing: -0.02em;
     color: #ffffff;
@@ -97,7 +97,7 @@ const html = `<!doctype html>
     <div class="glow glow--pink"></div>
     <div class="glow glow--purple"></div>
     <img class="wordmark" src="data:image/png;base64,${wordmarkBase64}" />
-    <div class="headline">DIGITAL <span class="accent">SOLUTIONS</span><br />FOR YOUR BUSINESS</div>
+    <div class="headline">YOUR CUSTOMERS<br /><span class="accent">BOOK AND PAY</span><br />INSIDE WHATSAPP.</div>
     <div class="eyebrow">Websites<span class="sep">·</span>Dashboards<span class="sep">·</span>WhatsApp automation<span class="sep">·</span>South Africa</div>
   </div>
 </body>
@@ -111,7 +111,7 @@ const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } 
 await page.setContent(html);
 await page.waitForTimeout(150); // let the embedded font settle before capture
 const buffer = await page.screenshot({ type: "png" });
-writeFileSync(join(root, "public/og-image-v2.png"), buffer);
+writeFileSync(join(root, "public/og-image-v3.png"), buffer);
 await browser.close();
 
-console.log(`Wrote public/og-image-v2.png (${WIDTH}x${HEIGHT})`);
+console.log(`Wrote public/og-image-v3.png (${WIDTH}x${HEIGHT})`);

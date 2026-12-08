@@ -5539,3 +5539,112 @@ body {
 main:focus {
   outline: none;
 }
+
+/* ---- Trust layer ------------------------------------------------------- */
+
+/* The book-and-pay headline is longer than the old two-word lines. */
+.hero-headline-text--long {
+  font-size: clamp(2rem, 6.4vw, 5.4rem);
+}
+
+@media (min-width: 1024px) {
+  .hero-headline-text--long {
+    font-size: clamp(2.8rem, 5.2vw, 5.4rem);
+  }
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.25rem, 3vh, 1.75rem);
+}
+
+.projects-proof {
+  display: block;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.projects-proof__dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  vertical-align: 0.08em;
+  border-radius: 999px;
+  background: #3ddc84;
+  box-shadow: 0 0 10px #3ddc84;
+}
+
+.projects-proof__resp {
+  color: var(--text-dim);
+}
+
+@media (max-width: 639px) {
+  .projects-proof__resp {
+    display: block;
+  }
+
+  .projects-proof__sep {
+    display: none;
+  }
+}
+
+.build-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.build-status-chip--live {
+  border-color: rgba(61, 220, 132, 0.45);
+  background: rgba(61, 220, 132, 0.12);
+}
+
+.build-status-chip--own,
+.build-status-chip--internal,
+.build-status-chip--concept {
+  color: var(--text-soft);
+}
+
+.build-status-chip__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: #3ddc84;
+  box-shadow: 0 0 8px #3ddc84;
+}
+
+.projects-data-note {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.projects-mobile-caption .build-status-chip {
+  margin-top: 0.6rem;
+}
+
+.contact-details-note {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
