@@ -17,8 +17,9 @@ export const BUDGET_OPTIONS = [
 ] as const;
 
 export const CONTACT_EMAIL = `info@${SITE_HOST}`;
-export const CONTACT_PHONE = "+27624760899";
-export const CONTACT_PHONE_DISPLAY = "+27 62 476 0899";
+/** The number Holiday answers in person. The WhatsApp agent demo runs on a separate line. */
+export const CONTACT_PHONE = "+27846084968";
+export const CONTACT_PHONE_DISPLAY = "+27 84 608 4968";
 /** First lines for WhatsApp links, written as the visitor would type them. Each names
  * where on the site the chat started, so the inbox shows which section produced it. */
 const WHATSAPP_MESSAGES = {
@@ -27,6 +28,7 @@ const WHATSAPP_MESSAGES = {
   builds:
     "Hi Holiday, I was looking at your builds on solupair.co.za. I want something similar for my business.",
   contact: "Hi Holiday, I have a question about Solupair.",
+  founder: "Hi Holiday, I read about you on the Solupair site and want to talk about a project.",
 } as const;
 
 export function whatsappLink(section: keyof typeof WHATSAPP_MESSAGES = "site") {

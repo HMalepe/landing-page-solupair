@@ -4,6 +4,7 @@ import { openBookingForm } from "@/lib/open-booking-form";
 import { whatsappLink } from "@/lib/site";
 import { ContactSection } from "@/components/contact-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
+import { FounderSection } from "@/components/founder-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { SiteHeader } from "@/components/site-header";
 
@@ -139,6 +140,7 @@ function NovaHome() {
     >
       <Hero />
       <ProjectsSection />
+      <FounderSection />
       <FinalCtaSection />
       <ContactSection />
     </main>
