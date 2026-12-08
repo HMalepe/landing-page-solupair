@@ -1,0 +1,8 @@
+/* Motion kit stylesheets, in the kit's required order. They sit in their own
+   cascade layer, placed after Tailwind's base (so preflight does not undo
+   .sp-media and the split-text masks) but before components and utilities and
+   before every unlayered site rule, so the site's own styling always wins. */
+@import "./brand/solupair.brand.css" layer(motion-kit);
+@import "./engine/styles/system.css" layer(motion-kit);
+@import "./engine/styles/progressive-blur.css" layer(motion-kit);
+@import "./engine/styles/grain.css" layer(motion-kit);

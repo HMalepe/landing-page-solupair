@@ -7,7 +7,7 @@ import {
   type ShowcaseSliderHandle,
 } from "@/components/project-showcase-slider";
 import { PROJECT_SHOWCASES, PROJECT_TRY_LINKS } from "@/components/project-showcases";
-import { BUILD_FACTS, proofLine, statusLabel } from "@/data/build-facts";
+import { BUILD_FACTS, proofCounts, statusLabel } from "@/data/build-facts";
 import { SITE_FACTS } from "@/data/site-facts";
 import { track } from "@vercel/analytics";
 import { ProjectValueCards } from "@/components/project-value-cards";
@@ -65,7 +65,7 @@ export function ProjectsSection() {
   const tryLink = PROJECT_TRY_LINKS[project.id];
   const liveUrl = facts?.liveUrl ?? tryLink?.url;
   const liveLabel = facts?.liveUrl ? "View live site" : tryLink?.label;
-  const proof = proofLine();
+  const proof = proofCounts();
 
   const syncCarousel = useCallback((state: ShowcaseCarouselState) => {
     setCarousel(state);
@@ -125,6 +125,7 @@ export function ProjectsSection() {
           <div className="projects-header-main">
             <motion.h2
               id="projects-heading"
+              data-weight="300 900"
               className="projects-heading font-display font-black uppercase tracking-tighter text-foreground"
               {...revealProps(reduceMotion, sectionInView, 0)}
             >
@@ -142,13 +143,21 @@ export function ProjectsSection() {
             >
               Swipe, tap arrows, dots or cards below to browse builds.
             </motion.p>
-            {proof && (
+            {proof.delivered > 0 && (
               <motion.p
                 className="projects-proof"
                 {...revealProps(reduceMotion, sectionInView, 0.06)}
               >
                 <span className="projects-proof__dot" aria-hidden />
-                {proof}
+                <span data-count={proof.delivered}>{proof.delivered}</span> client builds delivered
+                · <span data-count={proof.live}>{proof.live}</span> live today
+                {proof.own > 0 && (
+                  <>
+                    {" "}
+                    · plus <span data-count={proof.own}>{proof.own}</span> of our own products and
+                    tools
+                  </>
+                )}
                 {SITE_FACTS.responseTime && (
                   <span className="projects-proof__resp">
                     <span className="projects-proof__sep"> · </span>We reply{" "}

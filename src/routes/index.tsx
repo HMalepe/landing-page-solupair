@@ -5,6 +5,7 @@ import { whatsappLink } from "@/lib/site";
 import { ContactSection } from "@/components/contact-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { FounderSection } from "@/components/founder-section";
+import { MotionRoot } from "@/motion-kit/motion-root";
 import { ProjectsSection } from "@/components/projects-section";
 import { SiteHeader } from "@/components/site-header";
 
@@ -73,7 +74,7 @@ function Hero() {
       </div>
 
       <div className="hero-content relative z-20 mx-auto flex w-full max-w-7xl flex-col items-center justify-start safe-area-x md:z-10 md:flex-1 md:justify-center">
-        <div className="hero-copy-stack w-full min-w-0">
+        <div className="hero-copy-stack w-full min-w-0" data-exit>
           <div className="hero-reveal hero-reveal--eyebrow flex justify-center">
             <p className="hero-eyebrow">
               Johannesburg &amp; Cape Town
@@ -105,15 +106,17 @@ function Hero() {
           </p>
 
           <div className="hero-cta-row hero-reveal hero-reveal--subheading">
-            <a
-              href={whatsappLink("hero")}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { source: "hero" })}
-              className="hero-btn hero-btn--primary touch-target"
-            >
-              <span>Message us on WhatsApp</span>
-            </a>
+            <span className="hero-cta-magnet" data-magnetic=".35">
+              <a
+                href={whatsappLink("hero")}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("whatsapp_click", { source: "hero" })}
+                className="hero-btn hero-btn--primary touch-target"
+              >
+                <span data-magnetic-label>Message us on WhatsApp</span>
+              </a>
+            </span>
             <a
               href="#book"
               onClick={(e) => {
@@ -143,6 +146,8 @@ function NovaHome() {
       <FounderSection />
       <FinalCtaSection />
       <ContactSection />
+      {/* Last child, so it boots only after everything above it has hydrated. */}
+      <MotionRoot />
     </main>
   );
 }

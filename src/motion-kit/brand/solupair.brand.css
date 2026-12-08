@@ -1,0 +1,69 @@
+/* ============================================================
+   BRAND — SOLUPAIR (Pty) Ltd · solupair.co.za
+   Derived from the live site on 7 Dec 2026.
+   Base surface rgb(16,8,58) and the cyan→magenta ramp are the
+   client's existing identity and were kept. The violet bridge
+   stop and the four-step surface ladder are additions.
+   ============================================================ */
+
+:root{
+  /* Surface ladder — the site previously ran one flat navy
+     top to bottom, which is why it read flat. */
+  --sp-void:   #06031a;
+  --sp-navy:   #10083a;   /* the existing body colour, preserved */
+  --sp-panel:  #170d4c;
+  --sp-raise:  #1f1264;
+
+  --sp-hair:   rgba(255,255,255,.09);
+  --sp-hair-2: rgba(255,255,255,.16);
+
+  --sp-ink:    #f6f5ff;
+  --sp-ink-2:  rgba(246,245,255,.68);
+  --sp-ink-3:  rgba(246,245,255,.42);
+
+  /* Existing cyan and magenta kept. Violet added as the bridge
+     so the ramp stops reading as a stock two-stop gradient. */
+  --sp-cyan:    #35d6ec;
+  --sp-violet:  #7c5cff;
+  --sp-magenta: #ee62d6;
+  --sp-accent:  var(--sp-cyan);
+  --sp-ramp: linear-gradient(100deg,
+    var(--sp-cyan) 0%, var(--sp-violet) 48%, var(--sp-magenta) 100%);
+
+  /* Page tone follows the site's own tokens, so the engine's html/body rules
+     paint exactly what the site already paints. */
+  --sp-bg: var(--color-background, var(--sp-navy));
+  --sp-fg: var(--color-foreground, var(--sp-ink));
+
+  /* Default feel. Solupair sells operational calm, not hype. */
+  --e-out:   cubic-bezier(.16,1,.3,1);
+  --e-inout: cubic-bezier(.76,0,.24,1);
+  --e-soft:  cubic-bezier(.33,1,.68,1);
+  --t-fast:  .22s;
+  --t-base:  .45s;
+  --t-slow:  .9s;
+
+  /* 1.26 ratio. The old site ran h1 and h2 within a few px. */
+  --fs-micro: clamp(.68rem,.62rem + .18vw,.78rem);
+  --fs-body:  clamp(.95rem,.9rem + .25vw,1.08rem);
+  --fs-lead:  clamp(1.1rem,1rem + .6vw,1.45rem);
+  --fs-h3:    clamp(1.4rem,1.1rem + 1.3vw,2.1rem);
+  --fs-h2:    clamp(2rem,1.3rem + 3vw,3.9rem);
+  --fs-h1:    clamp(2.9rem,1.5rem + 6.4vw,7.4rem);
+  --fs-mega:  clamp(4rem,1rem + 14vw,15rem);
+
+  --gut:    clamp(1.1rem,4vw,3.5rem);
+  --rad:    14px;
+  --rad-lg: 22px;
+  --sp-dur: 1;
+
+  /* Derived accents the engine paints with. */
+  --sp-spot-wash: rgba(124,92,255,.17);   /* --sp-violet at 17% */
+  --sp-on-accent: #0a0527;                /* on the filled gradient button */
+  --sp-scrim:     rgba(6,3,26,.82);       /* --sp-void at 82% */
+
+
+  /* Geist Variable is already bundled on the site, so the
+     weight-morph effect works without adding a single byte. */
+  /* Fonts come from the site (Geist Variable, already bundled), not from here. */
+}
