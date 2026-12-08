@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ContactHelixBackground } from "@/components/contact-helix-background";
 import { LeadForm } from "@/components/lead-form";
 import { useSectionInView } from "@/hooks/use-section-in-view";
-import { CONTACT_WHATSAPP_URL } from "@/lib/site";
+import { SITE_FACTS } from "@/data/site-facts";
+import { LEGAL_NAME, whatsappLink } from "@/lib/site";
 import { BOOKING_FORM_EVENT, openBookingForm } from "@/lib/open-booking-form";
 
 function revealBookingForm() {
@@ -85,7 +86,7 @@ export function ContactSection() {
             <div className="contact-details-block">
               <div className="contact-details-label">WhatsApp</div>
               <a
-                href={CONTACT_WHATSAPP_URL}
+                href={whatsappLink("contact")}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("whatsapp_click", { source: "contact" })}
@@ -94,7 +95,24 @@ export function ContactSection() {
                 <WhatsAppIcon className="size-[1.15em] shrink-0" />
                 Message us on WhatsApp
               </a>
+              {SITE_FACTS.responseTime && (
+                <p className="contact-details-note">We reply {SITE_FACTS.responseTime}.</p>
+              )}
             </div>
+            {SITE_FACTS.pricing.floor && (
+              <div className="contact-details-block">
+                <div className="contact-details-label">What it costs</div>
+                <p className="contact-details-copy">
+                  {SITE_FACTS.pricing.floor}. {SITE_FACTS.pricing.note}
+                </p>
+                <Link
+                  to="/pricing"
+                  className="contact-text-link mt-1 inline-block text-sm text-text-soft hover:text-brand-cyan"
+                >
+                  Build an estimate
+                </Link>
+              </div>
+            )}
             <div className="contact-details-block">
               <div className="contact-details-label">Location</div>
               <p className="contact-details-copy">
@@ -126,7 +144,11 @@ export function ContactSection() {
         </div>
 
         <div className="safe-area-bottom contact-footer">
-          <p className="contact-footer-copy">© 2026 Solupair Pty Ltd. All rights reserved.</p>
+          <p className="contact-footer-copy">
+            © 2026 {LEGAL_NAME}
+            {SITE_FACTS.registration ? ` · Reg ${SITE_FACTS.registration}` : ""}. All rights
+            reserved.
+          </p>
           <nav className="contact-footer-nav" aria-label="Legal">
             <Link to="/privacy" className="contact-footer-link">
               Privacy

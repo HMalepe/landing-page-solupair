@@ -6,7 +6,9 @@ import {
   type ShowcaseCarouselState,
   type ShowcaseSliderHandle,
 } from "@/components/project-showcase-slider";
-import { PROJECT_LIVE_URLS, PROJECT_SHOWCASES, PROJECT_TRY_LINKS } from "@/components/project-showcases";
+import { PROJECT_SHOWCASES, PROJECT_TRY_LINKS } from "@/components/project-showcases";
+import { BUILD_FACTS, proofLine, statusLabel } from "@/data/build-facts";
+import { SITE_FACTS } from "@/data/site-facts";
 import { track } from "@vercel/analytics";
 import { ProjectValueCards } from "@/components/project-value-cards";
 import { useDeviceProfile } from "@/hooks/use-device-profile";
@@ -16,6 +18,16 @@ import { openBookingForm } from "@/lib/open-booking-form";
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 const MOTION_DURATION = 0.45;
 const projects = PROJECT_SHOWCASES;
+
+/** Says plainly what a build is: a live client site, a delivered client build, or our own work. */
+function BuildStatusChip({ facts }: { facts: NonNullable<(typeof BUILD_FACTS)[string]> }) {
+  return (
+    <span className={`build-status-chip build-status-chip--${facts.status}`}>
+      {facts.status === "live" && <i className="build-status-chip__dot" aria-hidden />}
+      {statusLabel(facts)}
+    </span>
+  );
+}
 
 // Opacity-only on purpose: this reveal fires while the visitor is still
 // scrolling, and any translate/scale here moves content against the scroll
@@ -49,9 +61,11 @@ export function ProjectsSection() {
   const { prefersReducedMotion: reduceMotion } = useDeviceProfile();
 
   const project = projects[carousel.index];
+  const facts = BUILD_FACTS[project.id];
   const tryLink = PROJECT_TRY_LINKS[project.id];
-  const liveUrl = PROJECT_LIVE_URLS[project.id] ?? tryLink?.url;
-  const liveLabel = PROJECT_LIVE_URLS[project.id] ? "View live site" : tryLink?.label;
+  const liveUrl = facts?.liveUrl ?? tryLink?.url;
+  const liveLabel = facts?.liveUrl ? "View live site" : tryLink?.label;
+  const proof = proofLine();
 
   const syncCarousel = useCallback((state: ShowcaseCarouselState) => {
     setCarousel(state);
@@ -128,6 +142,21 @@ export function ProjectsSection() {
             >
               Swipe, tap arrows, dots or cards below to browse builds.
             </motion.p>
+            {proof && (
+              <motion.p
+                className="projects-proof"
+                {...revealProps(reduceMotion, sectionInView, 0.06)}
+              >
+                <span className="projects-proof__dot" aria-hidden />
+                {proof}
+                {SITE_FACTS.responseTime && (
+                  <span className="projects-proof__resp">
+                    <span className="projects-proof__sep"> · </span>We reply{" "}
+                    {SITE_FACTS.responseTime}
+                  </span>
+                )}
+              </motion.p>
+            )}
           </div>
         </header>
 
@@ -179,9 +208,10 @@ export function ProjectsSection() {
                       transition={{ duration: 0.5, ease: REVEAL_EASE }}
                     >
                       <div className="projects-card-overlay__meta mb-1 flex items-center justify-between gap-2 sm:mb-2">
-                        <div className="projects-card-overlay__counter font-mono text-[10px] tracking-[0.18em] text-text-soft sm:text-sm sm:tracking-[0.2em]">
+                        <div className="projects-card-overlay__counter inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-text-soft sm:text-sm sm:tracking-[0.2em]">
                           {String(carousel.index + 1).padStart(2, "0")} /{" "}
                           {String(projects.length).padStart(2, "0")}
+                          {facts && <BuildStatusChip facts={facts} />}
                         </div>
                         <span className="projects-card-overlay__tag rounded-full border border-glass bg-glass-bg px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.14em] text-foreground backdrop-blur sm:px-3 sm:py-1 sm:text-xs sm:tracking-[0.18em]">
                           {project.tag}
@@ -189,9 +219,14 @@ export function ProjectsSection() {
                       </div>
 
                       <div className="projects-card-overlay__copy flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-                        <h3 className="project-showcase-title min-w-0 font-display font-black tracking-tight text-foreground">
-                          {project.name}
-                        </h3>
+                        <div className="min-w-0">
+                          <h3 className="project-showcase-title min-w-0 font-display font-black tracking-tight text-foreground">
+                            {project.name}
+                          </h3>
+                          {facts?.dataNote && (
+                            <p className="projects-data-note">{facts.dataNote}</p>
+                          )}
+                        </div>
                         <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:gap-3 sm:self-auto">
                           {liveUrl && (
                             <a
@@ -241,7 +276,9 @@ export function ProjectsSection() {
                   </span>
                   <span className="projects-mobile-caption__tag">{project.tag}</span>
                 </div>
+                {facts && <BuildStatusChip facts={facts} />}
                 <h3 className="projects-mobile-caption__title">{project.name}</h3>
+                {facts?.dataNote && <p className="projects-data-note">{facts.dataNote}</p>}
                 <a
                   href="#book"
                   onClick={(e) => {
