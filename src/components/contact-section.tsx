@@ -105,6 +105,9 @@ export function ContactSection() {
                 <p className="contact-details-copy">
                   {SITE_FACTS.pricing.floor}. {SITE_FACTS.pricing.note}
                 </p>
+                {SITE_FACTS.pricing.retainer && (
+                  <p className="contact-details-note">{SITE_FACTS.pricing.retainer}</p>
+                )}
                 <Link
                   to="/pricing"
                   className="contact-text-link mt-1 inline-block text-sm text-text-soft hover:text-brand-cyan"
@@ -146,8 +149,8 @@ export function ContactSection() {
         <div className="safe-area-bottom contact-footer">
           <p className="contact-footer-copy">
             © 2026 {LEGAL_NAME}
-            {SITE_FACTS.registration ? ` · Reg ${SITE_FACTS.registration}` : ""}. All rights
-            reserved.
+            {SITE_FACTS.company.registration ? ` · Reg ${SITE_FACTS.company.registration}` : ""}
+            {SITE_FACTS.company.bbbee ? ` · ${SITE_FACTS.company.bbbee}` : ""}. All rights reserved.
           </p>
           <nav className="contact-footer-nav" aria-label="Legal">
             <Link to="/privacy" className="contact-footer-link">

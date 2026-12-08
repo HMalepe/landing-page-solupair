@@ -5648,3 +5648,95 @@ main:focus {
   font-size: 0.875rem;
   color: var(--text-dim);
 }
+
+/* ---- Founder ------------------------------------------------------------ */
+
+.founder-section {
+  z-index: 2;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--bg-main) 94%, var(--bg-deep));
+}
+
+.founder-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .founder-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+}
+
+.founder-photo {
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.founder-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.founder-name {
+  margin-top: 0.75rem;
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  line-height: 1;
+}
+
+.founder-role {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--brand-cyan);
+}
+
+.founder-bio {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.founder-promises {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+  max-width: 38rem;
+  font-size: 0.9375rem;
+  color: var(--text-main);
+}
+
+.founder-promises li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.founder-promises li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.55em;
+  width: 0.55rem;
+  height: 0.3rem;
+  border-left: 2px solid #3ddc84;
+  border-bottom: 2px solid #3ddc84;
+  transform: rotate(-45deg);
+}
+
+.founder-cta {
+  display: inline-flex;
+  margin-top: 1.75rem;
+}
