@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://solupair.co.za/sitemap.xml
+Sitemap: https://www.solupair.co.za/sitemap.xml

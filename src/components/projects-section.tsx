@@ -149,13 +149,23 @@ export function ProjectsSection() {
                 {...revealProps(reduceMotion, sectionInView, 0.06)}
               >
                 <span className="projects-proof__dot" aria-hidden />
-                <span data-count={proof.delivered}>{proof.delivered}</span> client builds delivered
-                · <span data-count={proof.live}>{proof.live}</span> live today
+                <span className="sr-only">{proof.delivered}</span>
+                <span data-count={proof.delivered} aria-hidden="true">
+                  {proof.delivered}
+                </span>{" "}
+                client builds delivered · <span className="sr-only">{proof.live}</span>
+                <span data-count={proof.live} aria-hidden="true">
+                  {proof.live}
+                </span>{" "}
+                live today
                 {proof.own > 0 && (
                   <>
                     {" "}
-                    · plus <span data-count={proof.own}>{proof.own}</span> of our own products and
-                    tools
+                    · plus <span className="sr-only">{proof.own}</span>
+                    <span data-count={proof.own} aria-hidden="true">
+                      {proof.own}
+                    </span>{" "}
+                    of our own products and tools
                   </>
                 )}
                 {SITE_FACTS.responseTime && (
@@ -325,6 +335,9 @@ export function ProjectsSection() {
                   key={item.id}
                   type="button"
                   role="tab"
+                  // Roving tab stop: only the current dot is in the tab order; the
+                  // project cards below already give every project its own stop.
+                  tabIndex={index === carousel.index ? 0 : -1}
                   aria-label={`Show ${item.cardTitle} project`}
                   aria-selected={index === carousel.index}
                   aria-controls="projects-carousel-panel"
@@ -368,6 +381,9 @@ export function ProjectsSection() {
                   key={item.id}
                   type="button"
                   role="tab"
+                  // Roving tab stop: only the current dot is in the tab order; the
+                  // project cards below already give every project its own stop.
+                  tabIndex={index === carousel.index ? 0 : -1}
                   aria-label={`Show ${item.cardTitle} project`}
                   aria-selected={index === carousel.index}
                   onClick={() => goToProject(index)}
