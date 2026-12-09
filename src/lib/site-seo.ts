@@ -1,5 +1,6 @@
 /** Search & social preview copy — keep title ≤60 chars, description ≤160 for Google. */
-export const SITE_URL = "https://solupair.co.za";
+/** Served from www; the bare domain redirects here, so canonical URLs must use it too. */
+export const SITE_URL = "https://www.solupair.co.za";
 
 export const SITE_TITLE = "Solupair — Websites, Dashboards & WhatsApp Automation";
 

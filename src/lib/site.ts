@@ -1,6 +1,7 @@
 /** Production site — matches Vercel custom domain */
 export const SITE_HOST = "solupair.co.za";
-export const SITE_URL = `https://${SITE_HOST}`;
+/** The address the site is actually served from (the bare domain 308-redirects here). */
+export const SITE_URL = `https://www.${SITE_HOST}`;
 export const SITE_NAME = "Solupair";
 export const LEGAL_NAME = "Solupair Pty Ltd";
 export const SITE_TAGLINE = "South African design and software — grounded, human, built to grow.";

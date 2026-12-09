@@ -78,6 +78,19 @@ export const ProjectShowcaseSlider = forwardRef<ShowcaseSliderHandle, ProjectSho
     );
 
     const [selectedIndex, setSelectedIndex] = useState(0);
+    // Slides render their preview (and download its screenshots) only once they are
+    // the current slide or next to it. Rendering all fifteen up front cost ~2 MB on
+    // first load for slides most visitors never reach.
+    const [rendered, setRendered] = useState<ReadonlySet<number>>(
+      () => new Set(nearIndices(0, slides.length)),
+    );
+    useEffect(() => {
+      setRendered((prev) => {
+        const near = nearIndices(selectedIndex, slides.length);
+        if (near.every((i) => prev.has(i))) return prev;
+        return new Set([...prev, ...near]);
+      });
+    }, [selectedIndex, slides.length]);
 
     const applySelectedSlideVisibility = useCallback(
       (index: number) => {
@@ -180,7 +193,9 @@ export const ProjectShowcaseSlider = forwardRef<ShowcaseSliderHandle, ProjectSho
                 inert={index !== selectedIndex ? true : undefined}
               >
                 <div className="projects-embla__slide-inner">
-                  <slide.Preview isActive={index === selectedIndex} />
+                  {rendered.has(index) ? (
+                    <slide.Preview isActive={index === selectedIndex} />
+                  ) : null}
                 </div>
               </div>
             ))}
@@ -194,5 +209,11 @@ export const ProjectShowcaseSlider = forwardRef<ShowcaseSliderHandle, ProjectSho
     );
   },
 );
+
+/** The slide itself and its neighbours on both sides (the carousel loops). */
+function nearIndices(index: number, count: number) {
+  if (count === 0) return [];
+  return [index, (index + 1) % count, (index - 1 + count) % count];
+}
 
 export type { Slide as ShowcaseSlide };
