@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MotionRoot } from "@/motion-kit/motion-root";
 import { WhatWeBuildPageContent } from "@/components/what-we-build-page";
 import { WhatWeBuildRouteSkeleton } from "@/components/route-loading-skeleton";
 import { SiteHeader } from "@/components/site-header";
@@ -21,13 +22,19 @@ export const Route = createFileRoute("/what-we-build")({
 
 function WhatWeBuildPage() {
   return (
-    <main id="main" tabIndex={-1} className="build-page min-h-[100dvh] bg-background font-sans text-foreground">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="build-page min-h-[100dvh] bg-background font-sans text-foreground"
+    >
       <div className="build-direction build-page-shell relative isolate min-h-[100dvh] overflow-x-clip">
         <div className="build-direction-glow build-direction-glow--left" aria-hidden />
         <div className="build-direction-glow build-direction-glow--right" aria-hidden />
         <SiteHeader sticky />
         <WhatWeBuildPageContent />
       </div>
+      {/* Last child, so it boots only after the page above has hydrated. */}
+      <MotionRoot />
     </main>
   );
 }

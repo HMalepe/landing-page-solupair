@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MotionRoot } from "@/motion-kit/motion-root";
 import { useState } from "react";
 import { LeadForm, type LeadFormQuotePrefill } from "@/components/lead-form";
 import { QuoteBuilderSection } from "@/components/quote-builder-section";
@@ -25,11 +26,17 @@ function PricingPage() {
 
   const lockQuote = (next: LeadFormQuotePrefill) => {
     setQuote(next);
-    document.getElementById("pricing-booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document
+      .getElementById("pricing-booking")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <main id="main" tabIndex={-1} className="pricing-page min-h-[100dvh] bg-background font-sans text-foreground">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="pricing-page min-h-[100dvh] bg-background font-sans text-foreground"
+    >
       <div className="relative isolate min-h-[100dvh] overflow-x-clip">
         <SiteHeader sticky />
         <QuoteBuilderSection onLockQuote={lockQuote} />
@@ -42,6 +49,8 @@ function PricingPage() {
           </div>
         </section>
       </div>
+      {/* Last child, so it boots only after the page above has hydrated. */}
+      <MotionRoot />
     </main>
   );
 }

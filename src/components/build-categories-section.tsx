@@ -15,6 +15,7 @@ export function BuildCategoriesSection() {
         </p>
         <h2
           id="build-categories-heading"
+          data-weight="300 900"
           className="build-categories__heading build-reveal build-reveal--heading font-display font-black uppercase tracking-tighter text-foreground"
         >
           {BUILD_CATEGORY_INTRO.heading}

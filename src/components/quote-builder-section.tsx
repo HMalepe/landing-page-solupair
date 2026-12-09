@@ -90,6 +90,8 @@ export function QuoteBuilderSection({ onLockQuote }: QuoteBuilderSectionProps) {
           <p className="quote-builder-eyebrow">What would this cost?</p>
           <h2
             id="quote-heading"
+            data-weight="300 900"
+            data-weight-once
             className="quote-builder-heading font-display font-black uppercase tracking-tighter text-foreground"
           >
             Build your estimate

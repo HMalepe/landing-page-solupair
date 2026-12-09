@@ -42,10 +42,11 @@ preflight cannot undo the engine's masks. The brand file points `--sp-bg` and
 the site.
 
 ### 6. Boots per page, after hydration
-`MotionRoot` is rendered as the last child of the home page, so it initialises
-only after everything above it has hydrated (booting from the root layout made
-GSAP write styles before React had hydrated the founder section). Other routes
-do not run the engine yet.
+`MotionRoot` is rendered as the last child of each page that uses it (home,
+pricing, what we build), so it initialises only after everything above it has
+hydrated (booting from the root layout made GSAP write styles before React had
+hydrated the founder section). Top-of-page headings use `data-weight-once` (a
+one-time light-to-bold entrance); headings further down scrub with scroll.
 
 ### 7. Lenis smooth scroll is on (desktop wheel only)
 As the kit argues: native touch momentum, real scroller, never in reduced
