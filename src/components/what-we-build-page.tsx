@@ -18,6 +18,8 @@ export function WhatWeBuildPageContent() {
         </p>
         <h1
           id="build-heading"
+          data-weight="300 900"
+          data-weight-once
           className="build-direction-heading build-reveal build-reveal--heading font-display font-black uppercase tracking-tighter text-foreground"
         >
           What we build
@@ -42,7 +44,10 @@ export function WhatWeBuildPageContent() {
         <p className="build-page-eyebrow build-reveal build-reveal--heading">
           Build shapes · starting points
         </p>
-        <h2 className="build-direction-heading build-reveal build-reveal--heading font-display font-black uppercase tracking-tighter text-foreground">
+        <h2
+          data-weight="300 900"
+          className="build-direction-heading build-reveal build-reveal--heading font-display font-black uppercase tracking-tighter text-foreground"
+        >
           Three shapes a build usually takes
         </h2>
         <p className="build-direction-subtitle build-reveal build-reveal--subtitle">
