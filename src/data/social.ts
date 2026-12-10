@@ -4,7 +4,7 @@
  * you want people to land on.
  */
 export const SOCIAL = {
-  instagram: "",
+  instagram: "https://www.instagram.com/solupair",
   linkedin: "",
 } as const;
 
