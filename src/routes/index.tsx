@@ -107,8 +107,8 @@ function Hero() {
           </div>
 
           <p className="hero-subheading hero-reveal hero-reveal--subheading text-center">
-            Solupair is a software company in Johannesburg, Cape Town and the world. We build
-            websites, dashboards and apps for businesses that have outgrown doing things by hand.
+            We build websites, dashboards and WhatsApp bots for South African businesses. Based in
+            Joburg and Cape Town, working with clients anywhere.
           </p>
 
           <div className="hero-cta-row hero-reveal hero-reveal--subheading">

@@ -19,7 +19,7 @@ export function FaqSection() {
             Questions
           </h2>
           <p className="faq-lead" data-reveal>
-            The things people ask before they get in touch. Anything else, ask us on WhatsApp.
+            What people usually ask first. Anything else, just WhatsApp us.
           </p>
           <Link to="/pricing" className="faq-link" data-reveal data-reveal-delay=".1">
             Build an estimate

@@ -135,13 +135,13 @@ export function ProjectsSection() {
               className="projects-hint projects-hint--desktop"
               {...revealProps(reduceMotion, sectionInView, 0.04)}
             >
-              Swipe, use the arrows, dots or cards below to browse builds.
+              Use the arrows or tap a card to look around.
             </motion.p>
             <motion.p
               className="projects-hint projects-hint--mobile"
               {...revealProps(reduceMotion, sectionInView, 0.04)}
             >
-              Swipe, tap arrows, dots or cards below to browse builds.
+              Swipe to look around.
             </motion.p>
             {proof.delivered > 0 && (
               <motion.p
@@ -153,19 +153,19 @@ export function ProjectsSection() {
                 <span data-count={proof.delivered} aria-hidden="true">
                   {proof.delivered}
                 </span>{" "}
-                client builds delivered · <span className="sr-only">{proof.live}</span>
+                client builds · <span className="sr-only">{proof.live}</span>
                 <span data-count={proof.live} aria-hidden="true">
                   {proof.live}
                 </span>{" "}
-                live today
+                live right now
                 {proof.own > 0 && (
                   <>
                     {" "}
-                    · plus <span className="sr-only">{proof.own}</span>
+                    · <span className="sr-only">{proof.own}</span>
                     <span data-count={proof.own} aria-hidden="true">
                       {proof.own}
                     </span>{" "}
-                    of our own products and tools
+                    tools we built for ourselves
                   </>
                 )}
                 {SITE_FACTS.responseTime && (

@@ -15,15 +15,15 @@ export const SITE_FACTS = {
     name: "Holiday Malepe",
     role: "Founder, Solupair",
     bio: [
-      "I founded Solupair to build software for businesses that have outgrown doing things by hand: websites, dashboards, apps and the automations in between.",
-      "So far that has meant a private day hospital, pharmacies, beauty studios, a leadership podcast, a wedding film studio and a spring-water brand, from first sketch to live site.",
+      "I started Solupair because I kept seeing good businesses lose hours to admin a computer could do for them. That means websites, dashboards, apps, and the small automations that connect them.",
+      "So far that's been a private day hospital, pharmacies, beauty studios, a leadership podcast, a wedding film studio and a spring-water brand. I take each one from the first sketch to the live site myself.",
     ],
   },
   /** What a nervous buyer needs to hear before a first payment. Only what we honour. */
   reassurance: [
-    "No charge for a demo or a sample before you commit.",
-    "A fixed quote before any work starts.",
-    "Retainers run month to month. Stop any time.",
+    "A free demo or sample before you pay anything.",
+    "One fixed price, agreed before we start.",
+    "Support is month to month. Cancel whenever.",
   ],
   company: {
     registration: "2026/427340/07",

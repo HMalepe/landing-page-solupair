@@ -6,13 +6,13 @@ import { track } from "@vercel/analytics";
 import { CONTACT_EMAIL, whatsappLink } from "@/lib/site";
 import { openBookingForm } from "@/lib/open-booking-form";
 
-const QUESTION = "HAVE A MESSY BUSINESS PROCESS?";
-const SOLUTION_LEAD = ["WE", "CAN", "TURN", "IT", "INTO", "A"] as const;
-const SOLUTION_HERO = "CLEAN DIGITAL SYSTEM.";
+const QUESTION = "STILL DOING IT ON PAPER?";
+const SOLUTION_LEAD = ["LET'S", "GET", "IT", "OFF", "YOUR"] as const;
+const SOLUTION_HERO = "DESK.";
 const BODY_PHRASES = [
-  "From missed messages to manual spreadsheets,",
-  "Solupair helps turn everyday operational friction",
-  "into smooth digital workflows.",
+  "Or in a spreadsheet only one person understands?",
+  "Show us how you do it now.",
+  "We'll show you what it looks like when the system does it for you.",
 ] as const;
 
 /** Soft cinematic ease — story beats, not snaps */
@@ -362,7 +362,7 @@ export function FinalCtaSection() {
         </h2>
 
         <div className="final-cta-answer font-display font-black uppercase tracking-tighter">
-          <span className="sr-only">We can turn it into a clean digital system.</span>
+          <span className="sr-only">Let's get it off your desk.</span>
           <span aria-hidden className="block">
             <AnimatePresence>
               {showSolution || reduceMotion ? (

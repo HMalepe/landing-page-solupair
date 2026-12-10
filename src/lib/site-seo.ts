@@ -5,7 +5,7 @@ export const SITE_URL = "https://www.solupair.co.za";
 export const SITE_TITLE = "Solupair — Custom Software, Websites & Dashboards";
 
 export const SITE_DESCRIPTION =
-  "Software company in Johannesburg, Cape Town and the world. We build websites, dashboards and apps for businesses that have outgrown doing things by hand.";
+  "We build websites, dashboards and WhatsApp bots for South African businesses. Based in Joburg and Cape Town, working with clients anywhere.";
 
 /** Social preview image — 1200×630, generated from scripts/generate-og-image.mjs — bump the -vN suffix when the image changes */
 export const SITE_OG_IMAGE = "/og-image-v4.png";

@@ -170,9 +170,9 @@ export function ContactSection() {
                     01
                   </span>
                   <div>
-                    <h3 className="contact-step__title">You get in touch</h3>
+                    <h3 className="contact-step__title">Get in touch</h3>
                     <p className="contact-step__copy">
-                      WhatsApp, email or the form. We reply {SITE_FACTS.responseTime}.
+                      WhatsApp, email or the form. We get back to you {SITE_FACTS.responseTime}.
                     </p>
                   </div>
                 </li>
@@ -181,9 +181,9 @@ export function ContactSection() {
                     02
                   </span>
                   <div>
-                    <h3 className="contact-step__title">You see it before you pay</h3>
+                    <h3 className="contact-step__title">See it before you pay</h3>
                     <p className="contact-step__copy">
-                      A demo or a sample, at no charge, before you commit to anything.
+                      We build you a working sample first. You don't pay a cent until you've seen it running.
                     </p>
                   </div>
                 </li>
@@ -192,9 +192,9 @@ export function ContactSection() {
                     03
                   </span>
                   <div>
-                    <h3 className="contact-step__title">You get a fixed quote</h3>
+                    <h3 className="contact-step__title">Get a fixed quote</h3>
                     <p className="contact-step__copy">
-                      Agreed before any work starts. Support after launch is month to month.
+                      One price, in writing, before any work starts. After launch, support is month to month and you can cancel any time.
                     </p>
                   </div>
                 </li>

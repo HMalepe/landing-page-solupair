@@ -1510,7 +1510,7 @@ export const PROJECT_SHOWCASES = [
     explainer: {
       lead: "Any link,",
       accent: "saved in seconds",
-      body: "Paste a link from a major social platform and the video downloads in the background. Filter your library by platform, search by link, download it again or turn a clip into a GIF.",
+      body: "Paste a social media link and it downloads while you carry on. Search your saved clips, download them again or turn one into a GIF.",
     },
     Preview: VideoVaultPreview,
   },
