@@ -33,6 +33,8 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
       "We went from no online shop to taking orders in weeks. The best part: I didn't even pay a deposit before Holiday sent me a sample of my own fully coded e-commerce website. Great work, Holiday!",
+    name: "Sechaba",
+    business: "Aquarise",
     sector: "Beverage",
     source: "Aquarise: draft approved by the client, confirmed by Holiday, 10 Dec 2026",
   },
