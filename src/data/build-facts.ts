@@ -17,6 +17,8 @@ export type BuildStatus = "live" | "shipped" | "own" | "internal" | "concept";
 export type BuildFacts = {
   status: BuildStatus;
   sector?: string;
+  /** Who it was built for or with, when they have agreed to be named. Replaces the sector. */
+  credit?: string;
   liveUrl?: string;
   dataNote?: string;
 };
@@ -25,6 +27,7 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
   "expiry-desk": {
     status: "live",
     sector: "Pharmacy",
+    credit: "Bree's dispensary",
     liveUrl: "https://www.expirydesk.co.za",
     dataNote: "Pharmacy name and figures shown are demo data.",
   },
@@ -41,6 +44,7 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
   "whatsapp-agent": {
     status: "shipped",
     sector: "Beauty",
+    credit: "for Mmaki",
     dataNote: "Conversation shown is a demo.",
   },
   "florida-day-hospital": {
@@ -72,12 +76,14 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
   "trivia-reel": { status: "own", liveUrl: "https://quizhub-lyart.vercel.app" },
 };
 
-export function statusLabel({ status, sector }: BuildFacts): string {
+export function statusLabel({ status, sector, credit }: BuildFacts): string {
+  // Only people who agreed to be named appear; everyone else shows as their sector.
+  const who = credit ?? (sector ? `${sector} client` : "");
   switch (status) {
     case "live":
-      return sector ? `Live · ${sector} client` : "Live client build";
+      return who ? `Live · ${who}` : "Live client build";
     case "shipped":
-      return sector ? `Delivered · ${sector} client` : "Delivered client build";
+      return who ? `Delivered · ${who}` : "Delivered client build";
     case "own":
       return "Our own product";
     case "internal":
