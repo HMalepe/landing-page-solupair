@@ -17,7 +17,12 @@ export type Testimonial = {
   source: string;
 };
 
-export const TESTIMONIALS: Testimonial[] = [
+/**
+ * Approved quotes drafted and kept here but NOT shown. Move entries into TESTIMONIALS below
+ * to publish them (the section appears as soon as TESTIMONIALS has anything in it).
+ * Held back on 10 Dec 2026 at the founder's request.
+ */
+export const TESTIMONIAL_DRAFTS: Testimonial[] = [
   {
     quote:
       "I've reduced the amount of expired medication written off in my dispensary. The smart reminders and the dashboard give me a quick glance at everything that's about to expire.",
@@ -48,3 +53,6 @@ export const TESTIMONIALS: Testimonial[] = [
     source: "Aquarise: draft approved by the client, confirmed by Holiday, 10 Dec 2026",
   },
 ];
+
+/** What the site shows. Empty means the "In their words" section does not render. */
+export const TESTIMONIALS: Testimonial[] = [];
