@@ -18,9 +18,11 @@ export const BUDGET_OPTIONS = [
 ] as const;
 
 export const CONTACT_EMAIL = `info@${SITE_HOST}`;
-/** The number Holiday answers in person. The WhatsApp agent demo runs on a separate line. */
-export const CONTACT_PHONE = "+27846084968";
-export const CONTACT_PHONE_DISPLAY = "+27 84 608 4968";
+/** Calling line: what people dial, shown on the privacy page and in structured data. */
+export const CONTACT_PHONE = "+27624760899";
+export const CONTACT_PHONE_DISPLAY = "+27 62 476 0899";
+/** WhatsApp line: every "Message us" link goes here. */
+export const CONTACT_WHATSAPP = "+27846084968";
 /** First lines for WhatsApp links, written as the visitor would type them. Each names
  * where on the site the chat started, so the inbox shows which section produced it. */
 const WHATSAPP_MESSAGES = {
@@ -33,7 +35,7 @@ const WHATSAPP_MESSAGES = {
 } as const;
 
 export function whatsappLink(section: keyof typeof WHATSAPP_MESSAGES = "site") {
-  return `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent(WHATSAPP_MESSAGES[section])}`;
+  return `https://wa.me/${CONTACT_WHATSAPP.replace(/\D/g, "")}?text=${encodeURIComponent(WHATSAPP_MESSAGES[section])}`;
 }
 
 export function absoluteUrl(path = "/") {
