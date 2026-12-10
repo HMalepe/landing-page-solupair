@@ -5949,3 +5949,14 @@ html.js:not(.static) .founder-photo > img {
   color: var(--text-soft);
   font-weight: 600;
 }
+
+/* Small phones: "Projects" is longer than the old "Work", so give the nav pills the room. */
+@media (max-width: 400px) {
+  .site-logo-wordmark {
+    max-width: 21vw;
+  }
+
+  .site-nav-label--short {
+    letter-spacing: 0.04em;
+  }
+}
