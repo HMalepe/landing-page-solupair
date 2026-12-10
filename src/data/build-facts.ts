@@ -30,25 +30,24 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
     status: "live",
     sector: "Pharmacy",
     liveUrl: "https://www.expirydesk.co.za",
-    dataNote: "Pharmacy name and figures shown are demo data.",
-    result:
-      "At a real dispensary: over R20\u00a0000 written off last year, R5\u00a0000 with ExpiryDesk.",
+    dataNote: "Screen shows sample numbers.",
+    result: "One dispensary went from over R20\u00a0000 a year in write-offs to R5\u00a0000.",
   },
   "live-pulse": {
     status: "shipped",
     sector: "Salon",
-    dataNote: "Figures and bookings shown are demo data.",
+    dataNote: "Screen shows sample bookings.",
   },
   "bot-faqs": {
     status: "shipped",
     sector: "Dispensary",
-    dataNote: "Questions and figures shown are demo data.",
+    dataNote: "Screen shows sample questions.",
   },
   "whatsapp-agent": {
     status: "shipped",
     sector: "Beauty",
     credit: "for Mmaki",
-    dataNote: "Conversation shown is a demo.",
+    dataNote: "Sample chat.",
   },
   "florida-day-hospital": {
     status: "live",
@@ -72,10 +71,10 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
     sector: "Beverage",
     liveUrl: "https://www.aquarise.co.za",
   },
-  "linkedin-autoposter": { status: "internal", dataNote: "Posts shown are sample data." },
-  webscrape: { status: "internal", dataNote: "Business names shown are made up." },
+  "linkedin-autoposter": { status: "internal", dataNote: "Sample posts." },
+  webscrape: { status: "internal", dataNote: "Business names are made up." },
   excavation: { status: "own", liveUrl: "https://excavation-virid.vercel.app" },
-  "video-vault": { status: "internal", dataNote: "Videos shown are sample data." },
+  "video-vault": { status: "internal", dataNote: "Sample videos." },
   "trivia-reel": { status: "own", liveUrl: "https://quizhub-lyart.vercel.app" },
 };
 

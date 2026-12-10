@@ -1209,8 +1209,8 @@ export const PROJECT_SHOWCASES = [
     id: "expiry-desk",
     name: "ExpiryDesk PRO",
     cardTitle: "ExpiryDesk PRO",
-    valueTag: "Inventory intelligence",
-    cardLine: "Flags stock by expiry date before it becomes a write-off.",
+    valueTag: "Expiry tracking",
+    cardLine: "Catches stock before it expires, not after.",
     before: "Stock expired on the shelf before anyone caught it — write-offs found out too late.",
     intervention:
       "A live dashboard that flags at-risk stock by expiry date and tracks recovered value automatically.",
@@ -1221,9 +1221,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Pharmacy inventory",
     explainer: {
-      lead: "Stock seen",
+      lead: "Catch it",
       accent: "before it expires",
-      body: "Dates sit on one live board, so at-risk stock is flagged while it can still be used instead of written off as a surprise.",
+      body: "Every expiry date sits on one board. Stock running out of time gets flagged while you can still sell it.",
     },
     Preview: ExpiryDeskDashboardPreview,
   },
@@ -1231,8 +1231,8 @@ export const PROJECT_SHOWCASES = [
     id: "live-pulse",
     name: "Live Pulse",
     cardTitle: "Live Pulse",
-    valueTag: "Business visibility",
-    cardLine: "Bookings, revenue and WhatsApp, together in one live view.",
+    valueTag: "Owner dashboard",
+    cardLine: "Bookings, takings and WhatsApp on one screen.",
     before:
       "Bookings, revenue and WhatsApp messages lived in three different places — nothing added up in one glance.",
     intervention:
@@ -1244,9 +1244,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Salon dashboard",
     explainer: {
-      lead: "The whole floor,",
-      accent: "in one view",
-      body: "Bookings, revenue and the WhatsApp inbox sit side by side, so the owner can see who is in the chair, who is next and what is waiting for a reply.",
+      lead: "The whole salon,",
+      accent: "on one screen",
+      body: "Who's in the chair, who's next, what came in today and which messages still need a reply. No flipping between apps.",
     },
     Preview: LivePulseDashboardPreview,
   },
@@ -1254,8 +1254,8 @@ export const PROJECT_SHOWCASES = [
     id: "bot-faqs",
     name: "Bot FAQs",
     cardTitle: "Bot FAQs",
-    valueTag: "Answer control",
-    cardLine: "Each WhatsApp answer is approved before it goes live.",
+    valueTag: "WhatsApp answers",
+    cardLine: "Nothing goes out on WhatsApp until the team signs it off.",
     before:
       "WhatsApp answers were typed by hand, so the bot and the shop sometimes said different things.",
     intervention:
@@ -1266,9 +1266,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Dispensary dashboard",
     explainer: {
-      lead: "Answers",
-      accent: "you approve",
-      body: "The team signs off each reply before it goes live, so WhatsApp and the shop always say the same thing.",
+      lead: "Your answers,",
+      accent: "your sign-off",
+      body: "The team writes and approves every answer the bot gives, so customers hear the same thing on WhatsApp as they would at the counter.",
     },
     Preview: BotFaqsDashboardPreview,
   },
@@ -1276,8 +1276,8 @@ export const PROJECT_SHOWCASES = [
     id: "whatsapp-agent",
     name: "WhatsApp Booking Agent",
     cardTitle: "WhatsApp Booking Agent",
-    valueTag: "Customer automation",
-    cardLine: "Books, replies, and takes PayFast payment inside the chat.",
+    valueTag: "WhatsApp bookings",
+    cardLine: "Customers book and pay without leaving WhatsApp.",
     before:
       "Customers messaged to book, reschedule and ask questions — replies waited until someone had a free minute.",
     intervention:
@@ -1289,9 +1289,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "WhatsApp booking bot",
     explainer: {
-      lead: "PayFast",
-      accent: "in the chat",
-      body: "Customers book and pay with PayFast inside WhatsApp, without waiting for someone to send a payment link.",
+      lead: "Book and pay",
+      accent: "in one chat",
+      body: "Pick a service, pick a time, pay with PayFast. Nobody on your side has to chase a payment.",
     },
     Preview: WhatsAppChatbotPreview,
   },
@@ -1300,7 +1300,7 @@ export const PROJECT_SHOWCASES = [
     name: "Florida Day Hospital",
     cardTitle: "Florida Day Hospital",
     valueTag: "Hospital website",
-    cardLine: "One page for the hospital, the care, and how to enquire.",
+    cardLine: "What they treat, how a visit works, and how to get in touch.",
     before:
       "People looking for same-day surgery had no clear page for the hospital, the care, or how to enquire.",
     intervention:
@@ -1311,9 +1311,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Private day hospital · Florida Park",
     explainer: {
-      lead: "The visit",
-      accent: "made clear",
-      body: "People looking for same-day surgery get one page for the hospital, the care, and how to enquire.",
+      lead: "Day surgery,",
+      accent: "explained properly",
+      body: "Patients see what the hospital does, what to expect on the day and how to reach them, without phoning to ask.",
     },
     Preview: FloridaDayHospitalPreview,
   },
@@ -1322,7 +1322,7 @@ export const PROJECT_SHOWCASES = [
     name: "Selantra Beauty Studio",
     cardTitle: "Selantra Beauty Studio",
     valueTag: "Studio website",
-    cardLine: "Skin, hair and hand treatments, with PayFast checkout on the site.",
+    cardLine: "Treatments, prices and PayFast checkout in one place.",
     before:
       "The studio's booking lived in messages, with no single page for the ritual, the menu, or how to reserve.",
     intervention:
@@ -1333,9 +1333,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Beauty studio · Clifton Hill",
     explainer: {
-      lead: "PayFast",
-      accent: "on the site",
-      body: "Guests see skin, hair and hand care, then pay with PayFast when they reserve a visit.",
+      lead: "Browse, book",
+      accent: "and pay",
+      body: "Guests look through skin, hair and hand treatments and pay with PayFast when they book.",
     },
     Preview: SelantraBeautyPreview,
   },
@@ -1344,7 +1344,7 @@ export const PROJECT_SHOWCASES = [
     name: "Bree beyond the Counter",
     cardTitle: "Bree beyond the Counter",
     valueTag: "Creator website",
-    cardLine: "An editorial blog for a pharmacist sharing health notes and life.",
+    cardLine: "A pharmacist's blog: health notes, series and a journal.",
     before:
       "Health tips, travel and everyday life were scattered across Instagram and TikTok, with no home of their own.",
     intervention:
@@ -1355,9 +1355,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Pharmacist & creator · Johannesburg",
     explainer: {
-      lead: "Health notes",
-      accent: "with a home",
-      body: "Bree's health notes, series and journal live on one editorial site that reads beautifully on a phone or a laptop.",
+      lead: "Her writing,",
+      accent: "in one place",
+      body: "Bree's health notes, series and journal on a site that's easy to read on a phone or a laptop.",
     },
     Preview: BreeBlogPreview,
   },
@@ -1366,7 +1366,7 @@ export const PROJECT_SHOWCASES = [
     name: "Off The Clock",
     cardTitle: "Off The Clock",
     valueTag: "Podcast website",
-    cardLine: "A home for a leadership and wellbeing podcast, its hosts and the book.",
+    cardLine: "The show, the hosts and the book on one site.",
     before:
       "The podcast's episodes, hosts and Peter's book had no single place that told the story behind the show.",
     intervention:
@@ -1379,7 +1379,7 @@ export const PROJECT_SHOWCASES = [
     explainer: {
       lead: "The person",
       accent: "behind the role",
-      body: "Listeners meet the hosts, the story and the book in one place, then go straight to the episodes on YouTube.",
+      body: "Listeners meet the hosts, read the story behind the book and jump straight to the episodes on YouTube.",
     },
     Preview: OffTheClockPreview,
   },
@@ -1388,7 +1388,7 @@ export const PROJECT_SHOWCASES = [
     name: "Take It To Valhalla",
     cardTitle: "Take It To Valhalla",
     valueTag: "Wedding film site",
-    cardLine: "Weddings, films and portraits from a Johannesburg studio, in one place.",
+    cardLine: "Wedding films, photos and portraits from a Joburg studio.",
     before:
       "Wedding films, photography and portrait work sat in separate places, with no single home to enquire from.",
     intervention:
@@ -1401,7 +1401,7 @@ export const PROJECT_SHOWCASES = [
     explainer: {
       lead: "Your day,",
       accent: "on film",
-      body: "Couples see the films, the photographs and the portrait work, then enquire in a tap from any page.",
+      body: "Couples watch the films, browse the photos and send an enquiry from any page.",
     },
     Preview: ValhallaPreview,
   },
@@ -1410,7 +1410,7 @@ export const PROJECT_SHOWCASES = [
     name: "Aquarise",
     cardTitle: "Aquarise",
     valueTag: "Online store",
-    cardLine: "A spring-water brand's own shop: the range, a cart and next-day delivery.",
+    cardLine: "Order spring water today, get it tomorrow.",
     before: "Aqua Rise had natural spring water to sell and no shop of its own online.",
     intervention:
       "An online store with the full range, a cart, delivery areas and cut-off times, bulk quotes on WhatsApp and a newsletter sign-up.",
@@ -1421,8 +1421,8 @@ export const PROJECT_SHOWCASES = [
     tag: "Spring water online store",
     explainer: {
       lead: "Still or sparkling,",
-      accent: "delivered next day",
-      body: "Shoppers browse the range, add to cart and order by 2pm for next-day delivery. Offices and gyms get a bulk quote on WhatsApp.",
+      accent: "at your door tomorrow",
+      body: "Order before 2pm and it arrives the next day. Offices and gyms can ask for a bulk price on WhatsApp.",
     },
     Preview: AquarisePreview,
   },
@@ -1430,8 +1430,8 @@ export const PROJECT_SHOWCASES = [
     id: "linkedin-autoposter",
     name: "LinkedIn Autoposter",
     cardTitle: "LinkedIn Autoposter",
-    valueTag: "Content automation",
-    cardLine: "Claude drafts the posts, you approve, it publishes on schedule.",
+    valueTag: "LinkedIn posting",
+    cardLine: "Writes the posts, waits for your OK, then posts them.",
     before:
       "Posting on LinkedIn every week meant writing, scheduling and remembering, so the profile went quiet.",
     intervention:
@@ -1442,9 +1442,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Content automation · LinkedIn",
     explainer: {
-      lead: "Posts drafted,",
-      accent: "approved by you",
-      body: "Claude writes drafts from your topics and voice. Nothing publishes until you approve it, then it goes out on your schedule.",
+      lead: "Written for you,",
+      accent: "posted when you say",
+      body: "Give it your topics and the way you talk. It drafts the posts, you approve the good ones, and they go out on schedule.",
     },
     Preview: LinkedInAutoposterPreview,
   },
@@ -1452,8 +1452,8 @@ export const PROJECT_SHOWCASES = [
     id: "webscrape",
     name: "WebScrape Lead Finder",
     cardTitle: "WebScrape Lead Finder",
-    valueTag: "Lead generation",
-    cardLine: "A crawler that finds, scores and ranks the leads worth calling.",
+    valueTag: "Lead finder",
+    cardLine: "Finds businesses that need a website, best leads first.",
     before:
       "Finding businesses that need a website, and then finding their contact details, was slow manual searching.",
     intervention:
@@ -1464,9 +1464,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Lead generation · web crawler",
     explainer: {
-      lead: "The best leads,",
-      accent: "ranked for you",
-      body: "Type a city and the crawler finds businesses with no website, social-only or a weak one, scores each lead, and lists their phone, email and WhatsApp, best first.",
+      lead: "Who to call,",
+      accent: "sorted for you",
+      body: "Type in a city. It finds businesses with no website or a weak one, scores them, and gives you their phone, email and WhatsApp, best first.",
     },
     Preview: WebScrapePreview,
   },
@@ -1474,8 +1474,8 @@ export const PROJECT_SHOWCASES = [
     id: "excavation",
     name: "The Excavation",
     cardTitle: "The Excavation",
-    valueTag: "Career guidance",
-    cardLine: "Helps Grade 9 and 11 learners choose subjects from who they are.",
+    valueTag: "Subject choice",
+    cardLine: "Helps Grade 9 and 11 learners pick subjects that fit them.",
     before:
       "Learners picked their Grade 10 subjects from marks alone, with little insight into their interests, strengths or what each choice closes off.",
     intervention:
@@ -1486,9 +1486,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Aptitude test · Grade 9 & 11 · South Africa",
     explainer: {
-      lead: "Subjects chosen",
-      accent: "from who you are",
-      body: "Learners answer questions, try short tasks and chat with a guide, then get a report on which subjects fit them, what each one opens or closes, and one move for this week.",
+      lead: "Subjects that",
+      accent: "actually fit you",
+      body: "Learners answer questions, do short tasks and talk to a guide. They finish with a report: which subjects suit them, where each one leads, and one thing to do this week.",
     },
     Preview: ExcavationPreview,
   },
@@ -1496,8 +1496,8 @@ export const PROJECT_SHOWCASES = [
     id: "video-vault",
     name: "Video Vault",
     cardTitle: "Video Vault",
-    valueTag: "Media tools",
-    cardLine: "Paste a link, get the video back. Saves it and trims clips to GIFs.",
+    valueTag: "Video downloader",
+    cardLine: "Paste a link, keep the video. Turn clips into GIFs.",
     before:
       "Saving a video from a social platform meant sketchy converter sites, pop-ups and no record of what had already been downloaded.",
     intervention:
@@ -1508,8 +1508,8 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Social media video downloader",
     explainer: {
-      lead: "Any link,",
-      accent: "saved in seconds",
+      lead: "Paste a link,",
+      accent: "keep the video",
       body: "Paste a social media link and it downloads while you carry on. Search your saved clips, download them again or turn one into a GIF.",
     },
     Preview: VideoVaultPreview,
@@ -1518,7 +1518,7 @@ export const PROJECT_SHOWCASES = [
     id: "trivia-reel",
     name: "Trivia Reel",
     cardTitle: "Trivia Reel",
-    valueTag: "Content tools",
+    valueTag: "Video recorder",
     cardLine: "Films a trivia reaction video in one take, already split-screen.",
     before:
       "Trivia reaction videos meant filming in one app, then stacking the quiz over the camera in an editor and syncing the voice by hand.",
@@ -1530,9 +1530,9 @@ export const PROJECT_SHOWCASES = [
     } as CaseOutcome,
     tag: "Trivia video recorder",
     explainer: {
-      lead: "Question on top,",
-      accent: "you on the bottom",
-      body: "Pick a quiz, tap through the questions while you film, then mark each answer. The file downloads already stacked and synced, with no editing step.",
+      lead: "Quiz on top,",
+      accent: "you underneath",
+      body: "Pick a quiz and film yourself answering. It downloads with the quiz and your face already lined up, so there's nothing to edit.",
     },
     Preview: TriviaReelPreview,
   },
