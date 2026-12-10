@@ -6,6 +6,7 @@ import { ContactSection } from "@/components/contact-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { FaqSection } from "@/components/faq-section";
 import { FounderSection } from "@/components/founder-section";
+import { TestimonialsSection } from "@/components/testimonials-section";
 import { FAQ_JSON_LD } from "@/data/faq";
 import { MotionRoot } from "@/motion-kit/motion-root";
 import { ProjectsSection } from "@/components/projects-section";
@@ -95,19 +96,19 @@ function Hero() {
 
             <h1 className="relative z-[1] w-full min-w-0 text-center">
               <span className="hero-headline hero-headline-text hero-headline-text--long hero-headline-text--a hero-reveal hero-reveal--headline-a">
-                <span className="hero-headline-line">YOUR CUSTOMERS</span>{" "}
-                <span className="hero-headline-line hero-headline-gradient">BOOK AND PAY</span>
+                <span className="hero-headline-line">SOFTWARE THAT</span>{" "}
+                <span className="hero-headline-line hero-headline-gradient">REPLACES</span>
               </span>
               <span className="hero-headline hero-headline-text hero-headline-text--long hero-headline-text--b hero-reveal hero-reveal--headline-b">
-                <span className="hero-headline-line hero-headline-phrase">INSIDE</span>{" "}
-                <span className="hero-headline-line hero-headline-phrase">WHATSAPP.</span>
+                <span className="hero-headline-line hero-headline-phrase">DOING IT</span>{" "}
+                <span className="hero-headline-line hero-headline-phrase">BY HAND.</span>
               </span>
             </h1>
           </div>
 
           <p className="hero-subheading hero-reveal hero-reveal--subheading text-center">
-            No payment links sent by hand, no missed messages, no double bookings. Solupair builds
-            the agent that does it, the dashboard behind it, and the site it sits on.
+            Solupair is a software company in Johannesburg, Cape Town and the world. We build
+            websites, dashboards and apps for businesses that have outgrown doing things by hand.
           </p>
 
           <div className="hero-cta-row hero-reveal hero-reveal--subheading">
@@ -149,6 +150,7 @@ function NovaHome() {
       <Hero />
       <ProjectsSection />
       <FounderSection />
+      <TestimonialsSection />
       <FaqSection />
       <FinalCtaSection />
       <ContactSection />

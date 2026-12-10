@@ -97,8 +97,8 @@ const html = `<!doctype html>
     <div class="glow glow--pink"></div>
     <div class="glow glow--purple"></div>
     <img class="wordmark" src="data:image/png;base64,${wordmarkBase64}" />
-    <div class="headline">YOUR CUSTOMERS<br /><span class="accent">BOOK AND PAY</span><br />INSIDE WHATSAPP.</div>
-    <div class="eyebrow">Websites<span class="sep">·</span>Dashboards<span class="sep">·</span>WhatsApp automation<span class="sep">·</span>South Africa</div>
+    <div class="headline">SOFTWARE THAT<br /><span class="accent">REPLACES</span><br />DOING IT BY HAND.</div>
+    <div class="eyebrow">Websites<span class="sep">·</span>Dashboards<span class="sep">·</span>Apps<span class="sep">·</span>Johannesburg &amp; Cape Town</div>
   </div>
 </body>
 </html>`;
@@ -111,7 +111,7 @@ const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } 
 await page.setContent(html);
 await page.waitForTimeout(150); // let the embedded font settle before capture
 const buffer = await page.screenshot({ type: "png" });
-writeFileSync(join(root, "public/og-image-v3.png"), buffer);
+writeFileSync(join(root, "public/og-image-v4.png"), buffer);
 await browser.close();
 
-console.log(`Wrote public/og-image-v3.png (${WIDTH}x${HEIGHT})`);
+console.log(`Wrote public/og-image-v4.png (${WIDTH}x${HEIGHT})`);

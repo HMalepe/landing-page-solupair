@@ -5900,3 +5900,52 @@ html.js:not(.static) .founder-photo > img {
   line-height: 1.7;
   color: var(--text-soft);
 }
+
+/* ---- Testimonials (only rendered when src/data/testimonials.ts has entries) ---- */
+
+.testimonials-section {
+  z-index: 2;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--bg-main) 92%, var(--bg-deep));
+}
+
+.testimonials-heading {
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  line-height: 1;
+}
+
+.testimonials-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 800px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  }
+}
+
+.testimonial-card {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--bg-deep) 40%, transparent);
+}
+
+.testimonial-quote {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.testimonial-by {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
+.testimonial-by strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}

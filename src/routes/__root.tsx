@@ -39,7 +39,7 @@ const ORGANIZATION_JSON_LD = JSON.stringify({
   telephone: CONTACT_PHONE,
   areaServed: { "@type": "Country", name: "South Africa" },
   address: { "@type": "PostalAddress", addressCountry: "ZA" },
-  serviceType: ["Website design", "Custom dashboards", "WhatsApp automation", "Custom software"],
+  serviceType: ["Custom software", "Website design", "Dashboards", "App development", "Business automation"],
 });
 
 // A reload should always start fresh at the top: drop the saved scroll positions
