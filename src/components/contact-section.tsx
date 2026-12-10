@@ -1,10 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { track } from "@vercel/analytics";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ContactHelixBackground } from "@/components/contact-helix-background";
-import { LeadForm } from "@/components/lead-form";
+const loadLeadForm = () => import("@/components/lead-form");
+// The form (react-hook-form, zod, the server call) is only needed once the visitor opens it,
+// so it ships as its own chunk. It is fetched when the browser is idle so opening is instant.
+const LeadForm = lazy(() => loadLeadForm().then((m) => ({ default: m.LeadForm })));
 import { useSectionInView } from "@/hooks/use-section-in-view";
 import { SITE_FACTS } from "@/data/site-facts";
+import { SOCIAL_LINKS } from "@/data/social";
 import { LEGAL_NAME, whatsappLink } from "@/lib/site";
 import { BOOKING_FORM_EVENT, openBookingForm } from "@/lib/open-booking-form";
 
@@ -40,6 +44,19 @@ export function ContactSection() {
   useEffect(() => {
     openRef.current = open;
   }, [open]);
+
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const load = () => void loadLeadForm();
+    const id = w.requestIdleCallback ? w.requestIdleCallback(load) : window.setTimeout(load, 2500);
+    return () => {
+      if (w.cancelIdleCallback) w.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, []);
 
   useEffect(() => {
     if (open) revealBookingForm();
@@ -117,6 +134,26 @@ export function ContactSection() {
                 </Link>
               </div>
             )}
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="contact-details-block">
+                <div className="contact-details-label">Follow</div>
+                <p className="contact-details-copy">
+                  {SOCIAL_LINKS.map(([label, url], i) => (
+                    <span key={label}>
+                      {i > 0 ? " · " : ""}
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="contact-text-link hover:text-brand-cyan"
+                      >
+                        {label}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              </div>
+            )}
             <div className="contact-details-block">
               <div className="contact-details-label">Location</div>
               <p className="contact-details-copy">
@@ -133,7 +170,9 @@ export function ContactSection() {
               <div className="contact-booking-panel__inner">
                 {open && (
                   <>
-                    <LeadForm variant="quick" />
+                    <Suspense fallback={<div className="min-h-[24rem]" aria-busy="true" />}>
+                      <LeadForm variant="quick" />
+                    </Suspense>
                     <Link
                       to="/pricing"
                       className="contact-text-link w-fit text-sm text-text-soft hover:text-brand-cyan"

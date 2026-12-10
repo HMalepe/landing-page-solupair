@@ -27,7 +27,6 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
   "expiry-desk": {
     status: "live",
     sector: "Pharmacy",
-    credit: "Bree's dispensary",
     liveUrl: "https://www.expirydesk.co.za",
     dataNote: "Pharmacy name and figures shown are demo data.",
   },

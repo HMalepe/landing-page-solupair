@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPageShell, LegalSection } from "@/components/legal-page-shell";
 import { RouteLoadingSkeleton } from "@/components/route-loading-skeleton";
+import { SITE_FACTS } from "@/data/site-facts";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -11,7 +12,7 @@ import {
   pageHead,
 } from "@/lib/site";
 
-const UPDATED = "22 July 2026";
+const UPDATED = "10 December 2026";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
@@ -30,8 +31,8 @@ function PrivacyPage() {
   return (
     <LegalPageShell eyebrow="Legal" title="Privacy Policy" updated={UPDATED}>
       <p>
-        This Privacy Policy explains how <strong>{LEGAL_NAME}</strong> (“we”, “us”, “our”)
-        handles personal information when you use{" "}
+        This Privacy Policy explains how <strong>{LEGAL_NAME}</strong> (“we”, “us”, “our”) handles
+        personal information when you use{" "}
         <a href={SITE_URL} className="legal-page-inline-link">
           {SITE_URL.replace("https://", "")}
         </a>{" "}
@@ -44,7 +45,11 @@ function PrivacyPage() {
           The responsible party for this website is <strong>{LEGAL_NAME}</strong>.
         </p>
         <ul>
+          <li>Registration number: {SITE_FACTS.company.registration}</li>
           <li>Location: {LOCATION_LABEL}</li>
+          <li>
+            Information Officer: {SITE_FACTS.founder.name}, {SITE_FACTS.founder.role}
+          </li>
           <li>
             Email:{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="legal-page-inline-link">
@@ -69,8 +74,19 @@ function PrivacyPage() {
           <li>Project description, goals, timeline and budget notes</li>
           <li>Any files or links you voluntarily attach or share</li>
           <li>
+            Your WhatsApp number and the messages you send, if you contact us on WhatsApp. The
+            WhatsApp buttons on this site open a chat with a pre-written first message that names
+            the part of the site you came from. WhatsApp (Meta) handles that chat under its own
+            terms and privacy policy
+          </li>
+          <li>
             Basic technical data such as browser type, device and approximate location derived from
             IP address (for security and site reliability)
+          </li>
+          <li>
+            Anonymous usage data from our analytics: which pages are viewed, which country and
+            device type a visit comes from, where it was referred from, and which buttons are tapped
+            (WhatsApp, email, the enquiry form and project links). It does not identify you
           </li>
         </ul>
         <p>
@@ -85,6 +101,10 @@ function PrivacyPage() {
         <p>We use personal information to:</p>
         <ul>
           <li>Respond to enquiries and provide quotes or next-step recommendations</li>
+          <li>
+            Send one automatic confirmation email when you submit the enquiry form with an email
+            address, so you know it arrived
+          </li>
           <li>Scope, deliver and support digital projects you engage us for</li>
           <li>Manage contracts, invoices and legitimate business records</li>
           <li>Improve our website, communications and service quality</li>
@@ -101,8 +121,11 @@ function PrivacyPage() {
       <LegalSection id="sharing" title="4. Sharing and processors">
         <p>
           We do not sell your personal information. We may share limited information with trusted
-          service providers who help us operate (for example email delivery, hosting, analytics or
-          CRM tools), only as needed to provide our services and under appropriate agreements.
+          service providers who help us operate, only as needed to provide our services and under
+          appropriate agreements. They are currently Vercel (website hosting and anonymous
+          analytics), Zoho (email), and WhatsApp (Meta) if you choose to message us there. Some of
+          these providers store or process information outside South Africa. We use providers that
+          protect personal information to a standard comparable to POPIA.
         </p>
         <p>
           We may also disclose information if required by law, court order or to protect the rights,
@@ -124,13 +147,14 @@ function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="cookies" title="6. Cookies and similar technologies">
+      <LegalSection id="cookies" title="6. Cookies and analytics">
         <p>
-          Our site may use essential cookies or similar technologies required for security,
-          preference storage and basic performance. We do not use contact-form submissions for
-          third-party advertising profiles. If we introduce optional analytics cookies that are not
-          strictly necessary, we will update this policy and provide appropriate choices where
-          required.
+          We measure how the site is used with Vercel Web Analytics. It does not set cookies and
+          does not track you across other websites; it records page views and button taps in
+          aggregate. We do not use advertising or retargeting cookies, and we do not use
+          contact-form submissions for third-party advertising profiles. Our site may use essential
+          cookies or similar technologies required for security and basic performance. If we
+          introduce anything that needs your consent, we will update this policy and ask first.
         </p>
       </LegalSection>
 
@@ -164,8 +188,8 @@ function PrivacyPage() {
         <p>
           We may update this Privacy Policy from time to time. The “Last updated” date at the top
           will change when we do. Continued use of the site after an update constitutes notice of
-          the revised policy for website visitors; material changes affecting active clients will
-          be communicated where appropriate.
+          the revised policy for website visitors; material changes affecting active clients will be
+          communicated where appropriate.
         </p>
       </LegalSection>
 
