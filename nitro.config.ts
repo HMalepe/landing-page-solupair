@@ -19,6 +19,23 @@ const SECURITY_HEADERS = {
   "x-frame-options": "SAMEORIGIN",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  // Report-only for now: browsers log anything this policy would have blocked without
+  // blocking it, so it can be checked on the live site and then switched to enforcing by
+  // renaming this key to "content-security-policy".
+  "content-security-policy-report-only": [
+    "default-src 'self'",
+    // Inline scripts and styles are needed (hydration data, structured data, animation).
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+  ].join("; "),
 };
 
 const STATIC_PAGE_CACHE = {

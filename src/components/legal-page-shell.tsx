@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
+import { MotionRoot } from "@/motion-kit/motion-root";
 import { CONTACT_EMAIL, LEGAL_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function LegalPageShell({
@@ -15,7 +16,11 @@ export function LegalPageShell({
   children: ReactNode;
 }) {
   return (
-    <main id="main" tabIndex={-1} className="legal-page min-h-[100dvh] bg-background font-sans text-foreground">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="legal-page min-h-[100dvh] bg-background font-sans text-foreground"
+    >
       <div className="legal-page-shell relative isolate min-h-[100dvh] overflow-x-clip">
         <div className="legal-page-glow legal-page-glow--left" aria-hidden />
         <div className="legal-page-glow legal-page-glow--right" aria-hidden />
@@ -23,7 +28,11 @@ export function LegalPageShell({
 
         <article className="legal-page-content relative z-10 mx-auto w-full max-w-3xl px-4 pb-20 pt-8 sm:px-10 sm:pb-28 sm:pt-12 lg:px-14 lg:pb-32 lg:pt-14">
           <p className="legal-page-eyebrow">{eyebrow}</p>
-          <h1 className="legal-page-title font-display font-black uppercase tracking-tighter text-foreground">
+          <h1
+            data-weight="300 900"
+            data-weight-once
+            className="legal-page-title font-display font-black uppercase tracking-tighter text-foreground"
+          >
             {title}
           </h1>
           <p className="legal-page-updated">Last updated {updated}</p>
@@ -51,6 +60,8 @@ export function LegalPageShell({
           </footer>
         </article>
       </div>
+      {/* Last child, so it boots only after the page above has hydrated. */}
+      <MotionRoot />
     </main>
   );
 }

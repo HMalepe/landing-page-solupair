@@ -24,6 +24,7 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "../lib/site-seo";
+import { SOCIAL_LINKS } from "../data/social";
 import { CONTACT_EMAIL, CONTACT_PHONE, LEGAL_NAME } from "../lib/site";
 
 const ORGANIZATION_JSON_LD = JSON.stringify({
@@ -38,8 +39,15 @@ const ORGANIZATION_JSON_LD = JSON.stringify({
   email: CONTACT_EMAIL,
   telephone: CONTACT_PHONE,
   areaServed: { "@type": "Country", name: "South Africa" },
+  ...(SOCIAL_LINKS.length > 0 ? { sameAs: SOCIAL_LINKS.map(([, url]) => url) } : {}),
   address: { "@type": "PostalAddress", addressCountry: "ZA" },
-  serviceType: ["Custom software", "Website design", "Dashboards", "App development", "Business automation"],
+  serviceType: [
+    "Custom software",
+    "Website design",
+    "Dashboards",
+    "App development",
+    "Business automation",
+  ],
 });
 
 // A reload should always start fresh at the top: drop the saved scroll positions

@@ -12,7 +12,7 @@ import {
   type ProjectTypeId,
   type UrgencyId,
 } from "@/lib/quote-config";
-import { BUDGET_OPTIONS, CONTACT_EMAIL } from "@/lib/site";
+import { BUDGET_OPTIONS, CONTACT_EMAIL, whatsappLink } from "@/lib/site";
 
 const PROJECT_TYPE_IDS = PROJECT_TYPES.map((type) => type.id) as [
   ProjectTypeId,
@@ -112,7 +112,14 @@ function deliveryReason(error: unknown) {
   return "smtp";
 }
 
-async function deliverLeadEmail(lead: LeadEmail) {
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+async function sendWithZoho(message: {
+  to: string;
+  replyTo?: string;
+  subject: string;
+  text: string;
+}) {
   const user = readEnv("ZOHO_SMTP_USER");
   // Zoho shows app passwords in groups of four. The spaces are not part of the password.
   const pass = readEnv("ZOHO_SMTP_PASS").replace(/\s+/g, "");
@@ -123,14 +130,6 @@ async function deliverLeadEmail(lead: LeadEmail) {
   }
 
   const nodemailer = await import("nodemailer");
-  const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.contact) ? lead.contact : undefined;
-  const message = {
-    from: `Solupair website <${user}>`,
-    to: CONTACT_EMAIL,
-    replyTo,
-    subject: singleLine(`New enquiry from ${lead.name} — ${lead.business}`, 140),
-    text: enquiryText(lead),
-  };
   const attempts = [
     { port: 465, secure: true },
     { port: 587, secure: false },
@@ -150,7 +149,7 @@ async function deliverLeadEmail(lead: LeadEmail) {
       socketTimeout: 12_000,
     });
     try {
-      await transport.sendMail(message);
+      await transport.sendMail({ from: `Solupair <${user}>`, ...message });
       return;
     } catch (error) {
       lastError = error;
@@ -164,6 +163,56 @@ async function deliverLeadEmail(lead: LeadEmail) {
   throw lastError;
 }
 
+async function deliverLeadEmail(lead: LeadEmail) {
+  await sendWithZoho({
+    to: CONTACT_EMAIL,
+    replyTo: EMAIL_PATTERN.test(lead.contact) ? lead.contact : undefined,
+    subject: singleLine(`New enquiry from ${lead.name} — ${lead.business}`, 140),
+    text: enquiryText(lead),
+  });
+}
+
+/**
+ * One fixed confirmation to the person who just filled in the form. Nothing the visitor
+ * typed is placed in the message (not even their name), so the form cannot be used to send
+ * arbitrary text to someone else's address, and each address gets at most one an hour.
+ */
+const recentConfirmations = new Map<string, number>();
+const CONFIRMATION_COOLDOWN_MS = 60 * 60 * 1000;
+
+async function sendConfirmation(contact: string) {
+  const to = contact.trim().toLowerCase();
+  if (!EMAIL_PATTERN.test(to) || to.length > 160) return;
+
+  const now = Date.now();
+  const last = recentConfirmations.get(to);
+  if (last && now - last < CONFIRMATION_COOLDOWN_MS) return;
+  recentConfirmations.set(to, now);
+  if (recentConfirmations.size > 500) {
+    for (const [key, at] of recentConfirmations) {
+      if (now - at > CONFIRMATION_COOLDOWN_MS) recentConfirmations.delete(key);
+    }
+  }
+
+  await sendWithZoho({
+    to,
+    replyTo: CONTACT_EMAIL,
+    subject: "We got your enquiry — Solupair",
+    text: [
+      "Thanks for getting in touch with Solupair.",
+      "",
+      "We have your enquiry and will reply within 24 hours.",
+      "",
+      "If it is urgent, message us on WhatsApp: " + whatsappLink("site"),
+      "",
+      "If you did not send an enquiry to Solupair, you can ignore this email.",
+      "",
+      "Solupair",
+      "https://www.solupair.co.za",
+    ].join("\n"),
+  });
+}
+
 export const notifyLead = createServerFn({ method: "POST" })
   .validator(leadEmailSchema)
   .handler(async ({ data }) => {
@@ -174,6 +223,13 @@ export const notifyLead = createServerFn({ method: "POST" })
     } catch (error) {
       console.error("Lead email failed", error);
       throw new Error(`Could not deliver the enquiry email. (${deliveryReason(error)})`);
+    }
+
+    // The enquiry has already reached us; a failed confirmation must not fail the form.
+    try {
+      await sendConfirmation(data.contact);
+    } catch (error) {
+      console.error("Confirmation email failed", error);
     }
 
     return { ok: true as const };
