@@ -21,6 +21,8 @@ export type BuildFacts = {
   credit?: string;
   liveUrl?: string;
   dataNote?: string;
+  /** A real, client-confirmed result shown under the slide title. */
+  result?: string;
 };
 
 export const BUILD_FACTS: Record<string, BuildFacts> = {
@@ -29,6 +31,8 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
     sector: "Pharmacy",
     liveUrl: "https://www.expirydesk.co.za",
     dataNote: "Pharmacy name and figures shown are demo data.",
+    result:
+      "At a real dispensary: over R20\u00a0000 written off last year, R5\u00a0000 with ExpiryDesk.",
   },
   "live-pulse": {
     status: "shipped",

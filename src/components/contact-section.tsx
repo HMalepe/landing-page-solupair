@@ -163,6 +163,43 @@ export function ContactSection() {
           </aside>
 
           <div className="contact-booking contact-reveal contact-reveal--form">
+            {!open && (
+              <ol className="contact-steps" aria-label="What happens when you get in touch">
+                <li className="contact-step">
+                  <span className="contact-step__num" aria-hidden>
+                    01
+                  </span>
+                  <div>
+                    <h3 className="contact-step__title">You get in touch</h3>
+                    <p className="contact-step__copy">
+                      WhatsApp, email or the form. We reply {SITE_FACTS.responseTime}.
+                    </p>
+                  </div>
+                </li>
+                <li className="contact-step">
+                  <span className="contact-step__num" aria-hidden>
+                    02
+                  </span>
+                  <div>
+                    <h3 className="contact-step__title">You see it before you pay</h3>
+                    <p className="contact-step__copy">
+                      A demo or a sample, at no charge, before you commit to anything.
+                    </p>
+                  </div>
+                </li>
+                <li className="contact-step">
+                  <span className="contact-step__num" aria-hidden>
+                    03
+                  </span>
+                  <div>
+                    <h3 className="contact-step__title">You get a fixed quote</h3>
+                    <p className="contact-step__copy">
+                      Agreed before any work starts. Support after launch is month to month.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            )}
             <div
               id="book"
               className={`contact-booking-panel${open ? " contact-booking-panel--open" : ""}`}

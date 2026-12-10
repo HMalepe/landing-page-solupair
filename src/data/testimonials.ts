@@ -10,6 +10,8 @@
  */
 export type Testimonial = {
   quote: string;
+  /** A real before/after figure shown above the quote. Only with the client's confirmation. */
+  stat?: { from: string; to: string; label: string };
   name?: string;
   role?: string;
   business?: string;
@@ -17,15 +19,15 @@ export type Testimonial = {
   source: string;
 };
 
-/**
- * Approved quotes drafted and kept here but NOT shown. Move entries into TESTIMONIALS below
- * to publish them (the section appears as soon as TESTIMONIALS has anything in it).
- * Held back on 10 Dec 2026 at the founder's request.
- */
-export const TESTIMONIAL_DRAFTS: Testimonial[] = [
+export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
       "I've reduced the amount of expired medication written off in my dispensary. The smart reminders and the dashboard give me a quick glance at everything that's about to expire.",
+    stat: {
+      from: "R20\u00a0000+",
+      to: "R5\u00a0000",
+      label: "written off at her dispensary",
+    },
     name: "Bree",
     role: "Pharmacist",
     sector: "Pharmacy",
@@ -53,6 +55,3 @@ export const TESTIMONIAL_DRAFTS: Testimonial[] = [
     source: "Aquarise: draft approved by the client, confirmed by Holiday, 10 Dec 2026",
   },
 ];
-
-/** What the site shows. Empty means the "In their words" section does not render. */
-export const TESTIMONIALS: Testimonial[] = [];

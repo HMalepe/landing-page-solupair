@@ -21,6 +21,19 @@ export function TestimonialsSection() {
         <ul className="testimonials-grid" data-batch>
           {TESTIMONIALS.map((t) => (
             <li key={t.quote} className="testimonial-card">
+              {t.stat && (
+                <div className="testimonial-stat">
+                  <p className="testimonial-stat__figures">
+                    <span className="testimonial-stat__from">{t.stat.from}</span>
+                    <span aria-hidden className="testimonial-stat__arrow">
+                      →
+                    </span>
+                    <span className="sr-only"> to </span>
+                    <strong className="testimonial-stat__to">{t.stat.to}</strong>
+                  </p>
+                  <p className="testimonial-stat__label">{t.stat.label}</p>
+                </div>
+              )}
               <blockquote className="testimonial-quote">&ldquo;{t.quote}&rdquo;</blockquote>
               <p className="testimonial-by">
                 {t.name ? (
