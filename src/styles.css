@@ -5960,3 +5960,10 @@ html.js:not(.static) .founder-photo > img {
     letter-spacing: 0.04em;
   }
 }
+
+/* Four quotes sit as 2 x 2 instead of three plus one stranded on its own row. */
+@media (min-width: 800px) {
+  .testimonials-grid:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
