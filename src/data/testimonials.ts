@@ -17,4 +17,23 @@ export type Testimonial = {
   source: string;
 };
 
-export const TESTIMONIALS: Testimonial[] = [];
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    quote:
+      "The site is clear, professional and exactly captures how we want to be seen on the internet. Thanks Solupair!",
+    sector: "Healthcare",
+    source: "Florida Day Hospital: draft approved by the client, confirmed by Holiday, 10 Dec 2026",
+  },
+  {
+    quote: "The site feels like stepping into the studio. Love it! Feels so smooth and calming.",
+    sector: "Beauty",
+    source:
+      "Selantra Beauty Studio: draft approved by the client, confirmed by Holiday, 10 Dec 2026",
+  },
+  {
+    quote:
+      "We went from no online shop to taking orders in weeks. The best part: I didn't even pay a deposit before Holiday sent me a sample of my own fully coded e-commerce website. Great work, Holiday!",
+    sector: "Beverage",
+    source: "Aquarise: draft approved by the client, confirmed by Holiday, 10 Dec 2026",
+  },
+];
