@@ -27,7 +27,7 @@ export const CONTACT_WHATSAPP = "+27846084968";
  * where on the site the chat started, so the inbox shows which section produced it. */
 const WHATSAPP_MESSAGES = {
   site: "Hi Holiday, I found Solupair online and want to talk about a project.",
-  hero: "Hi Holiday, I saw the Solupair site. I have a process that is still being done by hand, can we talk?",
+  hero: "Hi Holiday, I saw the Solupair site. I want to chat about a project for my business.",
   builds:
     "Hi Holiday, I was looking at your builds on solupair.co.za. I want something similar for my business.",
   contact: "Hi Holiday, I have a question about Solupair.",

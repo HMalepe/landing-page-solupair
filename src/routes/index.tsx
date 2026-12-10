@@ -96,12 +96,12 @@ function Hero() {
 
             <h1 className="relative z-[1] w-full min-w-0 text-center">
               <span className="hero-headline hero-headline-text hero-headline-text--long hero-headline-text--a hero-reveal hero-reveal--headline-a">
-                <span className="hero-headline-line">SOFTWARE THAT</span>{" "}
-                <span className="hero-headline-line hero-headline-gradient">REPLACES</span>
+                <span className="hero-headline-line">LESS</span>{" "}
+                <span className="hero-headline-line hero-headline-gradient">ADMIN.</span>
               </span>
               <span className="hero-headline hero-headline-text hero-headline-text--long hero-headline-text--b hero-reveal hero-reveal--headline-b">
-                <span className="hero-headline-line hero-headline-phrase">DOING IT</span>{" "}
-                <span className="hero-headline-line hero-headline-phrase">BY HAND.</span>
+                <span className="hero-headline-line hero-headline-phrase">MORE</span>{" "}
+                <span className="hero-headline-line hero-headline-phrase">BUSINESS.</span>
               </span>
             </h1>
           </div>
