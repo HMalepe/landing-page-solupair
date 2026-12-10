@@ -242,6 +242,7 @@ export function ProjectsSection() {
                           <h3 className="project-showcase-title min-w-0 font-display font-black tracking-tight text-foreground">
                             {project.name}
                           </h3>
+                          {facts?.result && <p className="projects-result">{facts.result}</p>}
                           {facts?.dataNote && (
                             <p className="projects-data-note">{facts.dataNote}</p>
                           )}
@@ -297,6 +298,7 @@ export function ProjectsSection() {
                 </div>
                 {facts && <BuildStatusChip facts={facts} />}
                 <h3 className="projects-mobile-caption__title">{project.name}</h3>
+                {facts?.result && <p className="projects-result">{facts.result}</p>}
                 {facts?.dataNote && <p className="projects-data-note">{facts.dataNote}</p>}
                 <a
                   href="#book"

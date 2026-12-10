@@ -5967,3 +5967,111 @@ html.js:not(.static) .founder-photo > img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---- Real result under a slide title, and the testimonial stat ------------ */
+
+.projects-result {
+  margin-top: 0.5rem;
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #6fe3a3;
+}
+
+.testimonial-stat {
+  margin-bottom: 1.1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.testimonial-stat__figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.testimonial-stat__from {
+  font-size: 1.35rem;
+  color: var(--text-dim);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.testimonial-stat__arrow {
+  font-size: 1.25rem;
+  color: var(--text-dim);
+}
+
+.testimonial-stat__to {
+  font-size: 2.25rem;
+  line-height: 1;
+  background: linear-gradient(92deg, var(--brand-cyan), var(--brand-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.testimonial-stat__label {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+}
+
+/* ---- Contact: what happens next ------------------------------------------- */
+
+.contact-steps {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-step {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-step__num {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, var(--brand-cyan), var(--brand-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.contact-step__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.contact-step__copy {
+  margin-top: 0.35rem;
+  max-width: 28rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+@media (min-width: 1024px) {
+  .contact-step {
+    padding: 1.75rem 0;
+  }
+}
