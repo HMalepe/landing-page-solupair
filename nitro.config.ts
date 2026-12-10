@@ -19,10 +19,10 @@ const SECURITY_HEADERS = {
   "x-frame-options": "SAMEORIGIN",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
-  // Report-only for now: browsers log anything this policy would have blocked without
-  // blocking it, so it can be checked on the live site and then switched to enforcing by
-  // renaming this key to "content-security-policy".
-  "content-security-policy-report-only": [
+  // Enforced. Checked on the live site first in report-only mode: zero violations across
+  // every page, at phone and desktop sizes, with the enquiry form open. If a new third-party
+  // script, font or embed is added, its host must be added here or the browser will block it.
+  "content-security-policy": [
     "default-src 'self'",
     // Inline scripts and styles are needed (hydration data, structured data, animation).
     "script-src 'self' 'unsafe-inline'",
