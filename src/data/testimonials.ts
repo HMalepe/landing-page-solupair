@@ -20,6 +20,15 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
+      "I've reduced the amount of expired medication written off in my dispensary. The smart reminders and the dashboard give me a quick glance at everything that's about to expire.",
+    name: "Bree",
+    role: "Pharmacist",
+    sector: "Pharmacy",
+    source:
+      "Bree (ExpiryDesk): sent to Holiday on 10 Dec 2026, lightly polished for punctuation and flow; send her the final wording to confirm",
+  },
+  {
+    quote:
       "The site is clear, professional and exactly captures how we want to be seen on the internet. Thanks Solupair!",
     sector: "Healthcare",
     source: "Florida Day Hospital: draft approved by the client, confirmed by Holiday, 10 Dec 2026",
