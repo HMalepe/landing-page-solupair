@@ -46,7 +46,7 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
   "florida-day-hospital": {
     status: "live",
     sector: "Healthcare",
-    liveUrl: "https://www.floridadayhospital.co.za",
+    liveUrl: "https://www.offtheclock.co.za",
   },
   "selantra-beauty": {
     status: "live",
