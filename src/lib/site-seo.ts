@@ -2,12 +2,12 @@
 /** Served from www; the bare domain redirects here, so canonical URLs must use it too. */
 export const SITE_URL = "https://www.solupair.co.za";
 
-export const SITE_TITLE = "Solupair — Websites, Dashboards & WhatsApp Automation";
+export const SITE_TITLE = "Solupair — Custom Software, Websites & Dashboards";
 
 export const SITE_DESCRIPTION =
-  "Custom websites, live dashboards and WhatsApp automation for South African businesses. Designed and built in Johannesburg and Cape Town.";
+  "Software company in Johannesburg, Cape Town and the world. We build websites, dashboards and apps for businesses that have outgrown doing things by hand.";
 
 /** Social preview image — 1200×630, generated from scripts/generate-og-image.mjs — bump the -vN suffix when the image changes */
-export const SITE_OG_IMAGE = "/og-image-v3.png";
+export const SITE_OG_IMAGE = "/og-image-v4.png";
 export const SITE_OG_IMAGE_WIDTH = 1200;
 export const SITE_OG_IMAGE_HEIGHT = 630;

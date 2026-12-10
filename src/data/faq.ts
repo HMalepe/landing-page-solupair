@@ -29,8 +29,8 @@ export const FAQ: FaqItem[] = [
     a: "Yes. There is no charge for a demo or a sample before you commit.",
   },
   {
-    q: "Can my customers really pay inside WhatsApp?",
-    a: "Yes. The booking agent takes payment through PayFast without the customer leaving the chat, and the booking lands in your dashboard.",
+    q: "Can you build WhatsApp bookings and payments?",
+    a: "Yes. We have built an agent that takes bookings and PayFast payments inside the WhatsApp chat, with the booking landing in the owner's dashboard.",
   },
   {
     q: "What happens after launch?",

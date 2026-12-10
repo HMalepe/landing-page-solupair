@@ -14,7 +14,7 @@ export function WhatWeBuildPageContent() {
     >
       <header className="build-direction-header">
         <p className="build-page-eyebrow build-reveal build-reveal--heading">
-          Websites · Dashboards · WhatsApp · PayFast
+          Websites · Dashboards · Apps · Automation
         </p>
         <h1
           id="build-heading"
