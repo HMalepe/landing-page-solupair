@@ -130,7 +130,7 @@ export function SiteHeader({
           <SolupairLogo maskLogo={maskLogo} logoRevealed={logoRevealed} />
           <nav className="site-nav" aria-label="Primary">
             <a href="/#work" className="site-nav-link site-nav-link--secondary">
-              <span className="site-nav-label site-nav-label--short">Work</span>
+              <span className="site-nav-label site-nav-label--short">Projects</span>
               <span className="site-nav-label site-nav-label--full">Projects</span>
             </a>
             <Link

@@ -46,7 +46,7 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
   "florida-day-hospital": {
     status: "live",
     sector: "Healthcare",
-    liveUrl: "https://bree-s-blog.vercel.app",
+    liveUrl: "https://www.floridadayhospital.co.za",
   },
   "selantra-beauty": {
     status: "live",

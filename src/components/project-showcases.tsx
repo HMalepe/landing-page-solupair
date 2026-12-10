@@ -41,7 +41,6 @@ import {
 } from "lucide-react";
 import {
   DEMO_SALON_NAME,
-  WHATSAPP_AGENT_NAME,
   demoBookingConfirmedBody,
   demoConfirmBookingBody,
   demoMainMenuBody,
@@ -251,7 +250,7 @@ export function ExpiryDeskDashboardPreview({ isActive = true }: { isActive?: boo
 
   return (
     <ShowcaseFrame surface="light">
-      <WindowDots title="ExpiryDesk · Riverside Pharmacy" />
+      <WindowDots title="ExpiryDesk PRO" />
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[linear-gradient(180deg,oklch(0.995_0.006_275)_0%,oklch(0.96_0.012_280)_100%)] p-3 sm:p-4">
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
@@ -442,7 +441,7 @@ export function LivePulseDashboardPreview({ isActive = true }: { isActive?: bool
 
   return (
     <ShowcaseFrame surface="light">
-      <WindowDots title="Live Pulse · Dashboard" />
+      <WindowDots title="Live Pulse" />
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <aside className="hidden w-[26%] shrink-0 flex-col border-r border-black/[0.06] bg-[oklch(0.985_0.008_285)] p-2.5 sm:flex">
           <div className="mb-3 flex items-center gap-2">
@@ -714,7 +713,7 @@ export function BotFaqsDashboardPreview({ isActive = true }: { isActive?: boolea
 
   return (
     <ShowcaseFrame surface="light">
-      <WindowDots title="Bot FAQs · Dashboard" />
+      <WindowDots title="Bot FAQs" />
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <aside className="hidden w-[24%] shrink-0 flex-col border-r border-black/[0.06] bg-[oklch(0.985_0.01_145)] p-2.5 sm:flex">
           <div className="mb-3 flex items-center gap-2">
@@ -1124,7 +1123,7 @@ export function WebScrapePreview({ isActive = true }: { isActive?: boolean }) {
   return (
     <SiteScreenshotPreview
       isActive={isActive}
-      url="WebScrape · Lead Finder"
+      url="WebScrape Lead Finder"
       desktop={webscrapeDesktop}
       desktopAlt="The WebScrape lead finder: a city search, lead totals and a ranked table of businesses with contact details"
       desktopPosition="object-left-top"
@@ -1139,7 +1138,7 @@ export function ExcavationPreview({ isActive = true }: { isActive?: boolean }) {
   return (
     <SiteScreenshotPreview
       isActive={isActive}
-      url="The Excavation · School Edition"
+      url="The Excavation"
       desktop={excavationDesktop}
       desktopAlt="The Excavation home page: choose your subjects from who you are, with a sample question from the questionnaire"
       desktopPosition="object-left-top"
@@ -1208,7 +1207,7 @@ export const PROJECT_TRY_LINKS: Record<string, { url: string; label: string }> =
 export const PROJECT_SHOWCASES = [
   {
     id: "expiry-desk",
-    name: "ExpiryDesk Dashboard",
+    name: "ExpiryDesk PRO",
     cardTitle: "ExpiryDesk PRO",
     valueTag: "Inventory intelligence",
     cardLine: "Flags stock by expiry date before it becomes a write-off.",
@@ -1231,7 +1230,7 @@ export const PROJECT_SHOWCASES = [
   {
     id: "live-pulse",
     name: "Live Pulse",
-    cardTitle: "Live Pulse Dashboard",
+    cardTitle: "Live Pulse",
     valueTag: "Business visibility",
     cardLine: "Bookings, revenue and WhatsApp, together in one live view.",
     before:
@@ -1243,18 +1242,18 @@ export const PROJECT_SHOWCASES = [
       status: "pending",
       value: "ask us for the hours saved on this build",
     } as CaseOutcome,
-    tag: "Solupair · WhatsApp booking engine",
+    tag: "Salon dashboard",
     explainer: {
-      lead: "Bookings handled",
-      accent: "while you treat",
-      body: "Patients book, reschedule and confirm over WhatsApp all day — we automate the replies so your calendar fills itself and you're never stuck typing between patients.",
+      lead: "The whole floor,",
+      accent: "in one view",
+      body: "Bookings, revenue and the WhatsApp inbox sit side by side, so the owner can see who is in the chair, who is next and what is waiting for a reply.",
     },
     Preview: LivePulseDashboardPreview,
   },
   {
     id: "bot-faqs",
     name: "Bot FAQs",
-    cardTitle: "Bot FAQ Dashboard",
+    cardTitle: "Bot FAQs",
     valueTag: "Answer control",
     cardLine: "Each WhatsApp answer is approved before it goes live.",
     before:
@@ -1265,7 +1264,7 @@ export const PROJECT_SHOWCASES = [
       status: "pending",
       value: "ask us for the FAQ numbers on this build",
     } as CaseOutcome,
-    tag: "Solupair · WhatsApp booking engine",
+    tag: "Dispensary dashboard",
     explainer: {
       lead: "Answers",
       accent: "you approve",
@@ -1275,7 +1274,7 @@ export const PROJECT_SHOWCASES = [
   },
   {
     id: "whatsapp-agent",
-    name: WHATSAPP_AGENT_NAME,
+    name: "WhatsApp Booking Agent",
     cardTitle: "WhatsApp Booking Agent",
     valueTag: "Customer automation",
     cardLine: "Books, replies, and takes PayFast payment inside the chat.",
@@ -1321,7 +1320,7 @@ export const PROJECT_SHOWCASES = [
   {
     id: "selantra-beauty",
     name: "Selantra Beauty Studio",
-    cardTitle: "Selantra Beauty",
+    cardTitle: "Selantra Beauty Studio",
     valueTag: "Studio website",
     cardLine: "Skin, hair and hand treatments, with PayFast checkout on the site.",
     before:
@@ -1343,7 +1342,7 @@ export const PROJECT_SHOWCASES = [
   {
     id: "bree-blog",
     name: "Bree beyond the Counter",
-    cardTitle: "Bree's Blog",
+    cardTitle: "Bree beyond the Counter",
     valueTag: "Creator website",
     cardLine: "An editorial blog for a pharmacist sharing health notes and life.",
     before:
@@ -1387,7 +1386,7 @@ export const PROJECT_SHOWCASES = [
   {
     id: "valhalla",
     name: "Take It To Valhalla",
-    cardTitle: "Valhalla Films",
+    cardTitle: "Take It To Valhalla",
     valueTag: "Wedding film site",
     cardLine: "Weddings, films and portraits from a Johannesburg studio, in one place.",
     before:
