@@ -5,6 +5,7 @@ import { whatsappLink } from "@/lib/site";
 import { ContactSection } from "@/components/contact-section";
 import { FinalCtaSection } from "@/components/final-cta-section";
 import { FaqSection } from "@/components/faq-section";
+import { BenefitsSection } from "@/components/benefits-section";
 import { FounderSection } from "@/components/founder-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { FAQ_JSON_LD } from "@/data/faq";
@@ -150,6 +151,7 @@ function NovaHome() {
     >
       <Hero />
       <ProjectsSection />
+      <BenefitsSection />
       <FounderSection />
       <TestimonialsSection />
       <FaqSection />
