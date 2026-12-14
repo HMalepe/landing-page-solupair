@@ -25,6 +25,10 @@ export const FAQ: FaqItem[] = [
     a: `Most builds take ${urgency("standard")}. If you need it sooner, priority builds take ${urgency("priority")} and rush builds ${urgency("rush").toLowerCase()}, at a higher rate.`,
   },
   {
+    q: "What can software actually do for my business?",
+    a: "Take the repeat work off your people: replies, reminders, bookings and follow-ups. Put your numbers on one screen. Flag problems early, like expiring stock or messages nobody answered. That is where the hours and the money come back.",
+  },
+  {
     q: "Can I see something before I pay?",
     a: "Yes. There is no charge for a demo or a sample before you commit.",
   },
