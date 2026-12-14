@@ -5017,7 +5017,7 @@ body {
   }
 
   .site-nav-link {
-    min-height: 2.6rem;
+    min-height: 2.75rem;
     padding: 0.52rem 0.75rem;
   }
 
@@ -6073,5 +6073,24 @@ html.js:not(.static) .founder-photo > img {
 @media (min-width: 1024px) {
   .contact-step {
     padding: 1.75rem 0;
+  }
+}
+
+
+/* Tap targets: every text link and footer link is at least 44px tall
+   on touch screens, without changing how it looks. */
+@media (pointer: coarse) {
+  .site-logo,
+  .contact-text-link,
+  .contact-footer-link,
+  .faq-link,
+  .legal-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .contact-footer-nav {
+    gap: 0.25rem 1rem;
   }
 }

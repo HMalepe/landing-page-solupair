@@ -265,6 +265,7 @@ export function ProjectsSection() {
                             href="#book"
                             onClick={(e) => {
                               e.preventDefault();
+                              track("book_call_click", { source: "projects" });
                               openBookingForm();
                             }}
                             className="projects-contact-cta hero-btn hero-btn--secondary touch-target inline-flex shrink-0"
@@ -304,6 +305,7 @@ export function ProjectsSection() {
                   href="#book"
                   onClick={(e) => {
                     e.preventDefault();
+                    track("book_call_click", { source: "projects" });
                     openBookingForm();
                   }}
                   className="projects-contact-cta hero-btn hero-btn--secondary touch-target inline-flex w-full justify-center sm:w-auto"
