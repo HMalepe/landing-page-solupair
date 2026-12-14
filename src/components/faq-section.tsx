@@ -1,3 +1,4 @@
+import { track } from "@vercel/analytics";
 import { Link } from "@tanstack/react-router";
 import { FAQ } from "@/data/faq";
 
@@ -21,7 +22,13 @@ export function FaqSection() {
           <p className="faq-lead" data-reveal>
             What people usually ask first. Anything else, just WhatsApp us.
           </p>
-          <Link to="/pricing" className="faq-link" data-reveal data-reveal-delay=".1">
+          <Link
+            to="/pricing"
+            onClick={() => track("estimate_click", { source: "faq" })}
+            className="faq-link"
+            data-reveal
+            data-reveal-delay=".1"
+          >
             Build an estimate
           </Link>
         </div>

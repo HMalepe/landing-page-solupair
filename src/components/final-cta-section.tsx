@@ -307,6 +307,7 @@ export function FinalCtaSection() {
 
   const goToContact = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
+    track("book_call_click", { source: "final-cta" });
     openBookingForm();
   };
 

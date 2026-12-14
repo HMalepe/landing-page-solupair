@@ -1,3 +1,4 @@
+import { track } from "@vercel/analytics";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import solupairLogo from "@/assets/solupair-logo-mark.webp";
@@ -148,6 +149,7 @@ export function SiteHeader({
               className="site-nav-link site-nav-link--primary"
               onClick={(event) => {
                 const path = window.location.pathname;
+                track("book_call_click", { source: "nav" });
                 if (path === "/pricing") {
                   event.preventDefault();
                   document.getElementById("pricing-booking")?.scrollIntoView({

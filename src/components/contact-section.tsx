@@ -128,6 +128,7 @@ export function ContactSection() {
                 )}
                 <Link
                   to="/pricing"
+                  onClick={() => track("estimate_click", { source: "contact" })}
                   className="contact-text-link mt-1 inline-block text-sm text-text-soft hover:text-brand-cyan"
                 >
                   Build an estimate
@@ -145,6 +146,7 @@ export function ContactSection() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => track("social_click", { network: label })}
                         className="contact-text-link hover:text-brand-cyan"
                       >
                         {label}
@@ -183,7 +185,8 @@ export function ContactSection() {
                   <div>
                     <h3 className="contact-step__title">See it before you pay</h3>
                     <p className="contact-step__copy">
-                      We build you a working sample first. You don't pay a cent until you've seen it running.
+                      We build you a working sample first. You don't pay a cent until you've seen it
+                      running.
                     </p>
                   </div>
                 </li>
@@ -194,7 +197,8 @@ export function ContactSection() {
                   <div>
                     <h3 className="contact-step__title">Get a fixed quote</h3>
                     <p className="contact-step__copy">
-                      One price, in writing, before any work starts. After launch, support is month to month and you can cancel any time.
+                      One price, in writing, before any work starts. After launch, support is month
+                      to month and you can cancel any time.
                     </p>
                   </div>
                 </li>
