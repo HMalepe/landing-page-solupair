@@ -8,6 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import geistFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import { Analytics } from "@vercel/analytics/react";
 import { Suspense, useEffect, type ReactNode } from "react";
 
@@ -152,6 +153,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { type: "application/ld+json", children: ORGANIZATION_JSON_LD },
     ],
     links: [
+      // The browser would otherwise find the font only after parsing the CSS.
+      { rel: "preload", as: "font", type: "font/woff2", href: geistFont, crossOrigin: "anonymous" },
       {
         rel: "canonical",
         href: SITE_URL,
