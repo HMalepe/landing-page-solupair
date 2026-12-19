@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import geistFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -227,6 +228,7 @@ function RootComponent() {
       <Toaster />
       <DevicePreview />
       <Analytics />
+      <SpeedInsights />
     </QueryClientProvider>
   );
 }
