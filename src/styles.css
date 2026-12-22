@@ -6143,3 +6143,108 @@ html.js:not(.static) .founder-photo > img {
   line-height: 1.55;
   color: var(--text-soft, var(--text-main));
 }
+
+/* ── Projects: stage + rail ───────────────────────────────────────────
+   The 15 cards become one tilted rail under the stage, so the whole
+   section reads on one screen. */
+.projects-section .projects-value-cards {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  padding: 0.9rem 0 1.1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  perspective: 900px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.projects-section .projects-value-cards::-webkit-scrollbar {
+  display: none;
+}
+
+/* Room at both ends so the first and last chips can sit in the centre. */
+.projects-section .projects-value-cards::before,
+.projects-section .projects-value-cards::after {
+  content: "";
+  flex: 0 0 38%;
+}
+
+.projects-section .projects-value-cards__item,
+.projects-section .projects-value-cards__item--compact {
+  display: block;
+  flex: 0 0 10.5rem;
+  scroll-snap-align: center;
+  transform: rotateY(var(--tilt, 0deg)) scale(var(--scale, 1));
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    flex-basis 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+  opacity: 0.72;
+}
+
+.projects-section .projects-value-cards__item:not(.projects-value-cards__item--compact) {
+  flex-basis: 15rem;
+  opacity: 1;
+}
+
+.projects-section .projects-value-cards__item--compact .projects-value-card__desc {
+  display: none;
+}
+
+.projects-section .projects-value-cards__item:not(.projects-value-cards__item--compact) .projects-value-card__desc {
+  display: -webkit-box;
+}
+
+.projects-section .projects-value-card {
+  height: 100%;
+}
+
+.projects-section .projects-value-card__tag {
+  border-radius: 0.6rem;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: left;
+}
+
+/* Short stage on wide screens so stage, pitch and rail share one view. */
+@media (min-width: 768px) {
+  .projects-section .projects-embla__slide-inner {
+    aspect-ratio: 16 / 9;
+    min-height: 17rem;
+    max-height: clamp(17rem, calc(100dvh - 30rem), 32rem);
+  }
+
+  .projects-section .projects-whatsapp-pitch {
+    margin-top: 0.6rem;
+  }
+
+  .projects-section .projects-hint--desktop {
+    display: none;
+  }
+
+  .projects-section .projects-whatsapp-pitch__headline {
+    font-size: clamp(1rem, 1.8vw, 1.3rem);
+  }
+}
+
+.projects-morph-ghost {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--brand-cyan) 55%, transparent);
+  background: var(--gradient-brand-soft);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--brand-cyan) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-section .projects-value-cards__item {
+    transform: none;
+    transition: none;
+  }
+}

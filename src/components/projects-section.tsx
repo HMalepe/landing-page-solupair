@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useCallback, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   ProjectShowcaseSlider,
   type ShowcaseCarouselState,
@@ -18,6 +18,37 @@ import { openBookingForm } from "@/lib/open-booking-form";
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 const MOTION_DURATION = 0.45;
 const projects = PROJECT_SHOWCASES;
+
+/**
+ * A ghost of the clicked chip flies to the stage and fades out, so the eye follows
+ * the choice. The real stage never scales, which keeps its text sharp.
+ */
+async function morphFrom(from: DOMRect) {
+  const stage = document.querySelector(".project-showcase-card");
+  if (!stage) return;
+  const to = stage.getBoundingClientRect();
+  const { gsap } = await import("gsap");
+  const ghost = document.createElement("div");
+  ghost.className = "projects-morph-ghost";
+  ghost.setAttribute("aria-hidden", "true");
+  Object.assign(ghost.style, {
+    left: `${from.left}px`,
+    top: `${from.top}px`,
+    width: `${from.width}px`,
+    height: `${from.height}px`,
+  });
+  document.body.appendChild(ghost);
+  gsap.to(ghost, {
+    left: to.left,
+    top: to.top,
+    width: to.width,
+    height: to.height,
+    opacity: 0,
+    duration: 0.55,
+    ease: "power3.inOut",
+    onComplete: () => ghost.remove(),
+  });
+}
 
 /** Says plainly what a build is: a live client site, a delivered client build, or our own work. */
 function BuildStatusChip({ facts }: { facts: NonNullable<(typeof BUILD_FACTS)[string]> }) {
@@ -67,19 +98,40 @@ export function ProjectsSection() {
   const liveLabel = facts?.liveUrl ? "View live site" : tryLink?.label;
   const proof = proofCounts();
 
+  // /?p=expiry-desk opens that project. The address bar is not rewritten as you browse:
+  // the router treats any history change as a navigation and resets the scroll.
+  // Embla resets to slide 0 whenever the device profile settles and it reconfigures, so the
+  // jump is retried on each report until it sticks or the visitor takes over.
+  const pending = useRef<number | null | undefined>(undefined);
   const syncCarousel = useCallback((state: ShowcaseCarouselState) => {
     setCarousel(state);
+    if (pending.current === undefined) {
+      const wanted = new URLSearchParams(window.location.search).get("p");
+      const index = projects.findIndex((item) => item.id === wanted);
+      pending.current = index > 0 ? index : null;
+    }
+    const target = pending.current;
+    if (target === null) return;
+    if (state.index === target) pending.current = null;
+    else window.setTimeout(() => sliderRef.current?.scrollTo(target), 0);
   }, []);
 
-  const goToProject = useCallback((index: number) => {
-    sliderRef.current?.scrollTo(index);
-  }, []);
+  const goToProject = useCallback(
+    (index: number, from?: DOMRect) => {
+      pending.current = null;
+      sliderRef.current?.scrollTo(index);
+      if (from && !reduceMotion) void morphFrom(from);
+    },
+    [reduceMotion],
+  );
 
   const scrollPrev = useCallback(() => {
+    pending.current = null;
     sliderRef.current?.scrollPrev();
   }, []);
 
   const scrollNext = useCallback(() => {
+    pending.current = null;
     sliderRef.current?.scrollNext();
   }, []);
 
@@ -135,13 +187,13 @@ export function ProjectsSection() {
               className="projects-hint projects-hint--desktop"
               {...revealProps(reduceMotion, sectionInView, 0.04)}
             >
-              Use the arrows or tap a card to look around.
+              Pick a project below, or use the arrows.
             </motion.p>
             <motion.p
               className="projects-hint projects-hint--mobile"
               {...revealProps(reduceMotion, sectionInView, 0.04)}
             >
-              Swipe to look around.
+              Swipe the strip below to look around.
             </motion.p>
             {proof.delivered > 0 && (
               <motion.p
@@ -328,32 +380,6 @@ export function ProjectsSection() {
                 )}
               </motion.div>
             </AnimatePresence>
-
-            <div
-              className="projects-dots-rail hidden flex-col gap-3.5 lg:flex"
-              role="tablist"
-              aria-label="Project slides"
-            >
-              {projects.map((item, index) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  // Roving tab stop: only the current dot is in the tab order; the
-                  // project cards below already give every project its own stop.
-                  tabIndex={index === carousel.index ? 0 : -1}
-                  aria-label={`Show ${item.cardTitle} project`}
-                  aria-selected={index === carousel.index}
-                  aria-controls="projects-carousel-panel"
-                  onClick={() => goToProject(index)}
-                  className={`projects-dot-rail touch-target flex items-center justify-center ${
-                    index === carousel.index ? "projects-dot-rail--active" : ""
-                  }`}
-                >
-                  <span className="projects-dot block rounded-full" />
-                </button>
-              ))}
-            </div>
           </div>
 
           <AnimatePresence mode="wait" initial={false}>
@@ -372,36 +398,6 @@ export function ProjectsSection() {
               <p className="projects-whatsapp-pitch__body">{project.explainer.body}</p>
             </motion.div>
           </AnimatePresence>
-
-          <div className="projects-carousel-controls safe-area-bottom mt-2 flex items-center justify-center sm:mt-3">
-            <div
-              id="projects-carousel-panel"
-              className="projects-dots flex items-center justify-center gap-2"
-              role="tablist"
-              aria-label="Project slides"
-            >
-              {projects.map((item, index) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  // Roving tab stop: only the current dot is in the tab order; the
-                  // project cards below already give every project its own stop.
-                  tabIndex={index === carousel.index ? 0 : -1}
-                  aria-label={`Show ${item.cardTitle} project`}
-                  aria-selected={index === carousel.index}
-                  onClick={() => goToProject(index)}
-                  className={`projects-dot-button touch-target${index === carousel.index ? " projects-dot-button--active" : ""}`}
-                >
-                  <span
-                    className={`projects-dot block rounded-full${
-                      index === carousel.index ? " projects-dot--active" : ""
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
 
           <ProjectValueCards activeIndex={carousel.index} onSelect={goToProject} />
         </motion.div>
