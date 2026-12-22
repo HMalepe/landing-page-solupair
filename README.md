@@ -8,7 +8,6 @@ Marketing site for **Solupair** — a B2B design studio for product UI, brand sy
 - [TanStack Router](https://tanstack.com/router) (file-based routes in `src/routes/`)
 - Tailwind CSS 4 + Radix UI primitives (`src/components/ui/`)
 - [Nitro](https://nitro.build/) for Vercel deployment
-- Supabase client scaffolding (`src/integrations/supabase/`) for future auth and data
 
 ## Local development
 
@@ -43,8 +42,7 @@ In Vercel → Project → **Settings → Domains**, set **solupair.co.za** as th
 1. Import [github.com/HMalepe/solupair](https://github.com/HMalepe/solupair) in the [Vercel dashboard](https://vercel.com/new).
 2. Use the defaults: **Build Command** `npm run build`, **Install Command** `npm install`.
 3. Add **solupair.co.za** (and optionally `www`) under Domains.
-4. Add environment variables when you wire up Supabase (see `.env.example`).
-5. Deploy. Vercel detects TanStack Start via Nitro with no extra adapter.
+4. Deploy. Vercel detects TanStack Start via Nitro with no extra adapter.
 
 CLI (after `npx vercel login`):
 
@@ -62,8 +60,6 @@ src/
     layout/         # Navbar, Footer
     brand/          # Cursor, Reveal, studio-specific UI
     ui/             # shadcn-style primitives
-  integrations/     # Supabase client + auth middleware
-supabase/           # Local Supabase config and migrations
 ```
 
 ## Repository
