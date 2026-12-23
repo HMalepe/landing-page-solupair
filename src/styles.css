@@ -6215,8 +6215,8 @@ html.js:not(.static) .founder-photo > img {
 @media (min-width: 768px) {
   .projects-section .projects-embla__slide-inner {
     aspect-ratio: 16 / 9;
-    min-height: 17rem;
-    max-height: clamp(17rem, calc(100dvh - 30rem), 32rem);
+    min-height: 20rem;
+    max-height: clamp(20rem, calc(100dvh - 24rem), 36rem);
   }
 
   .projects-section .projects-whatsapp-pitch {
@@ -6246,5 +6246,58 @@ html.js:not(.static) .founder-photo > img {
   .projects-section .projects-value-cards__item {
     transform: none;
     transition: none;
+  }
+}
+
+/* Preview first: on wider screens the caption sits in a bar under the project,
+   not on top of it, so the whole preview stays visible. */
+@media (min-width: 640px) {
+  .projects-section .project-showcase-card {
+    --projects-caption-band: 0px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .projects-section .projects-showcase-mockup {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .projects-section .projects-showcase-scrim {
+    display: none;
+  }
+
+  .projects-section .projects-card-overlay--desktop {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    padding: 0.85rem 1.25rem 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--text-main) 10%, transparent);
+    background: rgb(4 2 18 / 0.94);
+  }
+
+  .projects-section .projects-showcase-arrow {
+    top: 38%;
+  }
+}
+
+@media (min-width: 640px) {
+  .projects-section .projects-card-overlay--desktop .project-showcase-title {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    line-height: 1.05;
+  }
+
+  .projects-section .projects-card-overlay--desktop .projects-card-overlay__meta {
+    margin-bottom: 0.35rem;
+  }
+
+  .projects-section .projects-card-overlay--desktop .projects-result {
+    margin-top: 0.3rem;
+    font-size: 0.9375rem;
+  }
+
+  .projects-section .projects-card-overlay--desktop .projects-data-note {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
   }
 }
