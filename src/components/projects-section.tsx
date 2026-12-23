@@ -1,6 +1,14 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import {
   ProjectShowcaseSlider,
   type ShowcaseCarouselState,
@@ -17,6 +25,11 @@ import { openBookingForm } from "@/lib/open-booking-form";
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 const MOTION_DURATION = 0.45;
 const projects = PROJECT_SHOWCASES;
+
+// The demo dialog is only fetched when someone asks for it.
+const ProjectDemo = lazy(() =>
+  import("@/components/project-demo").then((m) => ({ default: m.ProjectDemo })),
+);
 
 /**
  * A ghost of the clicked chip flies to the stage and fades out, so the eye follows
@@ -90,6 +103,7 @@ export function ProjectsSection() {
   // false until a post-mount effect confirms it, matching SSR safely.
   const { prefersReducedMotion: reduceMotion } = useDeviceProfile();
 
+  const [demoOpen, setDemoOpen] = useState(false);
   const project = projects[carousel.index];
   const facts = BUILD_FACTS[project.id];
   const tryLink = PROJECT_TRY_LINKS[project.id];
@@ -265,6 +279,14 @@ export function ProjectsSection() {
                           )}
                         </div>
                         <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:gap-3 sm:self-auto">
+                          <button
+                            type="button"
+                            onClick={() => setDemoOpen(true)}
+                            className="projects-contact-cta hero-btn hero-btn--primary touch-target inline-flex shrink-0"
+                          >
+                            <span>See it in action</span>
+                            <Play className="size-4" aria-hidden />
+                          </button>
                           {liveUrl && (
                             <a
                               href={liveUrl}
@@ -318,6 +340,14 @@ export function ProjectsSection() {
                 <h3 className="projects-mobile-caption__title">{project.name}</h3>
                 {facts?.result && <p className="projects-result">{facts.result}</p>}
                 {facts?.dataNote && <p className="projects-data-note">{facts.dataNote}</p>}
+                <button
+                  type="button"
+                  onClick={() => setDemoOpen(true)}
+                  className="projects-contact-cta hero-btn hero-btn--primary touch-target inline-flex w-full justify-center sm:w-auto"
+                >
+                  <span>See it in action</span>
+                  <Play className="size-4" aria-hidden />
+                </button>
                 <a
                   href="#book"
                   onClick={(e) => {
@@ -367,6 +397,21 @@ export function ProjectsSection() {
           <ProjectValueCards activeIndex={carousel.index} onSelect={goToProject} />
         </motion.div>
       </div>
+      {demoOpen && (
+        <Suspense fallback={null}>
+          <ProjectDemo
+            index={carousel.index}
+            onClose={() => setDemoOpen(false)}
+            onPrev={scrollPrev}
+            onNext={scrollNext}
+            onBook={() => {
+              setDemoOpen(false);
+              track("book_call_click", { source: "demo" });
+              window.setTimeout(openBookingForm, 0);
+            }}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }
