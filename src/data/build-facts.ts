@@ -94,16 +94,3 @@ export function statusLabel({ status, sector, credit }: BuildFacts): string {
       return "Concept build";
   }
 }
-
-const count = (status: BuildStatus) =>
-  Object.values(BUILD_FACTS).filter((b) => b.status === status).length;
-
-/** The only volume claims the site makes. Computed, so they are true by construction. */
-export function proofCounts() {
-  const live = count("live");
-  return {
-    live,
-    delivered: live + count("shipped"),
-    own: count("own") + count("internal"),
-  };
-}

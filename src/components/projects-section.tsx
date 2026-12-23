@@ -7,8 +7,7 @@ import {
   type ShowcaseSliderHandle,
 } from "@/components/project-showcase-slider";
 import { PROJECT_SHOWCASES, PROJECT_TRY_LINKS } from "@/components/project-showcases";
-import { BUILD_FACTS, proofCounts, statusLabel } from "@/data/build-facts";
-import { SITE_FACTS } from "@/data/site-facts";
+import { BUILD_FACTS, statusLabel } from "@/data/build-facts";
 import { track } from "@vercel/analytics";
 import { ProjectValueCards } from "@/components/project-value-cards";
 import { useDeviceProfile } from "@/hooks/use-device-profile";
@@ -96,7 +95,6 @@ export function ProjectsSection() {
   const tryLink = PROJECT_TRY_LINKS[project.id];
   const liveUrl = facts?.liveUrl ?? tryLink?.url;
   const liveLabel = facts?.liveUrl ? "View live site" : tryLink?.label;
-  const proof = proofCounts();
 
   // /?p=expiry-desk opens that project. The address bar is not rewritten as you browse:
   // the router treats any history change as a navigation and resets the scroll.
@@ -195,39 +193,6 @@ export function ProjectsSection() {
             >
               Swipe the strip below to look around.
             </motion.p>
-            {proof.delivered > 0 && (
-              <motion.p
-                className="projects-proof"
-                {...revealProps(reduceMotion, sectionInView, 0.06)}
-              >
-                <span className="projects-proof__dot" aria-hidden />
-                <span className="sr-only">{proof.delivered}</span>
-                <span data-count={proof.delivered} aria-hidden="true">
-                  {proof.delivered}
-                </span>{" "}
-                client builds · <span className="sr-only">{proof.live}</span>
-                <span data-count={proof.live} aria-hidden="true">
-                  {proof.live}
-                </span>{" "}
-                live right now
-                {proof.own > 0 && (
-                  <>
-                    {" "}
-                    · <span className="sr-only">{proof.own}</span>
-                    <span data-count={proof.own} aria-hidden="true">
-                      {proof.own}
-                    </span>{" "}
-                    tools we built for ourselves
-                  </>
-                )}
-                {SITE_FACTS.responseTime && (
-                  <span className="projects-proof__resp">
-                    <span className="projects-proof__sep"> · </span>We reply{" "}
-                    {SITE_FACTS.responseTime}
-                  </span>
-                )}
-              </motion.p>
-            )}
           </div>
         </header>
 
