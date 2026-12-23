@@ -1,4 +1,4 @@
-import { type ReactNode, Fragment } from "react";
+import { type ReactNode, Fragment, createContext, useContext } from "react";
 import { motion } from "framer-motion";
 import floridaDayHospitalDesktop from "@/assets/florida-day-hospital-desktop.webp";
 import floridaDayHospitalPhone from "@/assets/florida-day-hospital-phone.webp";
@@ -74,6 +74,25 @@ function formatWaText(text: string): ReactNode {
     </Fragment>
   ));
 }
+
+/** Lets the demo dialog ask a website preview to show only the desktop or only the phone view. */
+export type DemoView = "both" | "desktop" | "phone";
+export const DemoViewContext = createContext<DemoView>("both");
+
+/** Projects whose preview is a website screenshot, so the Desktop / Phone switch applies. */
+export const SITE_PROJECT_IDS: readonly string[] = [
+  "florida-day-hospital",
+  "selantra-beauty",
+  "bree-blog",
+  "off-the-clock",
+  "valhalla",
+  "aquarise",
+  "linkedin-autoposter",
+  "webscrape",
+  "excavation",
+  "video-vault",
+  "trivia-reel",
+];
 
 function ShowcaseFrame({
   children,
@@ -962,6 +981,23 @@ function SiteScreenshotPreview({
 }) {
   const { prefersReducedMotion: reduce } = useDeviceProfile();
   const animate = isActive && !reduce;
+  const view = useContext(DemoViewContext);
+
+  if (view === "phone") {
+    return (
+      <ShowcaseFrame surface="dark">
+        <div className="flex h-full items-center justify-center p-3">
+          <img
+            src={phone}
+            alt={phoneAlt}
+            className="h-full max-h-full w-auto rounded-[26px] border-[5px] border-[#1c1c1c] shadow-[0_24px_60px_rgba(0,0,0,0.5)] ring-1 ring-white/20"
+            decoding="async"
+            draggable={false}
+          />
+        </div>
+      </ShowcaseFrame>
+    );
+  }
 
   return (
     <ShowcaseFrame surface="light">
@@ -985,21 +1021,23 @@ function SiteScreenshotPreview({
           decoding="async"
           draggable={false}
         />
-        <motion.div
-          className={`absolute ${phonePosition} max-w-[118px] overflow-hidden rounded-[10px] border-[3px] border-[#1c1c1c] bg-[#1c1c1c] shadow-[0_12px_32px_rgba(0,0,0,0.35)] ring-1 ring-white/30 sm:left-auto sm:right-[9%] sm:top-[21%] sm:w-[19%] sm:rounded-[14px] sm:border-4`}
-          initial={{ opacity: animate ? 0 : 1, y: animate ? 10 : 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: animate ? 0.5 : 0, delay: animate ? 0.15 : 0 }}
-        >
-          <img
-            src={phone}
-            alt={phoneAlt}
-            className="block aspect-[390/844] w-full object-cover object-top"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
-        </motion.div>
+        {view === "both" && (
+          <motion.div
+            className={`absolute ${phonePosition} max-w-[118px] overflow-hidden rounded-[10px] border-[3px] border-[#1c1c1c] bg-[#1c1c1c] shadow-[0_12px_32px_rgba(0,0,0,0.35)] ring-1 ring-white/30 sm:left-auto sm:right-[9%] sm:top-[21%] sm:w-[19%] sm:rounded-[14px] sm:border-4`}
+            initial={{ opacity: animate ? 0 : 1, y: animate ? 10 : 0 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: animate ? 0.5 : 0, delay: animate ? 0.15 : 0 }}
+          >
+            <img
+              src={phone}
+              alt={phoneAlt}
+              className="block aspect-[390/844] w-full object-cover object-top"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          </motion.div>
+        )}
       </div>
     </ShowcaseFrame>
   );
