@@ -12,8 +12,7 @@
 
 @media (max-width: 767px) {
   html,
-  body,
-  .scroll-snap-canvas {
+  body {
     scroll-snap-type: none;
   }
 
@@ -30,20 +29,7 @@
     filter: none;
   }
 
-  .contact-helix-fallback,
-  .contact-in-view .contact-helix-fallback {
-    animation: none;
-    will-change: auto;
-  }
-
-  .final-cta.final-cta-in-view .final-cta-btn.hero-btn--primary,
-  .final-cta-answer__accent--line.is-sheen {
-    animation: none;
-  }
-
-  .snap-section-panel,
-  .projects-section.snap-section-flow,
-  .final-cta.snap-section-anchor {
+  .projects-section.snap-section-flow {
     position: relative;
     top: auto;
     border-radius: 0;
@@ -55,12 +41,6 @@
     min-height: 100dvh;
     height: auto;
     max-height: none;
-  }
-
-  .contact-section.snap-section-compact {
-    border-radius: 0;
-    box-shadow: none;
-    margin-top: 0;
   }
 
   /* ── Header: mark + compact wordmark + nav ── */
@@ -110,11 +90,6 @@
   }
 
   /* ── Hero: full-viewport premium panel ── */
-  .hero-section.snap-section-panel {
-    height: 100dvh;
-    max-height: none;
-    min-height: 100dvh;
-  }
 
   .hero-section {
     justify-content: flex-start;
@@ -123,101 +98,10 @@
     gap: 0;
   }
 
-  .hero-reveal--header {
-    flex-shrink: 0;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 20;
-    flex: 1 1 auto;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    min-width: 0;
-    margin-top: 0;
-    padding-inline: 1.1rem;
-    padding-top: 0.35rem;
-    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .hero-copy-stack {
-    width: 100%;
-    max-width: 22.5rem;
-    transform: none;
-    gap: 0.35rem;
-    margin-top: 0;
-  }
-
-  .hero-stage {
-    width: 100%;
-    margin-top: 0.35rem;
-    margin-bottom: 0.15rem;
-  }
-
   /* closest-side keeps the whole ellipse inside the box, so it reaches
      transparent before any edge. The old 115% x 95% ellipse overflowed its
      own box and got cut off while still ~40-70% opaque — a hard-edged dark
      rectangle whose top edge landed right on the eyebrow line. */
-  .hero-headline-scrim {
-    inset: -18% -8%;
-    background: radial-gradient(
-      closest-side at 50% 55%,
-      color-mix(in srgb, var(--bg-main) 88%, transparent) 0%,
-      color-mix(in srgb, var(--bg-main) 60%, transparent) 55%,
-      transparent 100%
-    );
-  }
-
-  .hero-headline-line {
-    display: inline;
-    max-width: 100%;
-  }
-
-  .hero-headline-text {
-    font-size: clamp(1.85rem, 8.2vw, 2.4rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    padding-inline: 0;
-    padding-block: 0.06em 0.12em;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-
-  .hero-headline-text--a {
-    margin-bottom: 0.04em;
-  }
-
-  .hero-headline-text--b {
-    max-width: 100%;
-    margin-top: 0;
-  }
-
-  .hero-headline-phrase {
-    display: inline;
-  }
-
-  .hero-eyebrow {
-    position: relative;
-    z-index: 1;
-    font-size: 0.625rem;
-    letter-spacing: 0.12em;
-    line-height: 1.4;
-    max-width: 100%;
-    color: var(--text-soft);
-    text-shadow: 0 1px 8px color-mix(in srgb, var(--bg-deep) 90%, transparent);
-    text-wrap: balance;
-  }
-
-  .hero-subheading {
-    max-width: 21rem;
-    margin-top: 0.55rem;
-    padding-inline: 0.15rem;
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
 
   .hero-ball-ambient-glow {
     opacity: 0.34 !important;
@@ -462,38 +346,6 @@
     text-wrap: balance;
   }
 
-  /* ── Final CTA ── */
-  .final-cta {
-    padding-top: 3.25rem;
-    padding-bottom: 3.25rem;
-  }
-
-  .final-cta-question {
-    font-size: clamp(1.55rem, 7.2vw, 2.05rem);
-    line-height: 1.1;
-    max-width: 16ch;
-    margin-inline: auto;
-  }
-
-  .final-cta-answer {
-    font-size: clamp(1.1rem, 5.2vw, 1.45rem);
-    line-height: 1.12;
-    max-width: 18ch;
-    margin-inline: auto;
-  }
-
-  .final-cta-support {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    max-width: 34ch;
-    margin-inline: auto;
-    padding-bottom: 0.35rem;
-  }
-
-  .final-cta-actions {
-    padding-top: 0.35rem;
-  }
-
   /* ── Contact ── */
   .contact-section {
     padding-top: 2.5rem;
@@ -502,12 +354,6 @@
 
   .contact-heading {
     font-size: clamp(1.65rem, 7.6vw, 2.15rem);
-  }
-
-  .contact-lead {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    max-width: 36ch;
   }
 
   .contact-field-label {
@@ -529,49 +375,9 @@
     line-height: 1.55;
     text-wrap: pretty;
   }
-
-  .contact-footer {
-    margin-top: 1rem;
-    padding-top: 0.55rem;
-    font-size: 0.5625rem;
-    letter-spacing: 0.14em;
-    line-height: 1;
-    padding-bottom: 0;
-    gap: 0.4rem 0.9rem;
-  }
-
-  .contact-footer-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding-inline: 0.2rem;
-  }
-
-  .contact-helix-anchor {
-    opacity: 0.72;
-    height: clamp(200px, 34vh, 300px);
-    top: 78%;
-  }
-
-  .contact-helix-fallback {
-    opacity: 0.85;
-  }
 }
 
 @media (max-width: 767px) and (max-height: 700px) {
-  .hero-headline-text {
-    font-size: clamp(1.65rem, 7.4vw, 2.05rem);
-    line-height: 1.1;
-  }
-
-  .hero-subheading {
-    font-size: 0.75rem;
-    margin-top: 0.4rem;
-  }
-
-  .hero-content {
-    padding-bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
-  }
 
   .projects-embla__slide-inner {
     aspect-ratio: 5 / 4;
@@ -598,9 +404,5 @@
     padding: 0.4rem 0.48rem;
     font-size: 0.53125rem;
     min-height: 2.75rem;
-  }
-
-  .hero-headline-text {
-    font-size: clamp(1.7rem, 8vw, 2.05rem);
   }
 }

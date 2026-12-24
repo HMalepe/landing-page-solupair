@@ -1,12 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { track } from "@vercel/analytics";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { ContactHelixBackground } from "@/components/contact-helix-background";
 const loadLeadForm = () => import("@/components/lead-form");
 // The form (react-hook-form, zod, the server call) is only needed once the visitor opens it,
 // so it ships as its own chunk. It is fetched when the browser is idle so opening is instant.
 const LeadForm = lazy(() => loadLeadForm().then((m) => ({ default: m.LeadForm })));
-import { useSectionInView } from "@/hooks/use-section-in-view";
 import { SITE_FACTS } from "@/data/site-facts";
 import { SOCIAL_LINKS } from "@/data/social";
 import { LEGAL_NAME, whatsappLink } from "@/lib/site";
@@ -23,9 +21,17 @@ function revealBookingForm() {
       panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
     }
   }
-  window.setTimeout(() => {
-    document.getElementById("lead-name")?.focus({ preventScroll: true });
-  }, 80);
+  focusFirstField();
+}
+
+function focusFirstField() {
+  document.getElementById("lead-name")?.focus({ preventScroll: true });
+}
+
+/** Rendered beside the lazy form, so it runs once the form is really there. */
+function FocusFormOnMount() {
+  useEffect(focusFirstField, []);
+  return null;
 }
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -37,7 +43,6 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 export function ContactSection() {
-  const { sectionRef, sectionInView } = useSectionInView();
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
 
@@ -78,25 +83,23 @@ export function ContactSection() {
 
   return (
     <section
-      ref={sectionRef}
       id="contact"
       data-scroll-snap="contact"
-      aria-label="Contact"
-      className={`contact-section safe-area-x section-surface snap-section-compact relative isolate flex flex-col justify-start overflow-x-visible px-4 pt-10 pb-10 sm:px-10 sm:pt-12 sm:pb-12 lg:px-14 lg:pt-14 lg:pb-14${sectionInView ? " contact-in-view" : ""}`}
+      aria-labelledby="contact-heading"
+      className="house house-section contact-section"
     >
-      <div className="contact-helix-anchor" aria-hidden>
-        <ContactHelixBackground />
-        <div className="contact-helix-glow-line" />
-      </div>
-      <div className="contact-shell relative z-10 mx-auto w-full max-w-7xl border-t border-subtle pt-6 sm:pt-8 lg:pt-10">
+      <div className="contact-shell house-wrap">
+        <h2 id="contact-heading" className="house-display house-h2">
+          What happens next
+        </h2>
         <div className="contact-grid">
-          <aside className="contact-details contact-reveal contact-reveal--details">
+          <aside className="contact-details">
             <div className="contact-details-block">
               <div className="contact-details-label">Email</div>
               <a
                 href="mailto:info@solupair.co.za"
                 onClick={() => track("email_click", { source: "contact" })}
-                className="contact-text-link mt-1 block break-all text-base text-foreground transition hover:text-brand-cyan"
+                className="contact-text-link mt-1 block break-all text-base text-foreground"
               >
                 info@solupair.co.za
               </a>
@@ -108,7 +111,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("whatsapp_click", { source: "contact" })}
-                className="contact-text-link mt-1 inline-flex items-center gap-2 text-base text-foreground transition hover:text-brand-cyan"
+                className="contact-text-link mt-1 inline-flex items-center gap-2 text-base text-foreground"
               >
                 <WhatsAppIcon className="size-[1.15em] shrink-0" />
                 Message us on WhatsApp
@@ -129,7 +132,7 @@ export function ContactSection() {
                 <Link
                   to="/pricing"
                   onClick={() => track("estimate_click", { source: "contact" })}
-                  className="contact-text-link mt-1 inline-block text-sm text-text-soft hover:text-brand-cyan"
+                  className="contact-text-link mt-1 inline-block text-sm text-text-soft"
                 >
                   Build an estimate
                 </Link>
@@ -147,7 +150,7 @@ export function ContactSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => track("social_click", { network: label })}
-                        className="contact-text-link hover:text-brand-cyan"
+                        className="contact-text-link"
                       >
                         {label}
                       </a>
@@ -164,12 +167,12 @@ export function ContactSection() {
             </div>
           </aside>
 
-          <div className="contact-booking contact-reveal contact-reveal--form">
+          <div className="contact-booking">
             {!open && (
               <ol className="contact-steps" aria-label="What happens when you get in touch">
-                <li className="contact-step">
+                <li className="contact-step house-rule">
                   <span className="contact-step__num" aria-hidden>
-                    01
+                    1
                   </span>
                   <div>
                     <h3 className="contact-step__title">Get in touch</h3>
@@ -178,9 +181,9 @@ export function ContactSection() {
                     </p>
                   </div>
                 </li>
-                <li className="contact-step">
+                <li className="contact-step house-rule">
                   <span className="contact-step__num" aria-hidden>
-                    02
+                    2
                   </span>
                   <div>
                     <h3 className="contact-step__title">See it before you pay</h3>
@@ -190,9 +193,9 @@ export function ContactSection() {
                     </p>
                   </div>
                 </li>
-                <li className="contact-step">
+                <li className="contact-step house-rule">
                   <span className="contact-step__num" aria-hidden>
-                    03
+                    3
                   </span>
                   <div>
                     <h3 className="contact-step__title">Get a fixed quote</h3>
@@ -213,11 +216,9 @@ export function ContactSection() {
                   <>
                     <Suspense fallback={<div className="min-h-[24rem]" aria-busy="true" />}>
                       <LeadForm variant="quick" />
+                      <FocusFormOnMount />
                     </Suspense>
-                    <Link
-                      to="/pricing"
-                      className="contact-text-link w-fit text-sm text-text-soft hover:text-brand-cyan"
-                    >
+                    <Link to="/pricing" className="contact-text-link w-fit text-sm text-text-soft">
                       Want a price first? Get a price
                     </Link>
                   </>
@@ -225,22 +226,6 @@ export function ContactSection() {
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="safe-area-bottom contact-footer">
-          <p className="contact-footer-copy">
-            © 2026 {LEGAL_NAME}
-            {SITE_FACTS.company.registration ? ` · Reg ${SITE_FACTS.company.registration}` : ""}
-            {SITE_FACTS.company.bbbee ? ` · ${SITE_FACTS.company.bbbee}` : ""}. All rights reserved.
-          </p>
-          <nav className="contact-footer-nav" aria-label="Legal">
-            <Link to="/privacy" className="contact-footer-link">
-              Privacy
-            </Link>
-            <Link to="/terms" className="contact-footer-link">
-              Terms
-            </Link>
-          </nav>
         </div>
       </div>
     </section>

@@ -28,24 +28,16 @@ const BENEFITS: { title: string; line: string }[] = [
 
 export function BenefitsSection() {
   return (
-    <section
-      id="benefits"
-      aria-labelledby="benefits-heading"
-      className="benefits-section safe-area-x relative isolate px-4 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20"
-    >
-      <div className="mx-auto w-full max-w-7xl">
-        <h2
-          id="benefits-heading"
-          data-weight="300 900"
-          className="benefits-heading font-display font-black uppercase tracking-tighter"
-        >
+    <section id="benefits" aria-labelledby="benefits-heading" className="house house-section">
+      <div className="house-wrap">
+        <h2 id="benefits-heading" className="house-display house-h2">
           What it does for you
         </h2>
-        <ul className="benefits-grid" data-batch>
+        <ul className="benefits-list">
           {BENEFITS.map(({ title, line }) => (
-            <li key={title} className="benefits-item">
+            <li key={title} className="benefits-item house-rule">
               <h3 className="benefits-title">{title}</h3>
-              <p className="benefits-line">{line}</p>
+              <p>{line}</p>
             </li>
           ))}
         </ul>
