@@ -1,7 +1,10 @@
+import "@fontsource-variable/archivo/wdth.css";
+import "./project-demo.css";
 import { track } from "@vercel/analytics";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ExpiryDeskDemo } from "@/components/expiry-desk-demo";
 import {
   DemoViewContext,
   PROJECT_SHOWCASES,
@@ -22,7 +25,10 @@ type Props = {
   onBook: () => void;
 };
 
-/** A guided look at one project: the real preview, large, with the story told in three steps. */
+/**
+ * A guided look at one project: the real preview, large, with the story told in three steps.
+ * ExpiryDesk gets a working copy instead of a preview, so its story waits for the visitor.
+ */
 export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
   const project = PROJECT_SHOWCASES[index];
   const facts = BUILD_FACTS[project.id];
@@ -30,6 +36,7 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
   const liveUrl = facts?.liveUrl ?? tryLink?.url;
   const liveLabel = facts?.liveUrl ? "View live site" : tryLink?.label;
   const isSite = SITE_PROJECT_IDS.includes(project.id);
+  const isWorkingDemo = project.id === "expiry-desk";
   const { prefersReducedMotion } = useDeviceProfile();
 
   const steps = [
@@ -57,7 +64,8 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
     if (isSite) setView((["desktop", "phone", "both"] as const)[step]);
   }, [isSite, step, project.id]);
 
-  const running = playing && !hovering && !prefersReducedMotion;
+  const canPlay = !isWorkingDemo && !prefersReducedMotion;
+  const running = canPlay && playing && !hovering;
   useEffect(() => {
     if (!running) return;
     const timer = window.setTimeout(() => setStep((s) => (s + 1) % steps.length), STEP_MS);
@@ -66,7 +74,7 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="project-demo max-h-[94dvh] w-[96vw] max-w-6xl gap-0 overflow-y-auto border-glass bg-[var(--bg-deep)] p-0 text-foreground sm:rounded-2xl">
+      <DialogContent className="project-demo max-h-[94dvh] w-[96vw] max-w-6xl gap-0 overflow-y-auto p-0 shadow-none sm:rounded-none">
         <DialogTitle className="sr-only">{project.name} demo</DialogTitle>
         <DialogDescription className="sr-only">
           A guided look at {project.name}: the problem, what we built and how it works.
@@ -74,11 +82,15 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
 
         <div className="grid lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <div className="project-demo__stage relative p-3 sm:p-5">
-            <div className="h-[21rem] overflow-hidden rounded-xl sm:h-[28rem] lg:h-[min(66dvh,38rem)]">
-              <DemoViewContext.Provider value={view}>
-                <project.Preview isActive />
-              </DemoViewContext.Provider>
-            </div>
+            {isWorkingDemo ? (
+              <ExpiryDeskDemo />
+            ) : (
+              <div className="h-[21rem] overflow-hidden rounded-xl sm:h-[28rem] lg:h-[min(66dvh,38rem)]">
+                <DemoViewContext.Provider value={view}>
+                  <project.Preview isActive />
+                </DemoViewContext.Provider>
+              </div>
+            )}
             {isSite && (
               <div className="project-demo__views" role="group" aria-label="Choose a view">
                 {(["desktop", "phone", "both"] as const).map((option) => (
@@ -104,7 +116,7 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
             onPointerEnter={() => setHovering(true)}
             onPointerLeave={() => setHovering(false)}
           >
-            <div className="flex items-center justify-between gap-3 font-mono text-[11px] tracking-[0.18em] text-text-soft">
+            <div className="flex items-center justify-between gap-3 pr-10 text-sm tabular-nums">
               <span>
                 {String(index + 1).padStart(2, "0")} /{" "}
                 {String(PROJECT_SHOWCASES.length).padStart(2, "0")}
@@ -136,40 +148,53 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
                   {statusLabel(facts)}
                 </span>
               )}
-              <h3 className="mt-2 font-display text-3xl font-black tracking-tight sm:text-4xl">
-                {project.name}
-              </h3>
-              <p className="mt-1 text-sm text-text-soft">{project.cardLine}</p>
+              <h3 className="project-demo__name mt-2 text-3xl sm:text-4xl">{project.name}</h3>
+              <p className="mt-2 text-base">{project.cardLine}</p>
             </div>
 
             <ol className="project-demo__steps" aria-label="How it works">
-              {steps.map((item, i) => (
-                <li key={item.title} data-active={i === step}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStep(i);
-                      setPlaying(false);
-                    }}
-                    aria-current={i === step ? "step" : undefined}
-                    className="project-demo__step"
-                  >
-                    <span className="project-demo__step-title">
-                      <span className="project-demo__step-no">{i + 1}</span>
-                      {item.title}
-                    </span>
-                    <span className="project-demo__step-body">{item.body}</span>
-                    {i === step && running && (
-                      <span
-                        key={`${project.id}-${step}`}
-                        className="project-demo__progress"
-                        style={{ animationDuration: `${STEP_MS}ms` }}
-                        aria-hidden
-                      />
-                    )}
-                  </button>
-                </li>
-              ))}
+              {steps.map((item, i) => {
+                const title = (
+                  <span className="project-demo__step-title">
+                    <span className="project-demo__step-no">{i + 1}</span>
+                    {item.title}
+                  </span>
+                );
+                const body = <span className="project-demo__step-body">{item.body}</span>;
+                // Nothing plays beside the working demo, so its story is simply all there.
+                if (isWorkingDemo) {
+                  return (
+                    <li key={item.title} data-active="true" className="project-demo__step">
+                      {title}
+                      {body}
+                    </li>
+                  );
+                }
+                return (
+                  <li key={item.title} data-active={i === step}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStep(i);
+                        setPlaying(false);
+                      }}
+                      aria-current={i === step ? "step" : undefined}
+                      className="project-demo__step"
+                    >
+                      {title}
+                      {body}
+                      {i === step && running && (
+                        <span
+                          key={`${project.id}-${step}`}
+                          className="project-demo__progress"
+                          style={{ animationDuration: `${STEP_MS}ms` }}
+                          aria-hidden
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
             </ol>
 
             {facts?.dataNote && <p className="projects-data-note">{facts.dataNote}</p>}
@@ -195,7 +220,7 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
               >
                 <span>Book a call</span>
               </button>
-              {!prefersReducedMotion && (
+              {canPlay && (
                 <button
                   type="button"
                   onClick={() => setPlaying((p) => !p)}
