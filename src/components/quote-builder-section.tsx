@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useMotionValue, useSpring } from "framer-motion";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Slider } from "@/components/ui/slider";
-import { Label } from "@/components/ui/label";
 import { useDeviceProfile } from "@/hooks/use-device-profile";
-import { useSectionInView } from "@/hooks/use-section-in-view";
 import {
   ADD_ONS,
   computeQuoteRange,
@@ -21,8 +19,6 @@ import {
   type UrgencyId,
 } from "@/lib/quote-config";
 import type { LeadFormQuotePrefill } from "@/components/lead-form";
-
-const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 type QuoteBuilderSectionProps = {
   onLockQuote: (quote: LeadFormQuotePrefill) => void;
@@ -50,15 +46,27 @@ function AnimatedZAR({ value, reduceMotion }: { value: number; reduceMotion: boo
     return unsubscribe;
   }, [spring, reduceMotion]);
 
-  return <span className="quote-builder-range__value tabular-nums">{display}</span>;
+  return <span className="quote-tag__figure">{display}</span>;
 }
 
 export function QuoteBuilderSection({ onLockQuote }: QuoteBuilderSectionProps) {
-  const { sectionRef, sectionInView } = useSectionInView();
   const { prefersReducedMotion } = useDeviceProfile();
   const [selection, setSelection] = useState<QuoteSelection>(DEFAULT_QUOTE_SELECTION);
 
   const range = useMemo(() => computeQuoteRange(selection), [selection]);
+
+  // The tag swings on its string when the price on it changes.
+  const tagRef = useRef<HTMLDivElement>(null);
+  const shown = useRef(range);
+  useEffect(() => {
+    const changed = shown.current.min !== range.min || shown.current.max !== range.max;
+    shown.current = range;
+    if (!changed || prefersReducedMotion) return;
+    tagRef.current?.animate(
+      { transform: ["rotate(0deg)", "rotate(-1.6deg)", "rotate(1deg)", "rotate(0deg)"] },
+      { duration: 520, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
+    );
+  }, [range, prefersReducedMotion]);
 
   const setProjectType = (id: ProjectTypeId) =>
     setSelection((prev) => ({ ...prev, projectType: id }));
@@ -72,65 +80,70 @@ export function QuoteBuilderSection({ onLockQuote }: QuoteBuilderSectionProps) {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      id="quote"
-      aria-labelledby="quote-heading"
-      className={`quote-builder-section safe-area-x relative isolate overflow-x-clip px-4 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14${sectionInView ? " quote-builder-in-view" : ""}`}
-    >
-      <div className="relative z-10 mx-auto w-full max-w-4xl">
-        <motion.header
-          className="mb-8 text-center sm:mb-10"
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={
-            prefersReducedMotion || sectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }
-          }
-          transition={{ duration: 0.45, ease: REVEAL_EASE }}
-        >
-          <p className="quote-builder-eyebrow">What would this cost?</p>
-          <h2
-            id="quote-heading"
-            data-weight="300 900"
-            data-weight-once
-            className="quote-builder-heading font-display font-black uppercase tracking-tighter text-foreground"
-          >
-            Build your estimate
-          </h2>
-          <p className="quote-builder-subhead">
-            Pick what you're building — see a live ZAR range as you go. Nothing here locks you in.
-          </p>
-        </motion.header>
+    <section id="quote" aria-labelledby="quote-heading" className="house-wrap">
+      <header className="page-intro">
+        <h1 id="quote-heading" className="house-display house-h1">
+          Build your estimate
+        </h1>
+        <p className="house-lede">
+          Pick what you need and the price moves as you go. Nothing here locks you in.
+        </p>
+      </header>
 
-        <div className="quote-builder-panel">
-          <div className="quote-builder-field">
-            <Label className="quote-builder-field-label">Project type</Label>
+      <div className="quote-grid">
+        <div>
+          <div className="quote-field house-rule">
+            <h2 className="quote-label" id="quote-type-label">
+              What are you building?
+            </h2>
             <RadioGroup
               value={selection.projectType}
               onValueChange={(value) => setProjectType(value as ProjectTypeId)}
-              className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+              className="gap-0"
+              aria-labelledby="quote-type-label"
             >
               {PROJECT_TYPES.map((type) => (
-                <label
-                  key={type.id}
-                  htmlFor={`quote-type-${type.id}`}
-                  className={`quote-builder-option${
-                    selection.projectType === type.id ? " quote-builder-option--active" : ""
-                  }`}
-                >
+                <label key={type.id} htmlFor={`quote-type-${type.id}`} className="quote-row">
                   <RadioGroupItem value={type.id} id={`quote-type-${type.id}`} />
                   <span>
-                    <span className="quote-builder-option__title">{type.label}</span>
-                    <span className="quote-builder-option__desc">{type.description}</span>
+                    <span className="quote-row__name">{type.label}</span>
+                    <span className="quote-row__note">{type.description}</span>
+                  </span>
+                  <span className="quote-row__price">
+                    {formatZAR(type.base.min)} – {formatZAR(type.base.max)}
                   </span>
                 </label>
               ))}
             </RadioGroup>
           </div>
 
-          <div className="quote-builder-field">
-            <Label htmlFor="quote-extra-pages" className="quote-builder-field-label">
-              Extra pages / sections — {selection.extraPages}
-            </Label>
+          <div className="quote-field house-rule">
+            <h2 className="quote-label" id="quote-addons-label">
+              Anything on top?
+            </h2>
+            <ToggleGroup
+              type="multiple"
+              value={selection.addOns}
+              onValueChange={toggleAddOns}
+              className="flex-col items-stretch gap-0"
+              aria-labelledby="quote-addons-label"
+            >
+              {ADD_ONS.map((addOn) => (
+                <ToggleGroupItem key={addOn.id} value={addOn.id} className="quote-row">
+                  <span className="quote-row__box" aria-hidden />
+                  <span className="quote-row__name">{addOn.label}</span>
+                  <span className="quote-row__price">
+                    + {formatZAR(addOn.delta.min)} – {formatZAR(addOn.delta.max)}
+                  </span>
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
+
+          <div className="quote-field house-rule">
+            <h2 className="quote-label">
+              Extra pages: <output htmlFor="quote-extra-pages">{selection.extraPages}</output>
+            </h2>
             <Slider
               id="quote-extra-pages"
               min={EXTRA_PAGES_MIN}
@@ -139,78 +152,52 @@ export function QuoteBuilderSection({ onLockQuote }: QuoteBuilderSectionProps) {
               value={[selection.extraPages]}
               onValueChange={([value]) => setExtraPages(value)}
               aria-label="Extra pages or sections"
+              className="quote-slider"
             />
           </div>
 
-          <div className="quote-builder-field">
-            <p className="quote-builder-field-label" id="quote-addons-label">
-              Add-ons
-            </p>
-            <ToggleGroup
-              type="multiple"
-              value={selection.addOns}
-              onValueChange={toggleAddOns}
-              className="!justify-start flex-wrap gap-2"
-              aria-labelledby="quote-addons-label"
-            >
-              {ADD_ONS.map((addOn) => (
-                <ToggleGroupItem
-                  key={addOn.id}
-                  value={addOn.id}
-                  variant="outline"
-                  className="rounded-full border-input px-4 text-xs data-[state=on]:border-accent data-[state=on]:bg-accent/15 data-[state=on]:text-accent-foreground sm:text-sm"
-                >
-                  {addOn.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-
-          <div className="quote-builder-field">
-            <p className="quote-builder-field-label" id="quote-urgency-label">
-              Timeline
-            </p>
+          <div className="quote-field house-rule">
+            <h2 className="quote-label" id="quote-urgency-label">
+              How soon?
+            </h2>
             <ToggleGroup
               type="single"
               value={selection.urgency}
               onValueChange={(value) => {
                 if (value) setUrgency(value as UrgencyId);
               }}
-              className="!justify-start flex-wrap gap-2"
+              className="quote-times"
               aria-labelledby="quote-urgency-label"
             >
               {URGENCY_LEVELS.map((level) => (
-                <ToggleGroupItem
-                  key={level.id}
-                  value={level.id}
-                  variant="outline"
-                  className="rounded-full border-input px-4 data-[state=on]:border-accent data-[state=on]:bg-accent/15 data-[state=on]:text-accent-foreground"
-                >
-                  {level.label}
-                  <span className="ml-1.5 opacity-60">· {level.description}</span>
+                <ToggleGroupItem key={level.id} value={level.id} className="quote-time">
+                  <span className="quote-row__name">{level.label}</span>
+                  <span className="quote-row__note">
+                    {level.description}
+                    {level.multiplier > 1 && `, +${Math.round((level.multiplier - 1) * 100)}%`}
+                  </span>
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
           </div>
+        </div>
 
-          <div className="quote-builder-range">
-            <p className="quote-builder-range__label">Your estimate</p>
-            <p className="quote-builder-range__amount" aria-hidden="true">
-              <AnimatedZAR value={range.min} reduceMotion={prefersReducedMotion} /> –{" "}
-              <AnimatedZAR value={range.max} reduceMotion={prefersReducedMotion} />
-            </p>
-            <span className="sr-only" aria-live="polite" aria-atomic="true">
-              Estimated range: {formatZAR(range.min)} to {formatZAR(range.max)}.
-            </span>
-            <p className="quote-builder-range__note">Estimate, confirmed on the call.</p>
-          </div>
-
+        <div className="quote-tag" ref={tagRef}>
+          <p>Your estimate, confirmed on the call</p>
+          <p className="quote-tag__price" aria-hidden="true">
+            <AnimatedZAR value={range.min} reduceMotion={prefersReducedMotion} />
+            <span className="quote-tag__to">to</span>
+            <AnimatedZAR value={range.max} reduceMotion={prefersReducedMotion} />
+          </p>
+          <span className="sr-only" aria-live="polite" aria-atomic="true">
+            Estimated range: {formatZAR(range.min)} to {formatZAR(range.max)}.
+          </span>
           <button
             type="button"
             onClick={handleLockQuote}
-            className="quote-builder-cta hero-btn hero-btn--primary touch-target"
+            className="hero-btn hero-btn--primary touch-target"
           >
-            <span>Lock this quote &amp; book a call</span>
+            Book a call with this estimate
           </button>
         </div>
       </div>

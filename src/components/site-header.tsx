@@ -9,8 +9,6 @@ import { useWordmarkORect } from "@/hooks/use-wordmark-o-rect";
 import { openBookingForm } from "@/lib/open-booking-form";
 
 type SiteHeaderProps = {
-  /** Sticky bar for inner pages (what-we-build, etc.) */
-  sticky?: boolean;
   /** Home only: hide the wordmark's smiley "O" until `logoRevealed`. */
   maskLogo?: boolean;
   logoRevealed?: boolean;
@@ -92,11 +90,7 @@ function publishHeaderHeight(el: HTMLElement) {
   document.documentElement.style.setProperty(HEADER_HEIGHT_VAR, `${height}px`);
 }
 
-export function SiteHeader({
-  sticky = false,
-  maskLogo = false,
-  logoRevealed = false,
-}: SiteHeaderProps) {
+export function SiteHeader({ maskLogo = false, logoRevealed = false }: SiteHeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -122,10 +116,7 @@ export function SiteHeader({
   }, []);
 
   return (
-    <header
-      ref={headerRef}
-      className={`site-header safe-area-top relative z-50 w-full${sticky ? " site-header--sticky" : ""}`}
-    >
+    <header ref={headerRef} className="site-header safe-area-top relative z-50 w-full">
       <div className="site-header-bar">
         <div className="site-header-inner">
           <SolupairLogo maskLogo={maskLogo} logoRevealed={logoRevealed} />

@@ -102,16 +102,12 @@ function ShowcaseFrame({
   surface?: "dark" | "light";
 }) {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-bg-deep via-bg-main to-bg-deep p-1 sm:p-1.5">
-      <div
-        className={`flex h-full w-full max-h-full min-h-0 flex-col overflow-hidden rounded-xl border border-subtle shadow-[0_28px_90px_color-mix(in_srgb,var(--bg-deep)_55%,transparent)] ${
-          surface === "light"
-            ? "border-glass bg-[oklch(0.98_0.005_270)]"
-            : "border-glass bg-[color-mix(in_srgb,var(--bg-deep)_88%,var(--bg-main))]"
-        }`}
-      >
-        {children}
-      </div>
+    <div
+      className={`flex h-full max-h-full min-h-0 w-full flex-col overflow-hidden border border-[#0b0a12] ${
+        surface === "light" ? "bg-[#f8f8fb]" : "bg-[#0b0a12]"
+      }`}
+    >
+      {children}
     </div>
   );
 }
@@ -876,8 +872,8 @@ export function WhatsAppChatbotPreview({ isActive = true }: { isActive?: boolean
   const animate = isActive && !reduce;
 
   return (
-    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0b141a] via-[#111b21] to-[#0b141a] p-3 sm:p-5">
-      <div className="flex h-full max-h-[100%] w-full max-w-[260px] flex-col overflow-hidden rounded-[1.85rem] border border-white/10 bg-[#0b141a] shadow-[0_24px_70px_oklch(0_0_0_/_0.55)] sm:max-w-[300px]">
+    <div className="flex h-full w-full items-center justify-center">
+      <div className="flex h-full max-h-[100%] w-full max-w-[260px] flex-col overflow-hidden rounded-[1.85rem] border border-white/10 bg-[#0b141a] sm:max-w-[300px]">
         <div className="flex items-center justify-between px-4 pt-2.5 text-[9px] text-white/50 sm:text-[10px]">
           <span>9:41</span>
           <div className="mx-auto h-5 w-[4.5rem] rounded-full bg-black/80" />
@@ -896,7 +892,7 @@ export function WhatsAppChatbotPreview({ isActive = true }: { isActive?: boolean
               online · typically replies instantly
             </p>
           </div>
-          <Zap className="size-4 text-primary" aria-hidden />
+          <Zap className="size-4 text-[#25D366]" aria-hidden />
         </div>
 
         <div
@@ -990,7 +986,7 @@ function SiteScreenshotPreview({
           <img
             src={phone}
             alt={phoneAlt}
-            className="h-full max-h-full w-auto rounded-[26px] border-[5px] border-[#1c1c1c] shadow-[0_24px_60px_rgba(0,0,0,0.5)] ring-1 ring-white/20"
+            className="h-full max-h-full w-auto rounded-[26px] border-[5px] border-[#1c1c1c] ring-1 ring-white/20"
             decoding="async"
             draggable={false}
           />
@@ -1023,7 +1019,7 @@ function SiteScreenshotPreview({
         />
         {view === "both" && (
           <motion.div
-            className={`absolute ${phonePosition} max-w-[118px] overflow-hidden rounded-[10px] border-[3px] border-[#1c1c1c] bg-[#1c1c1c] shadow-[0_12px_32px_rgba(0,0,0,0.35)] ring-1 ring-white/30 sm:left-auto sm:right-[9%] sm:top-[21%] sm:w-[19%] sm:rounded-[14px] sm:border-4`}
+            className={`absolute ${phonePosition} max-w-[118px] overflow-hidden rounded-[10px] border-[3px] border-[#1c1c1c] bg-[#1c1c1c] ring-1 ring-white/30 sm:left-auto sm:right-[9%] sm:top-[21%] sm:w-[19%] sm:rounded-[14px] sm:border-4`}
             initial={{ opacity: animate ? 0 : 1, y: animate ? 10 : 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: animate ? 0.5 : 0, delay: animate ? 0.15 : 0 }}

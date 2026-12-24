@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useSubmitRateLimit } from "@/hooks/use-submit-rate-limit";
+import { SITE_FACTS } from "@/data/site-facts";
 import { notifyLead } from "@/lib/notify-lead";
 import {
   CAPABILITY_NEEDS,
@@ -103,7 +104,7 @@ export function LeadForm({ initialQuote, onSubmitted, variant = "full" }: LeadFo
       markSubmitted();
       track("lead_submitted", { variant: initialQuote ? "quote" : "quick" });
       toast.success("Booked.", {
-        description: "We'll call you back within 1–2 business days.",
+        description: `We'll call you back ${SITE_FACTS.responseTime}.`,
       });
       form.reset(defaults);
       onSubmitted?.();
@@ -283,8 +284,8 @@ export function LeadForm({ initialQuote, onSubmitted, variant = "full" }: LeadFo
 
       <p className={`contact-form-reassurance${quick ? " order-6" : ""}`}>
         {quick
-          ? "We'll call you within 1–2 business days."
-          : "No spam — we reply within 1–2 business days with scope and a starting price range."}
+          ? `We'll call you ${SITE_FACTS.responseTime}.`
+          : `We reply ${SITE_FACTS.responseTime} with scope and a starting price range.`}
       </p>
     </form>
   );
