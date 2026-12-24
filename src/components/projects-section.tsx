@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import {
   lazy,
@@ -15,15 +14,11 @@ import {
   type ShowcaseSliderHandle,
 } from "@/components/project-showcase-slider";
 import { PROJECT_SHOWCASES, PROJECT_TRY_LINKS } from "@/components/project-showcases";
-import { BUILD_FACTS, statusLabel } from "@/data/build-facts";
+import { BUILD_FACTS, statusLabel, type BuildStatus } from "@/data/build-facts";
 import { track } from "@vercel/analytics";
-import { ProjectValueCards } from "@/components/project-value-cards";
 import { useDeviceProfile } from "@/hooks/use-device-profile";
-import { useSectionInView } from "@/hooks/use-section-in-view";
 import { openBookingForm } from "@/lib/open-booking-form";
 
-const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
-const MOTION_DURATION = 0.45;
 const projects = PROJECT_SHOWCASES;
 
 // The demo dialog is only fetched when someone asks for it.
@@ -31,36 +26,13 @@ const ProjectDemo = lazy(() =>
   import("@/components/project-demo").then((m) => ({ default: m.ProjectDemo })),
 );
 
-/**
- * A ghost of the clicked chip flies to the stage and fades out, so the eye follows
- * the choice. The real stage never scales, which keeps its text sharp.
- */
-async function morphFrom(from: DOMRect) {
-  const stage = document.querySelector(".project-showcase-card");
-  if (!stage) return;
-  const to = stage.getBoundingClientRect();
-  const { gsap } = await import("gsap");
-  const ghost = document.createElement("div");
-  ghost.className = "projects-morph-ghost";
-  ghost.setAttribute("aria-hidden", "true");
-  Object.assign(ghost.style, {
-    left: `${from.left}px`,
-    top: `${from.top}px`,
-    width: `${from.width}px`,
-    height: `${from.height}px`,
-  });
-  document.body.appendChild(ghost);
-  gsap.to(ghost, {
-    left: to.left,
-    top: to.top,
-    width: to.width,
-    height: to.height,
-    opacity: 0,
-    duration: 0.55,
-    ease: "power3.inOut",
-    onComplete: () => ghost.remove(),
-  });
-}
+const SHORT_STATUS: Record<BuildStatus, string> = {
+  live: "live",
+  shipped: "delivered",
+  own: "our product",
+  internal: "our own tool",
+  concept: "concept",
+};
 
 /** Says plainly what a build is: a live client site, a delivered client build, or our own work. */
 function BuildStatusChip({ facts }: { facts: NonNullable<(typeof BUILD_FACTS)[string]> }) {
@@ -72,24 +44,10 @@ function BuildStatusChip({ facts }: { facts: NonNullable<(typeof BUILD_FACTS)[st
   );
 }
 
-// Opacity-only on purpose: this reveal fires while the visitor is still
-// scrolling, and any translate/scale here moves content against the scroll
-// (reads as a bounce), while fractional scaling of the detailed project
-// mockups re-samples their text every frame (reads as shimmer).
-function revealProps(reduceMotion: boolean, inView: boolean, delay = 0) {
-  if (reduceMotion) {
-    return { initial: false as const, animate: undefined, transition: undefined };
-  }
-
-  return {
-    initial: { opacity: 0 },
-    animate: { opacity: inView ? 1 : 0 },
-    transition: { duration: MOTION_DURATION, ease: REVEAL_EASE, delay },
-  };
-}
+const toneOf = (id: string) => `var(--tone-${BUILD_FACTS[id].tone})`;
 
 export function ProjectsSection() {
-  const { sectionRef, sectionInView } = useSectionInView();
+  const stageRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<ShowcaseSliderHandle>(null);
   const [carousel, setCarousel] = useState<ShowcaseCarouselState>({
     index: 0,
@@ -106,6 +64,8 @@ export function ProjectsSection() {
   const [demoOpen, setDemoOpen] = useState(false);
   const project = projects[carousel.index];
   const facts = BUILD_FACTS[project.id];
+  const [tone, setTone] = useState({ from: toneOf(project.id), to: toneOf(project.id) });
+  if (tone.to !== toneOf(project.id)) setTone({ from: tone.to, to: toneOf(project.id) });
   const tryLink = PROJECT_TRY_LINKS[project.id];
   const liveUrl = facts?.liveUrl ?? tryLink?.url;
   const liveLabel = facts?.liveUrl ? "View live site" : tryLink?.label;
@@ -129,10 +89,14 @@ export function ProjectsSection() {
   }, []);
 
   const goToProject = useCallback(
-    (index: number, from?: DOMRect) => {
+    (index: number) => {
       pending.current = null;
       sliderRef.current?.scrollTo(index);
-      if (from && !reduceMotion) void morphFrom(from);
+      // On a phone the list sits below the stage, so bring the picture back into view.
+      stageRef.current?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "nearest",
+      });
     },
     [reduceMotion],
   );
@@ -175,227 +139,127 @@ export function ProjectsSection() {
 
   return (
     <section
-      ref={sectionRef}
       id="work"
       data-scroll-snap="work"
       aria-labelledby="projects-heading"
-      className={`projects-section safe-area-x section-surface snap-section-flow relative isolate overflow-x-clip px-4 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14${sectionInView ? " projects-in-view" : ""}`}
+      className="house house-section projects-section"
     >
-      <div className="projects-glow projects-glow--cyan" aria-hidden />
-      <div className="projects-glow projects-glow--magenta" aria-hidden />
+      <div className="house-wrap">
+        <h2 id="projects-heading" className="house-display house-h2">
+          Projects
+        </h2>
+      </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl">
-        <header className="projects-header">
-          <div className="projects-header-main">
-            <motion.h2
-              id="projects-heading"
-              data-weight="300 900"
-              className="projects-heading font-display font-black uppercase tracking-tighter text-foreground"
-              {...revealProps(reduceMotion, sectionInView, 0)}
-            >
-              Projects
-            </motion.h2>
-            <motion.p
-              className="projects-hint projects-hint--desktop"
-              {...revealProps(reduceMotion, sectionInView, 0.04)}
-            >
-              Pick a project below, or use the arrows.
-            </motion.p>
-            <motion.p
-              className="projects-hint projects-hint--mobile"
-              {...revealProps(reduceMotion, sectionInView, 0.04)}
-            >
-              Swipe the strip below to look around.
-            </motion.p>
+      <div
+        ref={stageRef}
+        className="project-showcase-card"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Selected project builds"
+        tabIndex={0}
+        onKeyDown={handleCarouselKeyDown}
+      >
+        {/* Two layers: the last colour stays put while the new one is drawn across it. */}
+        <span className="projects-tone" style={{ background: tone.from }} aria-hidden />
+        <span
+          key={project.id}
+          className="projects-tone projects-tone--in"
+          style={{ background: tone.to }}
+          aria-hidden
+        />
+        <button
+          type="button"
+          className="projects-showcase-arrow projects-showcase-arrow--prev"
+          aria-label="Previous project"
+          onClick={scrollPrev}
+        >
+          <ChevronLeft className="size-6" aria-hidden />
+        </button>
+        <ProjectShowcaseSlider
+          ref={sliderRef}
+          slides={projects}
+          onSelect={syncCarousel}
+          className="projects-showcase-mockup"
+        />
+        <button
+          type="button"
+          className="projects-showcase-arrow projects-showcase-arrow--next"
+          aria-label="Next project"
+          onClick={scrollNext}
+        >
+          <ChevronRight className="size-6" aria-hidden />
+        </button>
+      </div>
+
+      <div className="house-wrap">
+        <div key={project.id} className="projects-caption">
+          <div>
+            <h3 className="house-display project-showcase-title">{project.name}</h3>
+            <p className="projects-caption__tag">{project.tag}</p>
+            {facts && <BuildStatusChip facts={facts} />}
+            {facts?.dataNote && <p className="projects-data-note">{facts.dataNote}</p>}
           </div>
-        </header>
-
-        <motion.div className="projects-stage" {...revealProps(reduceMotion, sectionInView, 0.08)}>
-          <div className="projects-showcase-shell">
-            <div
-              className="projects-carousel-region"
-              role="region"
-              aria-roledescription="carousel"
-              aria-label="Selected project builds"
-              tabIndex={0}
-              onKeyDown={handleCarouselKeyDown}
-            >
-              <div className="project-showcase-card relative overflow-hidden rounded-2xl border sm:rounded-3xl">
-                <button
-                  type="button"
-                  className="projects-showcase-arrow projects-showcase-arrow--prev touch-target"
-                  aria-label="Previous project"
-                  onClick={scrollPrev}
-                >
-                  <ChevronLeft className="size-5 sm:size-6" aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  className="projects-showcase-arrow projects-showcase-arrow--next touch-target"
-                  aria-label="Next project"
-                  onClick={scrollNext}
-                >
-                  <ChevronRight className="size-5 sm:size-6" aria-hidden />
-                </button>
-
-                <ProjectShowcaseSlider
-                  ref={sliderRef}
-                  slides={projects}
-                  onSelect={syncCarousel}
-                  className="projects-showcase-mockup relative z-[0]"
-                />
-
-                <div className="projects-showcase-scrim" aria-hidden />
-
-                <div className="projects-card-overlay--desktop flex-col justify-end">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={project.id}
-                      className="pointer-events-auto"
-                      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                      transition={{ duration: 0.5, ease: REVEAL_EASE }}
-                    >
-                      <div className="projects-card-overlay__meta mb-1 flex items-center justify-between gap-2 sm:mb-2">
-                        <div className="projects-card-overlay__counter inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-text-soft sm:text-sm sm:tracking-[0.2em]">
-                          {String(carousel.index + 1).padStart(2, "0")} /{" "}
-                          {String(projects.length).padStart(2, "0")}
-                          {facts && <BuildStatusChip facts={facts} />}
-                        </div>
-                        <span className="projects-card-overlay__tag rounded-full border border-glass bg-glass-bg px-2 py-0.5 text-[8px] font-medium uppercase tracking-[0.14em] text-foreground backdrop-blur sm:px-3 sm:py-1 sm:text-xs sm:tracking-[0.18em]">
-                          {project.tag}
-                        </span>
-                      </div>
-
-                      <div className="projects-card-overlay__copy flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-                        <div className="min-w-0">
-                          <h3 className="project-showcase-title min-w-0 font-display font-black tracking-tight text-foreground">
-                            {project.name}
-                          </h3>
-                          {facts?.result && <p className="projects-result">{facts.result}</p>}
-                          {facts?.dataNote && (
-                            <p className="projects-data-note">{facts.dataNote}</p>
-                          )}
-                        </div>
-                        <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:gap-3 sm:self-auto">
-                          <button
-                            type="button"
-                            onClick={() => setDemoOpen(true)}
-                            className="projects-contact-cta hero-btn hero-btn--primary touch-target inline-flex shrink-0"
-                          >
-                            <span>See it in action</span>
-                            <Play className="size-4" aria-hidden />
-                          </button>
-                          {liveUrl && (
-                            <a
-                              href={liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`${liveLabel}: ${project.name} (opens in a new tab)`}
-                              onClick={() => track("project_live_click", { project: project.id })}
-                              className="projects-contact-cta hero-btn hero-btn--secondary touch-target inline-flex shrink-0"
-                            >
-                              <span>{liveLabel}</span>
-                              <ArrowUpRight className="size-4" aria-hidden />
-                            </a>
-                          )}
-                          <a
-                            href="#book"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              track("book_call_click", { source: "projects" });
-                              openBookingForm();
-                            }}
-                            className="projects-contact-cta hero-btn hero-btn--secondary touch-target inline-flex shrink-0"
-                          >
-                            <span>Book a call</span>
-                            <ArrowUpRight className="size-4" aria-hidden />
-                          </a>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
-            </div>
-
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={project.id}
-                className="projects-mobile-caption sm:hidden"
-                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.4, ease: REVEAL_EASE }}
+          <div>
+            <p className="projects-pitch">
+              {project.explainer.lead} <span>{project.explainer.accent}</span>
+            </p>
+            <p>{project.explainer.body}</p>
+            {facts?.result && <p className="projects-result">{facts.result}</p>}
+            <div className="house-actions">
+              <button
+                type="button"
+                onClick={() => setDemoOpen(true)}
+                className="hero-btn hero-btn--primary touch-target"
               >
-                <div className="projects-mobile-caption__meta">
-                  <span className="projects-mobile-caption__index">
-                    {String(carousel.index + 1).padStart(2, "0")} /{" "}
-                    {String(projects.length).padStart(2, "0")}
-                  </span>
-                  <span className="projects-mobile-caption__tag">{project.tag}</span>
-                </div>
-                {facts && <BuildStatusChip facts={facts} />}
-                <h3 className="projects-mobile-caption__title">{project.name}</h3>
-                {facts?.result && <p className="projects-result">{facts.result}</p>}
-                {facts?.dataNote && <p className="projects-data-note">{facts.dataNote}</p>}
-                <button
-                  type="button"
-                  onClick={() => setDemoOpen(true)}
-                  className="projects-contact-cta hero-btn hero-btn--primary touch-target inline-flex w-full justify-center sm:w-auto"
-                >
-                  <span>See it in action</span>
-                  <Play className="size-4" aria-hidden />
-                </button>
+                <span>See it in action</span>
+                <Play className="size-4" aria-hidden />
+              </button>
+              {liveUrl && (
                 <a
-                  href="#book"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    track("book_call_click", { source: "projects" });
-                    openBookingForm();
-                  }}
-                  className="projects-contact-cta hero-btn hero-btn--secondary touch-target inline-flex w-full justify-center sm:w-auto"
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${liveLabel}: ${project.name} (opens in a new tab)`}
+                  onClick={() => track("project_live_click", { project: project.id })}
+                  className="hero-btn hero-btn--secondary touch-target"
                 >
-                  <span>Book a call</span>
+                  <span>{liveLabel}</span>
                   <ArrowUpRight className="size-4" aria-hidden />
                 </a>
-                {liveUrl && (
-                  <a
-                    href={liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${liveLabel}: ${project.name} (opens in a new tab)`}
-                    onClick={() => track("project_live_click", { project: project.id })}
-                    className="projects-contact-cta hero-btn hero-btn--secondary touch-target inline-flex w-full justify-center sm:w-auto"
-                  >
-                    <span>{liveLabel}</span>
-                    <ArrowUpRight className="size-4" aria-hidden />
-                  </a>
-                )}
-              </motion.div>
-            </AnimatePresence>
+              )}
+              <a
+                href="#book"
+                onClick={(e) => {
+                  e.preventDefault();
+                  track("book_call_click", { source: "projects" });
+                  openBookingForm();
+                }}
+                className="house-link"
+              >
+                Book a call
+              </a>
+            </div>
           </div>
+        </div>
 
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={project.id}
-              className="projects-whatsapp-pitch"
-              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.4, ease: REVEAL_EASE }}
-            >
-              <p className="projects-whatsapp-pitch__headline">
-                <span>{project.explainer.lead}</span>
-                <span className="projects-whatsapp-pitch__accent">{project.explainer.accent}</span>
-              </p>
-              <p className="projects-whatsapp-pitch__body">{project.explainer.body}</p>
-            </motion.div>
-          </AnimatePresence>
-
-          <ProjectValueCards activeIndex={carousel.index} onSelect={goToProject} />
-        </motion.div>
+        <ul className="projects-index" aria-label="All projects">
+          {projects.map((item, index) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                aria-label={`Show ${item.cardTitle} project`}
+                aria-current={index === carousel.index ? "true" : undefined}
+                onClick={() => goToProject(index)}
+              >
+                <i style={{ background: toneOf(item.id) }} aria-hidden />
+                <span className="projects-index__name">{item.cardTitle}</span>
+                <span className="projects-index__note">
+                  {item.valueTag}, {SHORT_STATUS[BUILD_FACTS[item.id].status]}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
       {demoOpen && (
         <Suspense fallback={null}>

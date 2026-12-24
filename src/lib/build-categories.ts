@@ -1,72 +1,91 @@
-import type { BuildIllustrationId } from "@/components/build-illustrations";
+import {
+  Pill,
+  Scissors,
+  ShoppingBasket,
+  UtensilsCrossed,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import type { Tone } from "@/data/build-facts";
 
 export type BuildCategory = {
-  id: BuildIllustrationId;
+  id: string;
+  Icon: LucideIcon;
   label: string;
-  summary: string;
+  tone: Tone;
+  problem: string;
   solutions: readonly string[];
 };
 
-/** What we typically build, by sector. */
+/** What we typically build, by trade: the everyday problem and what we'd put in its place. */
 export const BUILD_CATEGORIES: readonly BuildCategory[] = [
   {
     id: "salons",
+    Icon: Scissors,
     label: "Salons & barbers",
-    summary: "Booking-heavy teams juggling WhatsApp enquiries, walk-ins and stylist schedules.",
+    tone: "pink",
+    problem:
+      "Bookings come in on WhatsApp, by phone and at the door, and the stylists' diary never matches.",
     solutions: [
-      "WhatsApp booking and menu flows",
-      "PayFast checkout on the site or inside WhatsApp",
-      "Owner dashboard for appointments and clients",
-      "Automated reminders and follow-ups",
+      "Booking and menu inside WhatsApp",
+      "PayFast checkout on the site or in the chat",
+      "One screen with every appointment and client",
+      "Reminders and follow-ups that send themselves",
     ],
   },
   {
     id: "clinics",
+    Icon: Pill,
     label: "Clinics & pharmacies",
-    summary: "Practices that need clearer appointment handling without replacing clinical systems.",
+    tone: "green",
+    problem:
+      "Reception spends the day on the phone, and nobody has time to remind patients about tomorrow.",
     solutions: [
-      "Patient enquiry and booking capture",
-      "PayFast for deposits on the site or in WhatsApp",
-      "Reminder and recall automations",
-      "Simple admin dashboards",
+      "Patient enquiries and bookings captured online",
+      "PayFast deposits on the site or in WhatsApp",
+      "Automatic reminders and recalls",
+      "A simple admin screen next to your clinical system",
     ],
   },
   {
     id: "restaurants",
+    Icon: UtensilsCrossed,
     label: "Restaurants & takeaways",
-    summary: "Food businesses tired of missed calls, scattered orders and manual specials lists.",
+    tone: "orange",
+    problem:
+      "The phone rings out at lunch, orders get lost on the way to the kitchen, and the specials are last week's.",
     solutions: [
-      "Menu-led landing pages or ordering enquiry flows",
-      "PayFast checkout on the site or in the WhatsApp order bot",
-      "WhatsApp order capture and FAQs",
-      "Daily specials or hours updates",
+      "A menu page that takes order enquiries",
+      "WhatsApp that takes orders and answers questions",
+      "PayFast checkout on the site or in the order bot",
+      "Specials and hours you can change yourself",
     ],
   },
   {
     id: "services",
-    label: "Service businesses",
-    summary: "Plumbers, cleaners, installers and similar teams quoting and scheduling on the fly.",
+    Icon: Wrench,
+    label: "Plumbers, cleaners, installers",
+    tone: "blue",
+    problem: "Quotes get written between jobs, and the follow-up never happens.",
     solutions: [
-      "Enquiry forms tied to job pipelines",
+      "Enquiry form that opens a job for you",
+      "Quote requests with automatic follow-up",
       "PayFast deposits on the site or in WhatsApp",
-      "Quote request and follow-up automations",
-      "Field-friendly mobile dashboards",
+      "A job list that works on a phone, on site",
     ],
   },
   {
     id: "retail",
-    label: "Retail teams",
-    summary: "Shops balancing stock questions, orders and staff coordination across channels.",
+    Icon: ShoppingBasket,
+    label: "Shops",
+    tone: "yellow",
+    problem:
+      "Customers ask what's in stock all day, and someone has to walk to the shelf to check.",
     solutions: [
-      "Product enquiry and catalogue pages",
+      "Catalogue and product enquiry pages",
       "PayFast checkout on the shop site or in WhatsApp",
-      "Order or stock-request workflows",
-      "Staff-facing admin views",
+      "Order and stock requests in one queue",
+      "A staff screen for the people on the floor",
     ],
   },
-] as const;
-
-export const BUILD_CATEGORY_INTRO = {
-  heading: "Built for businesses where admin costs money",
-  body: "Missed messages, slow follow-ups, manual bookings and messy spreadsheets quietly drain time. Here's what we typically build by sector.",
-};
+];

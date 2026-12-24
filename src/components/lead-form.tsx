@@ -284,7 +284,7 @@ export function LeadForm({ initialQuote, onSubmitted, variant = "full" }: LeadFo
       <p className={`contact-form-reassurance${quick ? " order-6" : ""}`}>
         {quick
           ? "We'll call you within 1–2 business days."
-          : "No spam — we reply within 1–2 business days with scope and a starting price range."}
+          : "We reply within 1–2 business days with scope and a starting price range."}
       </p>
     </form>
   );

@@ -14,8 +14,13 @@
 
 export type BuildStatus = "live" | "shipped" | "own" | "internal" | "concept";
 
+/** The colour block behind the work (--tone-* in styles.css). */
+export type Tone = "green" | "pink" | "orange" | "yellow" | "blue";
+
 export type BuildFacts = {
   status: BuildStatus;
+  /** Green for health, pink for beauty, orange for media, yellow for shops, blue for tools. */
+  tone: Tone;
   sector?: string;
   /** Who it was built for or with, when they have agreed to be named. Replaces the sector. */
   credit?: string;
@@ -28,6 +33,7 @@ export type BuildFacts = {
 export const BUILD_FACTS: Record<string, BuildFacts> = {
   "expiry-desk": {
     status: "live",
+    tone: "green",
     sector: "Pharmacy",
     liveUrl: "https://www.expirydesk.co.za",
     dataNote: "Screen shows sample numbers.",
@@ -35,47 +41,64 @@ export const BUILD_FACTS: Record<string, BuildFacts> = {
   },
   "live-pulse": {
     status: "shipped",
+    tone: "pink",
     sector: "Salon",
     dataNote: "Screen shows sample bookings.",
   },
   "bot-faqs": {
     status: "shipped",
+    tone: "green",
     sector: "Dispensary",
     dataNote: "Screen shows sample questions.",
   },
   "whatsapp-agent": {
     status: "shipped",
+    tone: "pink",
     sector: "Beauty",
     credit: "for Mmaki",
     dataNote: "Sample chat.",
   },
   "florida-day-hospital": {
     status: "live",
+    tone: "green",
     sector: "Healthcare",
     liveUrl: "https://www.floridadayhospital.co.za",
   },
   "selantra-beauty": {
     status: "live",
+    tone: "pink",
     sector: "Beauty",
     liveUrl: "https://beauty.selantra.co.za",
   },
-  "bree-blog": { status: "live", sector: "Creator", liveUrl: "https://bree-s-blog.vercel.app" },
-  "off-the-clock": { status: "live", sector: "Podcast", liveUrl: "https://www.offtheclock.co.za" },
+  "bree-blog": {
+    status: "live",
+    tone: "orange",
+    sector: "Creator",
+    liveUrl: "https://bree-s-blog.vercel.app",
+  },
+  "off-the-clock": {
+    status: "live",
+    tone: "orange",
+    sector: "Podcast",
+    liveUrl: "https://www.offtheclock.co.za",
+  },
   valhalla: {
     status: "live",
+    tone: "orange",
     sector: "Film & photography",
     liveUrl: "https://photography-1-omega.vercel.app",
   },
   aquarise: {
     status: "live",
+    tone: "yellow",
     sector: "Beverage",
     liveUrl: "https://www.aquarise.co.za",
   },
-  "linkedin-autoposter": { status: "internal", dataNote: "Sample posts." },
-  webscrape: { status: "internal", dataNote: "Business names are made up." },
-  excavation: { status: "own", liveUrl: "https://excavation-virid.vercel.app" },
-  "video-vault": { status: "internal", dataNote: "Sample videos." },
-  "trivia-reel": { status: "own", liveUrl: "https://quizhub-lyart.vercel.app" },
+  "linkedin-autoposter": { status: "internal", tone: "blue", dataNote: "Sample posts." },
+  webscrape: { status: "internal", tone: "blue", dataNote: "Business names are made up." },
+  excavation: { status: "own", tone: "blue", liveUrl: "https://excavation-virid.vercel.app" },
+  "video-vault": { status: "internal", tone: "blue", dataNote: "Sample videos." },
+  "trivia-reel": { status: "own", tone: "orange", liveUrl: "https://quizhub-lyart.vercel.app" },
 };
 
 export function statusLabel({ status, sector, credit }: BuildFacts): string {

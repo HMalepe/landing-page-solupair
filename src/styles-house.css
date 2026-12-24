@@ -1,42 +1,14 @@
 /*
  * Solupair house identity: white ground, ink type, violet for connectors, fixes and links,
- * black only in the header and footer bands. Scoped to .house / .house-band so the Projects
- * section and the inner pages keep the older dark look until they are moved over.
+ * black only in the header and footer bands. Colour beyond that comes from the work: a solid
+ * --tone-* block behind each project and trade, and yellow for prices. Tokens are in styles.css.
  */
 
-.house,
-.house-home {
-  --ink: #0b0a12;
-  --violet: #6a35ff;
-  --line: #d9d9e0;
-  background: #fff;
-}
-
-/* Point the site's own tokens at the light palette so shared pieces (the booking form,
-   buttons, inputs) follow without a second set of rules. */
 .house {
-  --bg-deep: #fff;
-  --bg-main: #fff;
-  --text-main: var(--ink);
-  --text-soft: var(--ink);
-  --text-dim: #5a5866;
-  --text-muted: #5a5866;
-  --brand-cyan: var(--violet);
-  --brand-pink: var(--violet);
-  --background: #fff;
-  --foreground: var(--ink);
-  --muted-foreground: #5a5866;
-  --accent: #efeff3;
-  --accent-foreground: var(--ink);
-  --destructive: #c02626;
-  --input: #8b8996;
-  --ring: var(--violet);
   position: relative;
   color: var(--ink);
-  font:
-    400 1.0625rem/1.55 "Archivo Variable",
-    system-ui,
-    sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 
 .house-wrap {
@@ -105,6 +77,7 @@
 /* ---- Buttons and form controls -------------------------------------------- */
 
 .house .hero-btn {
+  gap: 0.5rem;
   padding: 0.8rem 1.35rem;
   border: 2px solid var(--ink);
   border-radius: 2px;
@@ -898,16 +871,782 @@ html.js:not(.static) .founder-photo > img {
   }
 }
 
-/* ---- Homepage only ---------------------------------------------------------------- */
+/* ---- Inner pages ------------------------------------------------------------------ */
 
-/* The motion kit's film grain and gradient progress bar belong to the dark pages. */
-.house-home ~ .sp-grain,
-.house-home ~ .sp-scrollbar {
-  display: none;
+.house-band--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
-/* The dark Projects section meets white now, so its rounded overlap and shadow go. */
-.house-home .projects-section.snap-section-flow {
+.house-band .site-nav-link--active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.house-page {
+  min-height: 75dvh;
+}
+
+.house-h1 {
+  font-size: clamp(2.1rem, 7.4vw, 6rem);
+}
+
+.page-intro {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.page-intro .house-lede {
+  margin-top: 1.25rem;
+}
+
+.error-note {
+  margin-block: 1.25rem 2rem;
+}
+
+.lost-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.route-skeleton {
+  min-height: 100dvh;
+}
+
+.route-skeleton__band {
+  height: var(--site-header-height);
+  background: #000;
+}
+
+.route-skeleton__title,
+.route-skeleton__line {
+  display: block;
+  max-width: 34rem;
+  height: 1rem;
+  margin-top: 1rem;
+  background: #efeff3;
+}
+
+.route-skeleton__title {
+  max-width: 48rem;
+  height: clamp(2.1rem, 7.4vw, 6rem);
+}
+
+/* ---- Projects: white page, and the work brings the colour ------------------------- */
+
+.project-showcase-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-block: 1rem;
+}
+
+.project-showcase-card:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: -3px;
+}
+
+.projects-tone {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform-origin: 0 50%;
+}
+
+.projects-showcase-mockup {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.projects-showcase-arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 2px;
+  background: var(--ink);
+  color: #fff;
+  transition: background-color 0.18s;
+}
+
+.projects-showcase-arrow:hover {
+  background: var(--violet);
+}
+
+.projects-showcase-arrow:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.projects-showcase-arrow--prev {
+  grid-area: 2 / 2;
+}
+
+.projects-showcase-arrow--next {
+  grid-area: 2 / 3;
+}
+
+.projects-embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.projects-embla--fade .projects-embla__container {
+  display: grid;
+  grid-template-columns: 100%;
+}
+
+.projects-embla--fade .projects-embla__slide {
+  grid-area: 1 / 1;
+}
+
+/* Slides share one cell; before the script runs only the current one may show. */
+.projects-embla--fade .projects-embla__slide[aria-hidden="true"] {
+  opacity: 0;
+}
+
+.projects-embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.projects-embla__slide-inner {
+  height: min(24rem, 62vh);
+  overflow: hidden;
+  contain: paint;
+}
+
+@media (min-width: 768px) {
+  .project-showcase-card {
+    grid-template-columns: 1fr auto minmax(0, 62rem) auto 1fr;
+    gap: 1.5rem;
+    padding-block: 2.25rem;
+  }
+
+  .projects-showcase-mockup {
+    grid-column: 3;
+  }
+
+  .projects-showcase-arrow--prev {
+    grid-area: 1 / 2;
+  }
+
+  .projects-showcase-arrow--next {
+    grid-area: 1 / 4;
+  }
+
+  .projects-embla__slide-inner {
+    height: clamp(20rem, calc(100vh - 25rem), 36rem);
+  }
+}
+
+.projects-caption {
+  display: grid;
+  gap: 1.25rem 3rem;
+  padding-block: 1.75rem 2.5rem;
+}
+
+.project-showcase-title {
+  font-size: clamp(1.6rem, 3.4vw, 2.75rem);
+}
+
+.projects-caption__tag {
+  margin-top: 0.5rem;
+}
+
+.build-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-dim);
+  font-size: 0.9375rem;
+}
+
+.build-status-chip__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #12834a;
+}
+
+.projects-data-note {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.projects-pitch {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+.projects-pitch span,
+.projects-result {
+  color: var(--violet);
+}
+
+.projects-result {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.projects-caption .house-actions {
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.projects-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+}
+
+.projects-index li {
+  border-top: 1px solid var(--line);
+}
+
+.projects-index button {
+  display: grid;
+  grid-template-columns: 0.75rem minmax(0, 1fr);
+  gap: 0 0.65rem;
+  align-items: baseline;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  min-height: 3.25rem;
+  padding-block: 0.65rem;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.projects-index i {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.projects-index__name {
+  font-weight: 600;
+}
+
+.projects-index__note {
+  grid-column: 2;
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+}
+
+.projects-index button:hover .projects-index__name,
+.projects-index [aria-current] .projects-index__name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.projects-index [aria-current] .projects-index__name {
+  font-weight: 800;
+}
+
+@media (min-width: 900px) {
+  .projects-caption {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .projects-index {
+    grid-template-rows: repeat(5, auto);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: column;
+    column-gap: 2.5rem;
+  }
+}
+
+/* ---- What we build: each trade's problem, joined to what we'd put in its place ------ */
+
+.trade {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  padding-block: 1.5rem;
+}
+
+.trade-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  align-self: start;
+}
+
+.trade-tile svg {
+  width: 58%;
+  height: 58%;
+}
+
+.trade-name {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+}
+
+.trade > .pair-line--elbow {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.trade-fixes {
+  color: var(--violet);
+  font-weight: 650;
+}
+
+.trade-fixes li + li {
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 767px) {
+  .trade > .pair-line--step,
+  .lost-row > .pair-line--step {
+    display: none;
+  }
+
+  .trade > .pair-line--elbow,
+  .lost-row > .pair-line--elbow {
+    display: block;
+  }
+
+  .lost-row > span {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .trade {
+    grid-template-columns: clamp(7rem, 14vw, 11rem) minmax(0, 6fr) 80px minmax(0, 5fr);
+    gap: 1.75rem;
+    align-items: center;
+    padding-block: 1.75rem;
+  }
+}
+
+.shape {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.shape__title {
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.shape li + li {
+  margin-top: 0.35rem;
+}
+
+.shape-foot {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .shape {
+    grid-template-columns: 4fr 4fr 4fr;
+    align-items: baseline;
+  }
+
+  .shape-foot {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+/* ---- Pricing: ruled options on the left, the price on a yellow tag ------------------ */
+
+.quote-grid {
+  display: grid;
+  gap: 2rem 4rem;
+}
+
+.quote-field {
+  padding-block: 1.5rem;
+}
+
+.quote-label {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.quote-label output {
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-row,
+.quote-row[data-state] {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.1rem 0.85rem;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 3rem;
+  padding: 0.6rem 0;
   border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1rem;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.quote-row [role="radio"],
+.quote-row__box {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--ink);
   box-shadow: none;
+}
+
+.quote-row__box {
+  display: grid;
+  place-items: center;
+}
+
+[data-state="on"] > .quote-row__box {
+  border-color: var(--violet);
+  background: var(--violet);
+}
+
+[data-state="on"] > .quote-row__box::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.65rem;
+  margin-top: -0.15rem;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.quote-row [role="radio"][data-state="checked"] {
+  border-color: var(--violet);
+}
+
+.quote-row__name {
+  display: block;
+  font-weight: 650;
+}
+
+.quote-row__note {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.quote-row__price {
+  grid-column: 2;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-row:hover .quote-row__name,
+.quote-time:hover .quote-row__name {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.quote-row:focus-visible,
+.quote-time:focus-visible,
+.quote-row [role="radio"]:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.quote-slider {
+  max-width: 30rem;
+  height: 2.75rem;
+}
+
+.quote-slider [role="slider"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  background: var(--violet);
+  box-shadow: none;
+}
+
+.quote-slider [role="slider"]:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.quote-times {
+  align-items: stretch;
+  justify-content: start;
+  gap: 1rem clamp(1rem, 4vw, 2rem);
+}
+
+.quote-time,
+.quote-time[data-state] {
+  display: block;
+  height: auto;
+  min-height: 3rem;
+  padding: 0.35rem 0 0.5rem;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1rem;
+  text-align: left;
+  white-space: normal;
+}
+
+.quote-time[data-state="on"] {
+  border-color: var(--violet);
+}
+
+/* A price tag: two cut corners and a hole for the string. */
+.quote-tag {
+  --hole: 0.55rem;
+  align-self: start;
+  padding: 3rem 1.75rem 1.75rem;
+  background: radial-gradient(
+    circle at 50% 1.35rem,
+    #fff var(--hole),
+    var(--tone-yellow) calc(var(--hole) + 0.5px)
+  );
+  clip-path: polygon(2rem 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%, 0 2rem);
+  transform-origin: 50% 1.35rem;
+  font-weight: 600;
+}
+
+.quote-tag__price {
+  margin-block: 0.35rem 0.6rem;
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  font-stretch: 112%;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.quote-tag__figure {
+  display: block;
+  white-space: nowrap;
+}
+
+.quote-tag__to {
+  display: block;
+  margin-block: 0.35rem;
+  line-height: 1;
+  font-size: 1.125rem;
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.quote-tag .hero-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .quote-row,
+  .quote-row[data-state] {
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  }
+
+  .quote-row__price {
+    grid-column: 3;
+  }
+}
+
+@media (min-width: 960px) {
+  .quote-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .quote-tag {
+    position: sticky;
+    top: calc(var(--site-header-height) + 1.5rem);
+  }
+}
+
+/* Phones and tablets: the tag rides along at the bottom so the price is always in sight. */
+@media (max-width: 959px) and (min-height: 600px) {
+  .quote-tag {
+    position: sticky;
+    bottom: 0;
+    margin-inline: -1.25rem;
+    padding: 0.9rem 1.25rem max(0.9rem, env(safe-area-inset-bottom));
+    background: var(--tone-yellow);
+    clip-path: none;
+  }
+
+  .quote-tag > p:first-child {
+    font-size: 0.875rem;
+  }
+
+  .quote-tag__price {
+    margin-block: 0.1rem 0.25rem;
+    font-size: clamp(1.4rem, 7vw, 2.25rem);
+  }
+
+  .quote-tag__figure {
+    display: inline;
+  }
+
+  .quote-tag__to {
+    display: inline;
+    margin-inline: 0.35rem;
+  }
+
+  .quote-tag .hero-btn {
+    margin-top: 0.6rem;
+  }
+}
+
+/* ---- Privacy and terms ---------------------------------------------------------------- */
+
+.legal-page__updated {
+  margin-top: 1rem;
+  color: var(--text-dim);
+}
+
+.legal-page__body {
+  margin-block: 2rem;
+}
+
+.legal-page__body > p {
+  max-width: 44rem;
+  margin-bottom: 2.5rem;
+}
+
+.legal-section {
+  display: grid;
+  gap: 0.75rem 3rem;
+  padding-block: 1.75rem;
+}
+
+.legal-section__title {
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.legal-section__body {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 44rem;
+}
+
+.legal-section__body ul {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.legal-section__body li::marker {
+  color: var(--text-dim);
+}
+
+.legal-page-inline-link {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.legal-page__ask {
+  padding-top: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .legal-section {
+    grid-template-columns: 4fr 8fr;
+  }
+}
+
+/* ---- Motion for the pages above --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* A new project draws its colour across the stage. */
+  .projects-tone--in {
+    animation: house-draw-x 0.6s var(--motion-ease);
+  }
+
+  .projects-caption {
+    animation: house-answer 0.35s var(--motion-ease);
+  }
+
+  .route-skeleton__title,
+  .route-skeleton__line {
+    animation: house-wait 1s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+    /* The homepage's pairing, one trade at a time: problem settles, line draws, fixes land. */
+    .trade {
+      view-timeline: --trade block;
+    }
+
+    .trade-problem {
+      --x: 1.25rem;
+      --y: 6px;
+      --r: -2deg;
+      animation: pair-settle ease-out both;
+      animation-timeline: --trade;
+      animation-range: cover 0% cover 30%;
+    }
+
+    .trade:nth-child(even) .trade-problem {
+      --x: 2.5rem;
+      --r: 1.5deg;
+    }
+
+    /* Phones: straighten only, so the words never lean off the edge. */
+    @media (max-width: 767px) {
+      .trade:nth-child(n) .trade-problem {
+        --x: 0px;
+        --r: -1.5deg;
+        transform-origin: 0 0;
+      }
+    }
+
+    .trade > .pair-line path {
+      animation: pair-join linear both;
+      animation-timeline: --trade;
+      animation-range: cover 24% cover 38%;
+    }
+
+    .trade-fixes {
+      animation: pair-land linear both;
+      animation-timeline: --trade;
+      animation-range: cover 34% cover 44%;
+    }
+  }
+}
+
+@keyframes house-wait {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* The project screens fade their rows in by script; without it, show them. */
+@media (scripting: none) {
+  .project-showcase-card [style*="opacity:0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

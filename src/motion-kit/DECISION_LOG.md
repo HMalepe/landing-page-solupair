@@ -58,4 +58,11 @@ scroll timelines in `src/styles-house.css`, not GSAP: the kit boots after hydrat
 flash the finished rows and then scatter them. Browsers without scroll timelines, reduced motion
 and no JavaScript all get the finished, paired state. This replaces the weight morph, batch fades,
 magnetic button and hero exit fade on every homepage section except Projects, plus the page grain
-and progress bar. Projects and the inner pages keep the older dark look for now.
+and progress bar.
+
+### 9. Projects and the inner pages follow (24 Dec 2026)
+The light palette is now the site default, so the film grain and the gradient progress bar are gone
+everywhere. Projects: the new project's colour is drawn across the stage (`scaleX`), replacing the
+GSAP ghost that animated width and height. What We Build reuses the homepage pairing, one trade at a
+time, on a named view timeline. Pricing: the tag swings once when its price changes. Work colours
+(`--tone-*`) are solid blocks with ink on top, never text or gradients.

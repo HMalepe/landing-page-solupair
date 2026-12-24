@@ -21,7 +21,7 @@ export const Route = createFileRoute("/privacy")({
   loader: async () => null,
   head: () =>
     pageHead({
-      title: `Privacy Policy — ${LEGAL_NAME}`,
+      title: `Privacy Policy | ${SITE_NAME}`,
       description: `How ${LEGAL_NAME} collects, uses and protects personal information submitted through ${SITE_NAME} contact and project enquiry forms.`,
       path: "/privacy",
     }),
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <LegalPageShell eyebrow="Legal" title="Privacy Policy" updated={UPDATED}>
+    <LegalPageShell title="Privacy Policy" updated={UPDATED}>
       <p>
         This Privacy Policy explains how <strong>{LEGAL_NAME}</strong> (“we”, “us”, “our”) handles
         personal information when you use{" "}

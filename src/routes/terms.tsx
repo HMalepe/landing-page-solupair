@@ -19,7 +19,7 @@ export const Route = createFileRoute("/terms")({
   loader: async () => null,
   head: () =>
     pageHead({
-      title: `Terms of Service — ${LEGAL_NAME}`,
+      title: `Terms of Service | ${SITE_NAME}`,
       description: `Terms governing use of the ${SITE_NAME} website and project enquiries submitted to ${LEGAL_NAME}.`,
       path: "/terms",
     }),
@@ -27,10 +27,10 @@ export const Route = createFileRoute("/terms")({
 
 function TermsPage() {
   return (
-    <LegalPageShell eyebrow="Legal" title="Terms of Service" updated={UPDATED}>
+    <LegalPageShell title="Terms of Service" updated={UPDATED}>
       <p>
-        These Terms of Service (“Terms”) govern your use of the{" "}
-        <strong>{SITE_NAME}</strong> website at{" "}
+        These Terms of Service (“Terms”) govern your use of the <strong>{SITE_NAME}</strong> website
+        at{" "}
         <a href={SITE_URL} className="legal-page-inline-link">
           {SITE_URL.replace("https://", "")}
         </a>{" "}
@@ -52,9 +52,9 @@ function TermsPage() {
 
       <LegalSection id="enquiries" title="2. Enquiries and estimates">
         <p>
-          When you submit a contact or project form, you confirm that the information you provide
-          is accurate to the best of your knowledge and that you are authorised to share it. We
-          will use that information to respond and, if relevant, prepare an estimate or proposal.
+          When you submit a contact or project form, you confirm that the information you provide is
+          accurate to the best of your knowledge and that you are authorised to share it. We will
+          use that information to respond and, if relevant, prepare an estimate or proposal.
         </p>
         <p>
           An enquiry does not oblige either party to proceed. Formal work begins only after both
@@ -62,7 +62,10 @@ function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="payments-cancellations-delivery" title="3. Payments, cancellations, refunds and delivery">
+      <LegalSection
+        id="payments-cancellations-delivery"
+        title="3. Payments, cancellations, refunds and delivery"
+      >
         <p>
           We deliver work as a project-based digital product, design and automation studio — not as
           physical goods or ticketed events. The terms below apply to project engagements booked
@@ -102,7 +105,9 @@ function TermsPage() {
         <ul>
           <li>Misuse forms for spam, phishing or unrelated solicitation</li>
           <li>Attempt to disrupt, probe or breach the site’s security</li>
-          <li>Scrape or copy substantial site content for competing commercial use without permission</li>
+          <li>
+            Scrape or copy substantial site content for competing commercial use without permission
+          </li>
           <li>Submit unlawful, defamatory or infringing material</li>
         </ul>
         <p>We may block access or ignore submissions that appear abusive or automated.</p>
@@ -110,10 +115,10 @@ function TermsPage() {
 
       <LegalSection id="ip" title="5. Intellectual property">
         <p>
-          Unless otherwise stated, the site’s branding, copy, layout, graphics and code are owned
-          by {LEGAL_NAME} or our licensors. You may view and share links to public pages for
-          ordinary business evaluation. You may not republish our materials as your own or remove
-          proprietary notices.
+          Unless otherwise stated, the site’s branding, copy, layout, graphics and code are owned by{" "}
+          {LEGAL_NAME} or our licensors. You may view and share links to public pages for ordinary
+          business evaluation. You may not republish our materials as your own or remove proprietary
+          notices.
         </p>
         <p>
           Client project IP is handled in the relevant project agreement — not automatically by
@@ -123,8 +128,8 @@ function TermsPage() {
 
       <LegalSection id="third-parties" title="6. Third-party links and tools">
         <p>
-          The site may link to third-party products, demos or references. We are not responsible
-          for their content, availability or privacy practices. Your use of third-party services is
+          The site may link to third-party products, demos or references. We are not responsible for
+          their content, availability or privacy practices. Your use of third-party services is
           under their terms.
         </p>
       </LegalSection>
@@ -136,9 +141,9 @@ function TermsPage() {
           feature lists may change as products and scopes evolve.
         </p>
         <p>
-          To the fullest extent permitted by South African law, we exclude liability for indirect
-          or consequential loss arising from use of the website alone (as distinct from liability
-          under a signed project contract, which will set its own limits).
+          To the fullest extent permitted by South African law, we exclude liability for indirect or
+          consequential loss arising from use of the website alone (as distinct from liability under
+          a signed project contract, which will set its own limits).
         </p>
       </LegalSection>
 

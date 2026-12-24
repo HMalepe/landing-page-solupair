@@ -54,10 +54,5 @@ export function MotionRoot() {
     };
   }, []);
 
-  return (
-    <>
-      <div className="sp-grain" aria-hidden />
-      <div className="sp-scrollbar" aria-hidden />
-    </>
-  );
+  return null;
 }

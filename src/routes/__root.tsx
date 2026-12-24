@@ -8,13 +8,15 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import geistFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import archivoFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { DevicePreview } from "@/components/dev/device-preview";
+import { PageShell } from "@/components/page-shell";
+import { PairConnector } from "@/components/pair-connector";
 import { RouteLoadingSkeleton } from "@/components/route-loading-skeleton";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -26,6 +28,7 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "../lib/site-seo";
+import { SITE_FACTS } from "../data/site-facts";
 import { SOCIAL_LINKS } from "../data/social";
 import { CONTACT_EMAIL, CONTACT_PHONE, LEGAL_NAME } from "../lib/site";
 
@@ -40,7 +43,12 @@ const ORGANIZATION_JSON_LD = JSON.stringify({
   description: SITE_DESCRIPTION,
   email: CONTACT_EMAIL,
   telephone: CONTACT_PHONE,
-  areaServed: { "@type": "Country", name: "South Africa" },
+  areaServed: [
+    { "@type": "City", name: "Johannesburg" },
+    { "@type": "City", name: "Cape Town" },
+    { "@type": "Country", name: "South Africa" },
+  ],
+  priceRange: SITE_FACTS.pricing.floor,
   ...(SOCIAL_LINKS.length > 0 ? { sameAs: SOCIAL_LINKS.map(([, url]) => url) } : {}),
   address: { "@type": "PostalAddress", addressCountry: "ZA" },
   serviceType: [
@@ -59,23 +67,18 @@ const RELOAD_TO_TOP_SCRIPT = `(function(){try{var n=performance.getEntriesByType
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
+    <PageShell>
+      <div className="house-wrap house-section">
+        <h1 className="house-display house-h1">Page not found</h1>
+        <p className="lost-row">
+          <span>That address goes nowhere</span>
+          <PairConnector />
+          <Link to="/" className="house-link">
+            Back to the homepage
           </Link>
-        </div>
+        </p>
       </div>
-    </div>
+    </PageShell>
   );
 }
 
@@ -87,31 +90,24 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
+    <div className="house house-wrap house-section">
+      <h1 className="house-display house-h1">This page didn't load</h1>
+      <p className="house-lede error-note">
+        Something went wrong on our side. Try again, or go back to the homepage.
+      </p>
+      <div className="house-actions">
+        <button
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+          className="hero-btn hero-btn--primary touch-target"
+        >
+          Try again
+        </button>
+        <a href="/" className="hero-btn hero-btn--secondary touch-target">
+          Go home
+        </a>
       </div>
     </div>
   );
@@ -128,7 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: SITE_DESCRIPTION,
       },
       { name: "author", content: "Solupair Pty Ltd" },
-      { name: "theme-color", content: "#07051c" },
+      { name: "theme-color", content: "#000000" },
       { property: "og:title", content: SITE_TITLE },
       {
         property: "og:description",
@@ -155,10 +151,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       // The browser would otherwise find the font only after parsing the CSS.
-      { rel: "preload", as: "font", type: "font/woff2", href: geistFont, crossOrigin: "anonymous" },
       {
-        rel: "canonical",
-        href: SITE_URL,
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: archivoFont,
+        crossOrigin: "anonymous",
       },
       {
         rel: "stylesheet",
