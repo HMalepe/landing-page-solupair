@@ -445,3 +445,213 @@
     transform: translateY(0.35em);
   }
 }
+
+/* ── WhatsApp agent working sample ── */
+.wa {
+  display: grid;
+  gap: 1rem 1.5rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.wa-head {
+  padding: 0.35rem 2.75rem 0 0;
+}
+
+.wa-window {
+  display: flex;
+  flex-direction: column;
+  height: 27rem;
+  border: 1px solid var(--ink);
+}
+
+.wa-log {
+  flex: 1;
+  min-height: 0;
+  padding: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.project-demo .wa-log:focus-visible,
+.project-demo .wa-form :focus-visible {
+  outline-offset: -2px;
+}
+
+.wa-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wa-messages > li {
+  max-width: 88%;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.wa-agent,
+.wa-visitor {
+  padding: 0.5rem 0.7rem;
+  border-radius: 3px;
+}
+
+.wa-agent {
+  align-self: flex-start;
+  background: #f1f1f4;
+}
+
+.wa-visitor {
+  align-self: flex-end;
+  background: var(--tone-pink);
+}
+
+.wa-note {
+  align-self: center;
+  padding: 0.35rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.wa-typing {
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.wa-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+}
+
+.wa-options button {
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .wa-options button:hover {
+    background: #f1f1f4;
+  }
+}
+
+.wa-form {
+  display: flex;
+  border-top: 1px solid var(--ink);
+}
+
+.wa-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  background: none;
+  font-size: 1rem;
+}
+
+.wa-form input::placeholder {
+  color: var(--ink-soft);
+}
+
+.wa-form button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.wa-diary h4 {
+  font-weight: 800;
+}
+
+.wa-diary table {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wa-diary caption {
+  padding-bottom: 0.25rem;
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.wa-diary th,
+.wa-diary td {
+  padding: 0.3rem 0.4rem;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.wa-diary th {
+  width: 3.75rem;
+}
+
+.wa-diary [data-yours] {
+  background: var(--tone-pink);
+}
+
+.wa-free {
+  color: var(--ink-soft);
+}
+
+.wa-desk {
+  padding-top: 0.6rem;
+}
+
+.wa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+}
+
+.wa-actions button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  font-weight: 650;
+  color: #fff;
+}
+
+.wa-actions .wa-quiet {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 1024px) {
+  .wa {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .wa-head {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .wa-window {
+    height: min(68dvh, 34rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wa-messages > li,
+  .wa-diary strong {
+    animation: xd-change 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

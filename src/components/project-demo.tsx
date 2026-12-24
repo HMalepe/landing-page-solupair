@@ -2,9 +2,10 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./project-demo.css";
 import { track } from "@vercel/analytics";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { ExpiryDeskDemo } from "@/components/expiry-desk-demo";
+import { WhatsAppAgentDemo } from "@/components/whatsapp-agent-demo";
 import {
   DemoViewContext,
   PROJECT_SHOWCASES,
@@ -17,6 +18,12 @@ import { useDeviceProfile } from "@/hooks/use-device-profile";
 
 const STEP_MS = 6500;
 
+/** Projects with a working copy to play with instead of a preview. */
+const WORKING_DEMOS: Record<string, ComponentType> = {
+  "expiry-desk": ExpiryDeskDemo,
+  "whatsapp-agent": WhatsAppAgentDemo,
+};
+
 type Props = {
   index: number;
   onClose: () => void;
@@ -27,7 +34,7 @@ type Props = {
 
 /**
  * A guided look at one project: the real preview, large, with the story told in three steps.
- * ExpiryDesk gets a working copy instead of a preview, so its story waits for the visitor.
+ * Beside a working demo the story does not play, it waits for the visitor.
  */
 export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
   const project = PROJECT_SHOWCASES[index];
@@ -36,7 +43,8 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
   const liveUrl = facts?.liveUrl ?? tryLink?.url;
   const liveLabel = facts?.liveUrl ? "View live site" : tryLink?.label;
   const isSite = SITE_PROJECT_IDS.includes(project.id);
-  const isWorkingDemo = project.id === "expiry-desk";
+  const WorkingDemo = WORKING_DEMOS[project.id];
+  const isWorkingDemo = !!WorkingDemo;
   const { prefersReducedMotion } = useDeviceProfile();
 
   const steps = [
@@ -82,8 +90,8 @@ export function ProjectDemo({ index, onClose, onPrev, onNext, onBook }: Props) {
 
         <div className="grid lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <div className="project-demo__stage relative p-3 sm:p-5">
-            {isWorkingDemo ? (
-              <ExpiryDeskDemo />
+            {WorkingDemo ? (
+              <WorkingDemo />
             ) : (
               <div className="h-[21rem] overflow-hidden rounded-xl sm:h-[28rem] lg:h-[min(66dvh,38rem)]">
                 <DemoViewContext.Provider value={view}>

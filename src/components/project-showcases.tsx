@@ -1314,7 +1314,7 @@ export const PROJECT_SHOWCASES = [
     valueTag: "WhatsApp bookings",
     cardLine: "Customers book and pay without leaving WhatsApp.",
     before:
-      "Customers messaged to book, reschedule and ask questions — replies waited until someone had a free minute.",
+      "Customers messaged to book, reschedule and ask questions. Replies waited until someone had a free minute.",
     intervention:
       "A WhatsApp agent that books, reschedules, answers FAQs and sends reminders automatically.",
     // TODO(owner): replace with the confirmed response-time / booking-recovery number for this build.
