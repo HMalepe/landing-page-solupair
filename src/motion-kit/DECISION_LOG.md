@@ -51,3 +51,11 @@ one-time light-to-bold entrance); headings further down scrub with scroll.
 ### 7. Lenis smooth scroll is on (desktop wheel only)
 As the kit argues: native touch momentum, real scroller, never in reduced
 motion. Checked that the "Book a call" buttons still scroll to and open the form.
+
+### 8. Homepage moved to the house identity, signature moment in CSS (24 Dec 2026)
+Problems settle onto ruled rows and a violet connector draws to each fix. It is built with CSS
+scroll timelines in `src/styles-house.css`, not GSAP: the kit boots after hydration, which would
+flash the finished rows and then scatter them. Browsers without scroll timelines, reduced motion
+and no JavaScript all get the finished, paired state. This replaces the weight morph, batch fades,
+magnetic button and hero exit fade on every homepage section except Projects, plus the page grain
+and progress bar. Projects and the inner pages keep the older dark look for now.

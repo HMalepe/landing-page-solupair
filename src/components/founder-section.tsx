@@ -8,12 +8,8 @@ export function FounderSection() {
   const { founder, reassurance } = SITE_FACTS;
 
   return (
-    <section
-      id="founder"
-      aria-labelledby="founder-heading"
-      className="founder-section safe-area-x relative isolate px-4 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20"
-    >
-      <div className="founder-grid mx-auto w-full max-w-7xl">
+    <section id="founder" aria-labelledby="founder-heading" className="house house-section">
+      <div className="founder-grid house-wrap">
         <div className="founder-photo sp-media" data-clip data-drift="5">
           <img
             src={founderPhoto}
@@ -25,31 +21,24 @@ export function FounderSection() {
           />
         </div>
 
-        <div className="founder-copy">
-          <p className="founder-eyebrow" data-reveal>
-            Who you&rsquo;ll work with
-          </p>
-          <h2
-            id="founder-heading"
-            data-weight="300 900"
-            className="founder-name font-display font-black tracking-tight"
-          >
-            {founder.name}
+        <div>
+          <h2 id="founder-heading" className="house-display house-h2">
+            You&rsquo;ll work with {founder.name}
           </h2>
-          <p className="founder-role" data-reveal data-reveal-delay=".1">
-            {founder.role}
-          </p>
+          <p className="founder-role">{founder.role}</p>
 
-          <div className="founder-bio" data-batch>
+          <div className="founder-bio">
             {founder.bio.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
           {reassurance.length > 0 && (
-            <ul className="founder-promises" data-batch>
+            <ul className="founder-promises">
               {reassurance.map((line) => (
-                <li key={line}>{line}</li>
+                <li key={line} className="house-rule">
+                  {line}
+                </li>
               ))}
             </ul>
           )}
@@ -59,9 +48,9 @@ export function FounderSection() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("whatsapp_click", { source: "founder" })}
-            className="hero-btn hero-btn--primary touch-target founder-cta"
+            className="hero-btn hero-btn--primary touch-target"
           >
-            <span>Message Holiday on WhatsApp</span>
+            Message Holiday on WhatsApp
           </a>
         </div>
       </div>
