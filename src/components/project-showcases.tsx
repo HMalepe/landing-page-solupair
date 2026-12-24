@@ -1249,7 +1249,8 @@ export const PROJECT_SHOWCASES = [
     cardTitle: "ExpiryDesk PRO",
     valueTag: "Expiry tracking",
     cardLine: "Catches stock before it expires, not after.",
-    before: "Stock expired on the shelf before anyone caught it — write-offs found out too late.",
+    before:
+      "Stock expired on the shelf before anyone caught it. The write-off was the first anyone heard of it.",
     intervention:
       "A live dashboard that flags at-risk stock by expiry date and tracks recovered value automatically.",
     // TODO(owner): replace with the confirmed write-off/recovery number for this build.
