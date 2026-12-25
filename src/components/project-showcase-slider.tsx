@@ -10,6 +10,7 @@ import {
   useState,
   type ComponentType,
 } from "react";
+import { SITE_PROJECT_IDS } from "@/components/project-showcases";
 import { useDeviceProfile } from "@/hooks/use-device-profile";
 
 export type ShowcaseSliderHandle = {
@@ -21,6 +22,8 @@ export type ShowcaseSliderHandle = {
 
 export type ShowcaseCarouselState = {
   index: number;
+  /** Which way the carousel just moved: 1 forward, -1 back. */
+  dir: 1 | -1;
   canScrollPrev: boolean;
   canScrollNext: boolean;
 };
@@ -40,6 +43,8 @@ type ProjectShowcaseSliderProps = {
 
 const WHEEL_THRESHOLD = 18;
 const WHEEL_COOLDOWN_MS = 420;
+/** Length of the film wipe; keep in step with --film-ms in styles.css. */
+const FILM_MS = 750;
 
 /**
  * `useDeviceProfile()` starts every device with the SSR-safe default
@@ -70,7 +75,9 @@ export const ProjectShowcaseSlider = forwardRef<ShowcaseSliderHandle, ProjectSho
         align: "start",
         containScroll: "trimSnaps",
         duration: useFade ? 0 : prefersReducedMotion ? 0 : 22,
-        watchDrag: true,
+        // Fade mode: the plugin's own drag jumps around on a looping carousel, so swipes are
+        // read below and move exactly one slide. Scroll mode (phones) keeps Embla's drag.
+        watchDrag: !useFade,
         dragFree: false,
         skipSnaps: false,
       },
@@ -92,33 +99,97 @@ export const ProjectShowcaseSlider = forwardRef<ShowcaseSliderHandle, ProjectSho
       });
     }, [selectedIndex, slides.length]);
 
+    // Film transition: the new slide is wiped in over the old one, which recedes underneath and
+    // is hidden once the wipe has finished. Only transform, opacity and clip-path animate.
+    const lastIndexRef = useRef(0);
+    const useFadeRef = useRef(useFade);
+    useFadeRef.current = useFade;
+    const hideTimerRef = useRef(0);
+    const [leakKey, setLeakKey] = useState(0);
+    // The slide being wiped away stays "active" until the wipe ends: previews blank themselves otherwise.
+    const [leaving, setLeaving] = useState<number | null>(null);
+
     const applySelectedSlideVisibility = useCallback(
-      (index: number) => {
+      (index: number, previous: number, dir: 1 | -1) => {
         if (!emblaApi || !useFade) return;
         const { dragHandler, slideRegistry } = emblaApi.internalEngine();
         if (dragHandler.pointerDown()) return;
 
+        const root = emblaApi.rootNode().parentElement;
+        if (root) root.dataset.dir = dir === 1 ? "next" : "prev";
+        window.clearTimeout(hideTimerRef.current);
+
         const slidesInSnap = slideRegistry[index] ?? [index];
-        emblaApi.slideNodes().forEach((node, slideIndex) => {
+        const moved = previous !== index;
+        const nodes = emblaApi.slideNodes();
+        // The fade plugin parks every unselected slide off to the side; the one leaving is
+        // put back in the selected slide's place so it can be seen while it is wiped away.
+        const pinned = nodes[slidesInSnap[0]]?.style.transform ?? "";
+        nodes.forEach((node, slideIndex) => {
           const visible = slidesInSnap.includes(slideIndex);
-          node.style.opacity = visible ? "1" : "0";
+          const leaving = moved && !prefersReducedMotion && slideIndex === previous;
+          node.removeAttribute("data-film");
+          if (visible && moved && !prefersReducedMotion) {
+            void node.offsetWidth; // lets a rapid second click restart the wipe
+            node.dataset.film = "in";
+          } else if (leaving) {
+            node.dataset.film = "out";
+          }
+          if (leaving) node.style.transform = pinned;
+          node.style.opacity = visible || leaving ? "1" : "0";
+          node.style.zIndex = visible ? "2" : leaving ? "1" : "0";
           node.style.pointerEvents = visible ? "auto" : "none";
         });
+
+        if (!moved) return;
+        setLeaving(prefersReducedMotion ? null : previous);
+        hideTimerRef.current = window.setTimeout(() => {
+          setLeaving(null);
+          // Phones switch to scroll mode a moment after load; never touch slides then.
+          if (!useFadeRef.current) return;
+          nodes.forEach((node, slideIndex) => {
+            node.removeAttribute("data-film");
+            if (slidesInSnap.includes(slideIndex)) return;
+            node.style.opacity = "0";
+            node.style.zIndex = "0";
+          });
+        }, FILM_MS + 60);
+        if (moved && !prefersReducedMotion) setLeakKey((k) => k + 1);
       },
-      [emblaApi, useFade],
+      [emblaApi, prefersReducedMotion, useFade],
     );
+
+    useEffect(() => () => window.clearTimeout(hideTimerRef.current), []);
+
+    // Leaving fade mode (phones, reduced motion): drop what the film transition left on the slides.
+    useEffect(() => {
+      if (useFade || !emblaApi) return;
+      window.clearTimeout(hideTimerRef.current);
+      setLeaving(null);
+      emblaApi.slideNodes().forEach((node) => {
+        node.style.zIndex = "";
+        node.removeAttribute("data-film");
+      });
+    }, [emblaApi, useFade]);
 
     const syncCarouselState = useCallback(() => {
       if (!emblaApi) return;
       const index = emblaApi.selectedScrollSnap();
+      const previous = lastIndexRef.current;
+      const count = slides.length;
+      let dir: 1 | -1 = index >= previous ? 1 : -1;
+      // The carousel loops, so the short way round decides the direction.
+      if (Math.abs(index - previous) > count / 2) dir = dir === 1 ? -1 : 1;
+      lastIndexRef.current = index;
       setSelectedIndex(index);
-      applySelectedSlideVisibility(index);
+      applySelectedSlideVisibility(index, previous, dir);
       onSelect?.({
         index,
+        dir,
         canScrollPrev: emblaApi.canScrollPrev(),
         canScrollNext: emblaApi.canScrollNext(),
       });
-    }, [applySelectedSlideVisibility, emblaApi, onSelect]);
+    }, [applySelectedSlideVisibility, emblaApi, onSelect, slides.length]);
 
     useEffect(() => {
       if (!emblaApi) return;
@@ -130,6 +201,34 @@ export const ProjectShowcaseSlider = forwardRef<ShowcaseSliderHandle, ProjectSho
         emblaApi.off("reInit", syncCarouselState);
       };
     }, [emblaApi, syncCarouselState]);
+
+    // Swipe or drag across the stage (fade mode): one slide per gesture, with the film wipe.
+    useEffect(() => {
+      if (!emblaApi || !useFade) return;
+      const root = emblaApi.rootNode();
+      let start: { x: number; y: number } | null = null;
+
+      const onDown = (event: PointerEvent) => {
+        if (event.button !== 0) return;
+        start = { x: event.clientX, y: event.clientY };
+      };
+      const onUp = (event: PointerEvent) => {
+        if (!start) return;
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        start = null;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        if (dx < 0) emblaApi.scrollNext();
+        else emblaApi.scrollPrev();
+      };
+
+      root.addEventListener("pointerdown", onDown);
+      window.addEventListener("pointerup", onUp);
+      return () => {
+        root.removeEventListener("pointerdown", onDown);
+        window.removeEventListener("pointerup", onUp);
+      };
+    }, [emblaApi, useFade]);
 
     // Trackpad / mouse-wheel horizontal swipe → next/prev (Embla ignores wheel by default).
     useEffect(() => {
@@ -186,6 +285,7 @@ export const ProjectShowcaseSlider = forwardRef<ShowcaseSliderHandle, ProjectSho
               <div
                 key={slide.id}
                 className="projects-embla__slide"
+                data-kind={SITE_PROJECT_IDS.includes(slide.id) ? "site" : "app"}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${slide.cardTitle} showcase`}
@@ -194,13 +294,18 @@ export const ProjectShowcaseSlider = forwardRef<ShowcaseSliderHandle, ProjectSho
               >
                 <div className="projects-embla__slide-inner">
                   {rendered.has(index) ? (
-                    <slide.Preview isActive={index === selectedIndex} />
+                    <slide.Preview isActive={index === selectedIndex || index === leaving} />
                   ) : null}
                 </div>
               </div>
             ))}
           </div>
         </div>
+        {useFade && leakKey > 0 && (
+          <span key={leakKey} className="film-leak" aria-hidden>
+            <i />
+          </span>
+        )}
         <span className="sr-only" aria-live="polite" aria-atomic="true">
           Showing {slides[selectedIndex]?.cardTitle ?? "project"} — slide {selectedIndex + 1} of{" "}
           {slides.length}

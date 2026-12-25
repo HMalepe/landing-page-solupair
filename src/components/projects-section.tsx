@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import {
   lazy,
   Suspense,
@@ -51,6 +51,7 @@ export function ProjectsSection() {
   const sliderRef = useRef<ShowcaseSliderHandle>(null);
   const [carousel, setCarousel] = useState<ShowcaseCarouselState>({
     index: 0,
+    dir: 1,
     canScrollPrev: projects.length > 1,
     canScrollNext: projects.length > 1,
   });
@@ -62,6 +63,13 @@ export function ProjectsSection() {
   const { prefersReducedMotion: reduceMotion } = useDeviceProfile();
 
   const [demoOpen, setDemoOpen] = useState(false);
+
+  // Auto-advance "playhead". Any hands-on use (arrows, chips, drag, keys) turns it off for good;
+  // the visitor can switch it back on. It only runs while the stage is on screen and untouched.
+  const [autoplay, setAutoplay] = useState(true);
+  const [onScreen, setOnScreen] = useState(false);
+  const [engaged, setEngaged] = useState(false);
+  const playing = autoplay && onScreen && !engaged && !demoOpen && !reduceMotion;
   const project = projects[carousel.index];
   const facts = BUILD_FACTS[project.id];
   const [tone, setTone] = useState({ from: toneOf(project.id), to: toneOf(project.id) });
@@ -74,13 +82,17 @@ export function ProjectsSection() {
   // the router treats any history change as a navigation and resets the scroll.
   // Embla resets to slide 0 whenever the device profile settles and it reconfigures, so the
   // jump is retried on each report until it sticks or the visitor takes over.
+  const dirRef = useRef<1 | -1>(1);
   const pending = useRef<number | null | undefined>(undefined);
   const syncCarousel = useCallback((state: ShowcaseCarouselState) => {
     setCarousel(state);
+    if (state.dir) dirRef.current = state.dir;
     if (pending.current === undefined) {
       const wanted = new URLSearchParams(window.location.search).get("p");
       const index = projects.findIndex((item) => item.id === wanted);
       pending.current = index > 0 ? index : null;
+      // Someone sent here for one project should read it, not be moved on after seven seconds.
+      if (index > 0) setAutoplay(false);
     }
     const target = pending.current;
     if (target === null) return;
@@ -91,6 +103,7 @@ export function ProjectsSection() {
   const goToProject = useCallback(
     (index: number) => {
       pending.current = null;
+      setAutoplay(false);
       sliderRef.current?.scrollTo(index);
       // On a phone the list sits below the stage, so bring the picture back into view.
       stageRef.current?.scrollIntoView({
@@ -103,12 +116,24 @@ export function ProjectsSection() {
 
   const scrollPrev = useCallback(() => {
     pending.current = null;
+    setAutoplay(false);
     sliderRef.current?.scrollPrev();
   }, []);
 
   const scrollNext = useCallback(() => {
     pending.current = null;
+    setAutoplay(false);
     sliderRef.current?.scrollNext();
+  }, []);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), {
+      threshold: 0.4,
+    });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const handleCarouselKeyDown = useCallback(
@@ -158,13 +183,22 @@ export function ProjectsSection() {
         aria-label="Selected project builds"
         tabIndex={0}
         onKeyDown={handleCarouselKeyDown}
+        onPointerDown={() => setAutoplay(false)}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setEngaged(true)}
+        onPointerLeave={() => setEngaged(false)}
+        onFocus={() => setEngaged(true)}
+        onBlur={() => setEngaged(false)}
       >
         {/* Two layers: the last colour stays put while the new one is drawn across it. */}
         <span className="projects-tone" style={{ background: tone.from }} aria-hidden />
         <span
           key={project.id}
           className="projects-tone projects-tone--in"
-          style={{ background: tone.to }}
+          style={{
+            background: tone.to,
+            // The colour is drawn in from the side the next slide arrives from.
+            transformOrigin: dirRef.current === 1 ? "100% 50%" : "0 50%",
+          }}
           aria-hidden
         />
         <button
@@ -181,6 +215,15 @@ export function ProjectsSection() {
           onSelect={syncCarousel}
           className="projects-showcase-mockup"
         />
+        {autoplay && !reduceMotion && (
+          <span
+            key={carousel.index}
+            className="film-playhead"
+            style={{ animationPlayState: playing ? "running" : "paused" }}
+            onAnimationEnd={() => sliderRef.current?.scrollNext()}
+            aria-hidden
+          />
+        )}
         <button
           type="button"
           className="projects-showcase-arrow projects-showcase-arrow--next"
@@ -238,6 +281,24 @@ export function ProjectsSection() {
               >
                 Book a call
               </a>
+              {!reduceMotion && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAutoplay((on) => !on);
+                    setEngaged(false);
+                  }}
+                  aria-pressed={autoplay}
+                  className="house-link film-toggle touch-target"
+                >
+                  {autoplay ? (
+                    <Pause className="size-4" aria-hidden />
+                  ) : (
+                    <Play className="size-4" aria-hidden />
+                  )}
+                  {autoplay ? "Pause slideshow" : "Play slideshow"}
+                </button>
+              )}
             </div>
           </div>
         </div>
