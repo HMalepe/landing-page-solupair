@@ -4,7 +4,9 @@ import { track } from "@vercel/analytics";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState, type ComponentType } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { BotFaqsDemo } from "@/components/bot-faqs-demo";
 import { ExpiryDeskDemo } from "@/components/expiry-desk-demo";
+import { LivePulseDemo } from "@/components/live-pulse-demo";
 import { WhatsAppAgentDemo } from "@/components/whatsapp-agent-demo";
 import {
   DemoViewContext,
@@ -21,6 +23,8 @@ const STEP_MS = 6500;
 /** Projects with a working copy to play with instead of a preview. */
 const WORKING_DEMOS: Record<string, ComponentType> = {
   "expiry-desk": ExpiryDeskDemo,
+  "live-pulse": LivePulseDemo,
+  "bot-faqs": BotFaqsDemo,
   "whatsapp-agent": WhatsAppAgentDemo,
 };
 
