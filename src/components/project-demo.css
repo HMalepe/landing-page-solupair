@@ -655,3 +655,145 @@
     animation: xd-change 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
+
+/* ── Live Pulse and Bot FAQs working samples (reuse the .xd shell above) ── */
+.xd-subhead {
+  margin-top: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+.xd-totals--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.xd-booking,
+.xd-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  padding: 0.35rem 0;
+}
+
+.xd-faq {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.xd-faq > .xd-quick {
+  grid-column: 1 / -1;
+}
+
+.xd-booking button,
+.xd-quick button,
+.xd-add button {
+  padding: 0 1rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  font-weight: 650;
+  color: #fff;
+}
+
+.xd-quick button.xd-ghost {
+  background: #fff;
+  color: var(--ink);
+}
+
+.xd-state {
+  font-weight: 700;
+}
+
+[data-step="chair"] .xd-state,
+[data-faq="approved"] {
+  color: #12734a;
+}
+
+[data-step="arrived"] .xd-state,
+[data-faq="pending"] {
+  color: #925200;
+}
+
+[data-step="done"] .xd-state,
+[data-faq="rejected"] {
+  color: var(--ink-soft);
+}
+
+.xd-thread {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.5rem 0;
+}
+
+.xd-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.xd-sent {
+  max-width: 62ch;
+}
+
+.xd-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 1rem;
+  padding-top: 0.6rem;
+}
+
+.xd-add label {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 0.2rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.xd-add input {
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--ink);
+  background: #fff;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.xd-chat {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.xd-chat p {
+  max-width: 34rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.xd-chat-in {
+  justify-self: end;
+  background: #f1f1f5;
+}
+
+.xd-chat-out {
+  justify-self: start;
+  border: 1px solid var(--ink);
+}
+
+@media (max-width: 520px) {
+  .xd-booking {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .xd-booking .xd-state {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .xd-booking button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
