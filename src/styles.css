@@ -1332,3 +1332,239 @@ main:focus {
     min-height: 2.75rem;
   }
 }
+
+/* ═══ Film: projects stage ═══════════════════════════════════════════════════════════
+   A new slide is wiped in over the old one with a little parallax and a light sweep; the
+   colour behind draws in from the same side. Website slides drift very slowly while they are
+   on screen. Only transform, opacity and clip-path move, and none of it scales text.
+   Reduced motion: none of this runs, slides simply swap. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .projects-showcase-mockup {
+    --film-ms: 750ms;
+    --film-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --film-settle: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+
+  .projects-embla--fade .projects-embla__slide[data-film="in"] {
+    animation: film-wipe-next var(--film-ms) var(--film-ease) both;
+  }
+
+  .projects-embla--fade .projects-embla__slide[data-film] .projects-embla__slide-inner {
+    will-change: transform, opacity;
+  }
+
+  .projects-embla--fade .projects-embla__slide[data-film="in"] .projects-embla__slide-inner {
+    animation: film-settle-next calc(var(--film-ms) * 1.2) var(--film-settle) both;
+  }
+
+  .projects-embla--fade .projects-embla__slide[data-film="out"] .projects-embla__slide-inner {
+    animation: film-recede-next var(--film-ms) var(--film-ease) both;
+  }
+
+  [data-dir="prev"] .projects-embla__slide[data-film="in"] {
+    animation-name: film-wipe-prev;
+  }
+
+  [data-dir="prev"] .projects-embla__slide[data-film="in"] .projects-embla__slide-inner {
+    animation-name: film-settle-prev;
+  }
+
+  [data-dir="prev"] .projects-embla__slide[data-film="out"] .projects-embla__slide-inner {
+    animation-name: film-recede-prev;
+  }
+
+  /* Website slides: a slow push across the page. The screen is drawn a little oversize so the
+     drift never shows an edge, and it moves by whole transforms, not scale. */
+  .projects-embla--fade .projects-embla__slide[data-kind="site"][aria-hidden="false"]
+    .projects-embla__slide-inner
+    > * {
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    margin: -10px;
+    animation: film-drift 18s ease-in-out 0.9s infinite alternate;
+  }
+
+  .film-leak {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .film-leak i {
+    position: absolute;
+    inset: 0 -30%;
+    background: linear-gradient(
+      100deg,
+      transparent 38%,
+      rgb(255 246 228 / 0.5) 50%,
+      transparent 62%
+    );
+    animation: film-leak-next var(--film-ms) var(--film-ease) both;
+  }
+
+  [data-dir="prev"] .film-leak i {
+    animation-name: film-leak-prev;
+  }
+
+  /* The text under the stage arrives in order: name, pitch, result, then the buttons. */
+  .projects-caption {
+    animation: none;
+  }
+
+  .projects-caption > div > * {
+    animation: film-rise 0.7s var(--motion-ease, ease) both;
+  }
+
+  .projects-caption > div > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .projects-caption > div > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  .projects-caption > div > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .projects-caption > div > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+
+  .projects-caption > div:nth-child(2) > * {
+    animation-delay: 160ms;
+  }
+
+  .projects-caption > div:nth-child(2) > :nth-child(2) {
+    animation-delay: 230ms;
+  }
+
+  .projects-caption > div:nth-child(2) > :nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  .projects-caption > div:nth-child(2) > :nth-child(4) {
+    animation-delay: 370ms;
+  }
+}
+
+@keyframes film-wipe-next {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes film-wipe-prev {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes film-settle-next {
+  from {
+    transform: translate3d(9%, 0, 0);
+  }
+}
+
+@keyframes film-settle-prev {
+  from {
+    transform: translate3d(-9%, 0, 0);
+  }
+}
+
+@keyframes film-recede-next {
+  to {
+    transform: translate3d(-6%, 0, 0);
+    opacity: 0.4;
+  }
+}
+
+@keyframes film-recede-prev {
+  to {
+    transform: translate3d(6%, 0, 0);
+    opacity: 0.4;
+  }
+}
+
+@keyframes film-drift {
+  from {
+    transform: translate3d(8px, 5px, 0);
+  }
+  to {
+    transform: translate3d(-8px, -5px, 0);
+  }
+}
+
+@keyframes film-leak-next {
+  from {
+    transform: translate3d(60%, 0, 0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(-60%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes film-leak-prev {
+  from {
+    transform: translate3d(-60%, 0, 0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(60%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes film-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+/* Playhead: a hairline that fills while a slide plays; it advances the slide when it ends. */
+.film-playhead {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 3px;
+  background: var(--ink, #111);
+  transform-origin: 0 50%;
+  animation: film-play 7s linear both;
+}
+
+@keyframes film-play {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.film-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.projects-embla--fade {
+  cursor: grab;
+  user-select: none;
+}
